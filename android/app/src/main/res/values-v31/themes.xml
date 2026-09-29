@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12+: the system splash screen (paper background + app icon), then the app's own splash
+<!-- Android 12+: the system splash screen (paper background only, no icon), then the app's own splash
      (the letter cards in activity_main.xml) until the game has loaded. -->
 <resources>
     <style name="Theme.Kelime" parent="android:Theme.Material.Light.NoActionBar">
@@ -10,6 +10,6 @@
         <item name="android:navigationBarColor">@color/background</item>
         <item name="android:windowLightStatusBar">@bool/light_bars</item>
         <item name="android:windowSplashScreenBackground">@color/background</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
     </style>
 </resources>

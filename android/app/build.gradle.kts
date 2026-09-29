@@ -8,8 +8,8 @@ android {
 
     defaultConfig {
         // ⚠ Your app's unique id on Google Play. Change it once, before the first upload
-        //   (e.g. "com.mertaydin.kelime"); it can never change after that.
-        applicationId = "com.yourname.kelime"
+        //   It can never change after the first upload.
+        applicationId = "com.guessletters.app"
         minSdk = 24
         targetSdk = 36
         // Raise both for every new upload to Google Play.

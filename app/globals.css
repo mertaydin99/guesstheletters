@@ -164,18 +164,23 @@ h2 { font-size: 1.3rem; margin: 0 0 12px; }
   .logout-label { display: none; }
 }
 @media (max-width: 440px) {
-  /* Phones: the logo on two lines, GUESS THE / LETTERS, so the menu keeps its room. */
+  /* Phones: the logo on two lines, GUESS / LETTERS, so the menu keeps its room. */
   .brand { flex-wrap: wrap; max-width: 9.5rem; row-gap: 3px; column-gap: 5px; }
   .brand-card { font-size: 0.86rem; }
-  .topbar { padding: 8px 10px; gap: 8px; }
-  .topbar nav { gap: 8px; font-size: 0.9rem; }
-  .lang-select { padding: 3px 20px 3px 8px; }
-}
-@media (max-width: 380px) {
+  .topbar { padding: 8px 12px; gap: 10px; }
+  /* Menu as three big touch targets: language flag, leaderboard trophy, log out. */
+  .topbar nav { gap: 18px; }
   .topbar nav > .who { display: none; } /* the account link is also in the footer */
-  .brand-card { font-size: 0.82rem; }
-  .lb-icon { display: block; }
+  .lang-select { padding: 5px 24px 5px 10px; }
+  .lang-select .flag { width: 30px; height: 20px; }
+  .lang-select::after { right: 9px; border-width: 5px; margin-top: -2px; }
+  .lb-icon { display: block; width: 26px; height: 26px; }
   .lb-label { display: none; }
+  .logout-icon { width: 26px; height: 26px; }
+}
+@media (max-width: 360px) {
+  .brand-card { font-size: 0.8rem; }
+  .topbar nav { gap: 14px; }
 }
 
 /* ── Layout ──────────────────────────────────────────────────────────────── */
