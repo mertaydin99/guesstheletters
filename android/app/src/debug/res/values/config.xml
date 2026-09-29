@@ -7,5 +7,5 @@
   The release build (Google Play) always uses res/values/config.xml.
 -->
 <resources>
-    <string name="site_url" translatable="false">http://10.0.2.2:3000</string>
+    <string name="site_url" translatable="false">https://guessletters.com</string>
 </resources>
