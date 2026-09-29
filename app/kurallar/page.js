@@ -18,7 +18,7 @@ function RulesTr() {
   return (
     <main className="page narrow prose">
       <h1>Topluluk kuralları</h1>
-      <p>Kelime Oyunu herkesin keyifle oynayabileceği bir yer olsun. Sohbette, kullanıcı adında ve oyunda:</p>
+      <p>GuessLetters herkesin keyifle oynayabileceği bir yer olsun. Sohbette, kullanıcı adında ve oyunda:</p>
       <ul>
         <li>Küfür, hakaret, nefret söylemi, cinsel içerik veya tehdit yok.</li>
         <li>Kimseyi taciz etme, aşağılama veya rahatsız etme.</li>

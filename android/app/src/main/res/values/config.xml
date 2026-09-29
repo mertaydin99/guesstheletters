@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings for your app. Change this before building the release (see ANDROID.md). -->
 <resources>
-    <!-- Your site, https:// and no "/" at the end (e.g. https://kelimeoyunu.com).
+    <!-- Your site, https:// and no "/" at the end (e.g. https://guessletters.com).
          The debug build uses src/debug/res/values/config.xml instead (your computer while testing). -->
-    <string name="site_url" translatable="false">https://YOUR-DOMAIN.com</string>
+    <string name="site_url" translatable="false">https://guessletters.com</string>
 
 </resources>

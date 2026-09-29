@@ -24,7 +24,7 @@ export default async function PrivacyPage() {
       <p className="muted">Son güncelleme: {UPDATED.tr}</p>
 
       <p>
-        Bu politika, Kelime Oyunu web sitesi ve Android uygulaması (&quot;Kelime Oyunu&quot;) tarafından hangi verilerin
+        Bu politika, GuessLetters web sitesi ve Android uygulaması (&quot;GuessLetters&quot;) tarafından hangi verilerin
         toplandığını, nasıl kullanıldığını ve nasıl silinebileceğini açıklar.
       </p>
 
@@ -114,7 +114,7 @@ export default async function PrivacyPage() {
 
       <h2>Çocuklar</h2>
       <p>
-        Kelime Oyunu 13 yaşından küçük çocuklara yönelik değildir ve bilerek 13 yaşından küçüklerden veri toplamaz.
+        GuessLetters 13 yaşından küçük çocuklara yönelik değildir ve bilerek 13 yaşından küçüklerden veri toplamaz.
       </p>
 
       <h2>Değişiklikler</h2>
@@ -135,7 +135,7 @@ function PrivacyEn({ contact }) {
       <p className="muted">Last updated: {UPDATED.en}</p>
 
       <p>
-        This policy explains what data the Word Game website and Android app (&quot;Kelime Oyunu&quot;) collect, how it is used and
+        This policy explains what data the GuessLetters website and Android app (&quot;GuessLetters&quot;) collect, how it is used and
         how you can delete it.
       </p>
 
@@ -222,7 +222,7 @@ function PrivacyEn({ contact }) {
       </p>
 
       <h2>Children</h2>
-      <p>The Word Game is not directed at children under 13 and does not knowingly collect data from them.</p>
+      <p>GuessLetters is not directed at children under 13 and does not knowingly collect data from them.</p>
 
       <h2>Changes</h2>
       <p>If we update this policy, the new version is published on this page and the date above changes.</p>

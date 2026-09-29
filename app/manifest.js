@@ -3,10 +3,10 @@
 export default function manifest() {
   return {
     id: '/',
-    name: 'Kelime Oyunu',
-    short_name: 'Kelime',
+    name: 'GuessLetters',
+    short_name: 'GuessLetters',
     description:
-      'Kelime oyunu: Türkçe, English, Deutsch, Français, Español, Italiano. Kelime bulmaca, kelime anlamı, deyim, atasözü, kelime türet ve çok oyunculu modlar.',
+      'GuessLetters — word game in Türkçe, English, Deutsch, Français, Español, Italiano. Kelime bulmaca, kelime anlamı, deyim, atasözü, kelime türet ve çok oyunculu modlar.',
     lang: 'tr',
     dir: 'ltr',
     start_url: '/?source=app',

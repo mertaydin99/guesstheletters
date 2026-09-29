@@ -1,4 +1,4 @@
-# Running Kelime Oyunu on your own server (VPS)
+# Running GuessLetters on your own server (VPS)
 
 Everything runs on one server: the **website + API** (Next.js), a **separate MySQL database**, and **Caddy**, which
 gets a free HTTPS certificate for your domain. Docker starts all three with one command (`docker-compose.yml`).

@@ -25,7 +25,7 @@ import android.widget.TextView;
 import android.window.OnBackInvokedDispatcher;
 
 /**
- * Kelime Oyunu for Android: the website (res/values/config.xml → site_url) in a full-screen
+ * GuessLetters for Android: the website (res/values/config.xml → site_url) in a full-screen
  * WebView, behind a splash screen (the logo as letter cards) until the game has loaded.
  * The site talks to the app through window.KelimeApp (AppBridge): invite links open Android's
  * share sheet, and a daily reminder can be turned on (Reminders: made on the phone itself, no server
@@ -143,27 +143,42 @@ public class MainActivity extends Activity {
 
     // ── Splash screen ─────────────────────────────────────────────────────────────────────
 
-    /** The logo as a row of letter cards, the first one terracotta, alternately tilted. */
+    /**
+     * The logo as letter cards: one row per word (GUESS / LETTERS), the first letter of each word
+     * terracotta, alternately tilted.
+     */
     private void buildSplashCards() {
-        LinearLayout row = findViewById(R.id.splash_cards);
-        String word = getString(R.string.splash_word);
+        LinearLayout rows = findViewById(R.id.splash_cards);
+        rows.setOrientation(LinearLayout.VERTICAL);
+        rows.setGravity(Gravity.CENTER_HORIZONTAL);
         float density = getResources().getDisplayMetrics().density;
         int i = 0;
-        for (int offset = 0; offset < word.length(); ) {
-            int cp = word.codePointAt(offset);
-            offset += Character.charCount(cp);
-            TextView card = new TextView(this);
-            card.setText(new String(Character.toChars(cp)));
-            card.setGravity(Gravity.CENTER);
-            card.setTextSize(26);
-            card.setTypeface(android.graphics.Typeface.create("serif", android.graphics.Typeface.BOLD));
-            card.setTextColor(getColor(i == 0 ? R.color.on_accent : R.color.text));
-            card.setBackgroundResource(i == 0 ? R.drawable.letter_card_accent : R.drawable.letter_card);
-            card.setRotation(i % 2 == 0 ? -3f : 2.5f);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (44 * density), (int) (54 * density));
-            lp.setMargins((int) (3 * density), 0, (int) (3 * density), 0);
-            row.addView(card, lp);
-            i++;
+        for (String word : getString(R.string.splash_word).trim().split("\\s+")) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_HORIZONTAL);
+            boolean first = true;
+            for (int offset = 0; offset < word.length(); ) {
+                int cp = word.codePointAt(offset);
+                offset += Character.charCount(cp);
+                TextView card = new TextView(this);
+                card.setText(new String(Character.toChars(cp)));
+                card.setGravity(Gravity.CENTER);
+                card.setTextSize(24);
+                card.setTypeface(android.graphics.Typeface.create("serif", android.graphics.Typeface.BOLD));
+                card.setTextColor(getColor(first ? R.color.on_accent : R.color.text));
+                card.setBackgroundResource(first ? R.drawable.letter_card_accent : R.drawable.letter_card);
+                card.setRotation(i % 2 == 0 ? -3f : 2.5f);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (36 * density), (int) (46 * density));
+                lp.setMargins((int) (2 * density), 0, (int) (2 * density), 0);
+                row.addView(card, lp);
+                first = false;
+                i++;
+            }
+            LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            rowLp.setMargins(0, (int) (5 * density), 0, (int) (5 * density));
+            rows.addView(row, rowLp);
         }
     }
 

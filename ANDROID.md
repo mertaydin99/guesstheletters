@@ -1,4 +1,4 @@
-# Kelime Oyunu on Google Play: the Android app
+# GuessLetters on Google Play: the Android app
 
 ## How it works
 
@@ -49,7 +49,7 @@ the app before that, against the game running on your computer (step 3).
    - If it shows a red error, copy the message and send it to me.
 4. Change two settings:
    - **`android/app/build.gradle.kts` → `applicationId`:** your app's permanent id on Google Play, e.g. `com.mertaydin.kelime` (lower case, no spaces). It can **never** change after the first upload.
-   - **`android/app/src/main/res/values/config.xml` → `site_url`:** your domain, e.g. `https://kelimeoyunu.com` (https, no `/` at the end). This is what the Google Play app opens.
+   - **`android/app/src/main/res/values/config.xml` → `site_url`:** your domain, e.g. `https://guessletters.com` (https, no `/` at the end). This is what the Google Play app opens.
    - **`android/app/src/debug/res/values/config.xml` → `site_url`:** what the test build opens:
      `http://10.0.2.2:3000` (the game on your computer, from the emulator; start it with Docker or `npm run dev`),
      `http://YOUR-PC-IP:3000` (from a real phone on the same Wi-Fi), or your domain.
@@ -83,7 +83,7 @@ If you installed an earlier version with ads: in Android Studio, **Build → Cle
    - Choose **Personal** (or Organization if you have a company).
    - Identity verification can take a few days.
 2. Click **Create app** and fill in:
-   - **App name:** Kelime Oyunu
+   - **App name:** GuessLetters
    - **Default language:** Turkish
    - **App or game:** Game
    - **Free or paid:** Free
@@ -127,7 +127,7 @@ No payments profile is needed, because the app sells nothing.
   - (TR) 6 dilde kelime oyunu: tahmin et, türet, deyim bul, arkadaşlarınla yarış!
   - (EN) Word game in 6 languages: guess, build words, solve idioms and race your friends!
 - **Full description (TR):**
-  > Kelime Oyunu ile her gün yeni kelimeler bul! 4-8 harfli gizli kelimeyi tahmin et ya da Karışık modda her
+  > GuessLetters ile her gün yeni kelimeler bul! 4-8 harfli gizli kelimeyi tahmin et ya da Karışık modda her
   > kelimede farklı bir uzunlukla oyna. Kelime anlamı, Deyim ve Atasözü modlarında anlamdan yola çıkarak gizli
   > kelimeyi bul, gerekirse harf al. Kelime türet modunda 10 harften 3 dakikada kelimeler türet. Arkadaşlarını davet
   > et ya da lobide çevrimiçi oyuncularla eşleş: Rakibine sor ve Yalancıyı bul modlarıyla birlikte oyna. Her mod için

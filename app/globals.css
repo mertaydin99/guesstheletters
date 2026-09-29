@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Kelime Oyunu · "letter cards on paper"
+   GuessLetters · "letter cards on paper"
    Cream paper, ink-coloured text, letters as small playing cards that flip over.
    Night mode (dark system setting): the same cards on a dark walnut desk.
    ───────────────────────────────────────────────────────────────────────────── */
@@ -90,13 +90,15 @@ h2 { font-size: 1.3rem; margin: 0 0 12px; }
   border-bottom: 3px double var(--line);
   position: sticky; top: 0; z-index: 30;
 }
-/* The logo: every letter a little card, slightly tilted like a hand-laid row. */
-.brand { display: inline-flex; gap: 3px; flex-shrink: 0; color: var(--ink); }
+/* The logo "GUESS LETTERS": every letter a little card, slightly tilted like a hand-laid row;
+   the first letter of each word coloured. */
+.brand { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; color: var(--ink); }
 .brand:hover { text-decoration: none; }
+.brand-word { display: inline-flex; gap: 2px; }
 .brand-card {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 1.45em; height: 1.7em; font-family: var(--serif); font-weight: 800; font-size: 1rem;
-  background: var(--card); border: 1px solid var(--card-edge); border-radius: 5px;
+  width: 1.3em; height: 1.55em; font-family: var(--serif); font-weight: 800; font-size: 0.92rem;
+  background: var(--card); border: 1px solid var(--card-edge); border-radius: 4px;
   box-shadow: 0 2px 0 var(--card-shadow);
   transform: rotate(-3deg); transition: transform 0.15s;
 }
@@ -149,23 +151,31 @@ h2 { font-size: 1.3rem; margin: 0 0 12px; }
   .online { font-size: 0.8rem; }
 }
 
-.logout-icon { display: none; }
+.logout-icon, .lb-icon { display: none; }
+.lb-link { display: inline-flex; align-items: center; }
 @media (max-width: 560px) {
   .topbar { padding: 8px 12px; }
-  .brand { gap: 2px; }
-  .brand-card { font-size: 0.85rem; }
+  .brand { gap: 4px; }
+  .brand-word { gap: 1px; }
+  .brand-card { width: 1.15em; height: 1.4em; font-size: 0.72rem; border-radius: 3px; box-shadow: 0 1px 0 var(--card-shadow); }
   .topbar nav { gap: 10px; font-size: 0.95rem; }
   .topbar nav > .who { max-width: 80px; }
   .logout-icon { display: block; }
   .logout-label { display: none; }
 }
 @media (max-width: 440px) {
-  .brand.long .brand-card { width: 1.2em; height: 1.5em; font-size: 0.78rem; } /* "PALABRA", "PAROLA" */
-  .brand.long { gap: 1px; }
+  /* Phones: the logo on two lines, GUESS THE / LETTERS, so the menu keeps its room. */
+  .brand { flex-wrap: wrap; max-width: 9.5rem; row-gap: 3px; column-gap: 5px; }
+  .brand-card { font-size: 0.86rem; }
+  .topbar { padding: 8px 10px; gap: 8px; }
+  .topbar nav { gap: 8px; font-size: 0.9rem; }
+  .lang-select { padding: 3px 20px 3px 8px; }
 }
 @media (max-width: 380px) {
   .topbar nav > .who { display: none; } /* the account link is also in the footer */
-  .brand-card { width: 1.3em; height: 1.55em; font-size: 0.8rem; }
+  .brand-card { font-size: 0.82rem; }
+  .lb-icon { display: block; }
+  .lb-label { display: none; }
 }
 
 /* ── Layout ──────────────────────────────────────────────────────────────── */

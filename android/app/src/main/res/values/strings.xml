@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Kelime Oyunu</string>
+    <string name="app_name">GuessLetters</string>
     <string name="offline_title">No connection</string>
-    <string name="offline_text">Kelime Oyunu needs the internet. Check your connection and try again.</string>
+    <string name="offline_text">GuessLetters needs the internet. Check your connection and try again.</string>
     <string name="retry">Try again</string>
     <string name="share_title">Share the invite</string>
-    <string name="splash_word" translatable="false">KELİME</string>
+    <string name="splash_word" translatable="false">GUESS LETTERS</string>
     <string name="channel_daily">Daily reminder</string>
     <string name="reminder_title">Today’s words are waiting</string>
     <string name="reminder_body">You haven’t played today. Get your name on the daily board!</string>

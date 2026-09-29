@@ -1,4 +1,4 @@
-# Kelime Oyunu
+# GuessLetters
 
 A word-guessing game in six languages (Türkçe, English, Deutsch, Français, Español, Italiano) built with Next.js
 (React) and MySQL, running on your own server (VPS) with Docker: see **[DEPLOY.md](DEPLOY.md)**.
@@ -322,6 +322,3 @@ sql/schema.sql           tables
 - Sessions are signed httpOnly cookies (30 days). Passwords are hashed with bcrypt.
 - Not included yet: password reset, and rate limiting on login and guesses (Caddy's rate-limit module or a
   firewall such as Cloudflare in front of the server can add it before a public launch).
-#   g u e s s t h e l e t t e r s  
- #   g u e s s t h e l e t t e r s  
- 

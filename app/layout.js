@@ -10,9 +10,9 @@ import { LangProvider, LanguageSwitch } from '@/components/LangProvider';
 import './globals.css';
 
 export const metadata = {
-  title: 'Kelime Oyunu',
-  description: 'Kelime oyunu · Word game · Wortspiel · Jeu de mots · Juego de palabras · Gioco di parole',
-  applicationName: 'Kelime Oyunu',
+  title: 'GuessLetters',
+  description: 'GuessLetters · Kelime oyunu · Word game · Wortspiel · Jeu de mots · Juego de palabras · Gioco di parole',
+  applicationName: 'GuessLetters',
   appleWebApp: { capable: true, title: 'Kelime', statusBarStyle: 'black-translucent' },
   icons: { apple: '/icons/apple-touch-icon.png' },
 };
@@ -33,11 +33,23 @@ export default async function RootLayout({ children }) {
       <body>
         <LangProvider lang={lang}>
           <header className="topbar">
-            <BrandLink label={t(lang, 'home')}>{t(lang, 'brand')}</BrandLink>
+            <BrandLink label={t(lang, 'home')} />
             <OnlineCount />
             <nav>
               <LanguageSwitch />
-              <Link href="/leaderboard">{t(lang, 'leaderboardNav')}</Link>
+              <Link href="/leaderboard" className="lb-link" aria-label={t(lang, 'leaderboardNav')} title={t(lang, 'leaderboardNav')}>
+                <svg className="lb-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"
+                  />
+                </svg>
+                <span className="lb-label">{t(lang, 'leaderboardNav')}</span>
+              </Link>
               {user && (
                 <>
                   <Link href="/hesap" className="who">
