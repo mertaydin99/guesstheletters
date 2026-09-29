@@ -1,0 +1,394 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { api, formatSeconds, gameLabel } from '@/lib/client';
+import { keyToLetter, langOf, LOCALES, upperLettersFor } from '@/lib/lang';
+import { hintCostPercent } from '@/lib/scoring';
+import { useLang } from './LangProvider';
+import Board from './Board';
+import Keyboard, { letterStatuses } from './Keyboard';
+import LettersGame from './LettersGame';
+import Tutorial, { HelpButton, useTutorial } from './Tutorial';
+import { tutorialModeOf } from '@/lib/tutorials';
+
+/**
+ * One player's challenge: board, keyboard and results.
+ * Used on its own (/game/[id]) and inside a multiplayer room (inRoom).
+ */
+export default function Game({ gameId, inRoom = false, onChange }) {
+  const { lang: uiLang, t } = useLang();
+  const [game, setGame] = useState(null);
+  const [loadError, setLoadError] = useState(null);
+  const [input, setInput] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [toast, setToast] = useState(null);
+  const [shake, setShake] = useState(false);
+  const [reviewPos, setReviewPos] = useState(null); // a just-finished word shown until "Devam"
+  const [skew, setSkew] = useState(0); // server clock minus browser clock
+  const [now, setNow] = useState(() => Date.now());
+  // "How to play": first time this mode is played on this device (a room shows it itself).
+  const tutMode = game ? tutorialModeOf(game.mode, game.length) : null;
+  const [tutOpen, showTut, hideTut] = useTutorial(tutMode, !inRoom && game?.mode !== 'letters');
+  const toastTimer = useRef(null);
+  const onChangeRef = useRef(onChange);
+
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  });
+
+  const applyState = useCallback((state) => {
+    setGame(state);
+    setSkew(new Date(state.serverNow).getTime() - Date.now());
+    onChangeRef.current?.(state);
+  }, []);
+
+  const load = useCallback(async () => {
+    try {
+      applyState(await api(`/api/games/${gameId}`));
+    } catch (err) {
+      setLoadError(err.message);
+    }
+  }, [gameId, applyState]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  const flash = useCallback((text, ms = 2400) => {
+    setToast(text);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), ms);
+  }, []);
+
+  const playing = game?.status === 'playing';
+  const words = game?.words ?? [];
+  const activePos = reviewPos ?? game?.currentPosition ?? 0;
+  const activeWord = words.find((w) => w.position === activePos) ?? words[words.length - 1];
+  const canType = Boolean(playing && reviewPos === null && !busy && activeWord && !activeWord.finished);
+  // Clue modes: Kelime anlamı, Deyim, Atasözü (guess from a clue, any word accepted, letters can be bought).
+  const isMeaning = ['meaning', 'idiom', 'proverb'].includes(game?.mode);
+  const isPhrase = game?.mode === 'idiom' || game?.mode === 'proverb';
+  // Each word has its own length (meaning mode and Karışık mix lengths).
+  const activeLength = activeWord?.length ?? game?.length ?? 5;
+  // Letters and keyboard follow the language of the game's words.
+  const wordLang = langOf(game?.lang);
+
+  const submit = useCallback(async () => {
+    if (!canType) return;
+    if (input.length !== activeLength) {
+      flash(t('notEnoughLetters'));
+      setShake(true);
+      setTimeout(() => setShake(false), 500);
+      return;
+    }
+    setBusy(true);
+    const pos = game.currentPosition;
+    try {
+      const { result, state } = await api(`/api/games/${gameId}/guess`, {
+        method: 'POST',
+        body: { guess: input.join('') },
+      });
+      setInput([]);
+      if (result.wordFinished) setReviewPos(pos);
+      applyState(state);
+      if (result.solved) flash(result.points ? t('correctPlus', { n: result.points }) : t('correct'));
+      else if (isMeaning && !result.wordFinished) {
+        flash(t('wrongTries', { n: result.triesLeft }));
+        setShake(true);
+        setTimeout(() => setShake(false), 500);
+      }
+    } catch (err) {
+      flash(err.message);
+      setShake(true);
+      setTimeout(() => setShake(false), 500);
+      if (err.status === 409) load();
+    } finally {
+      setBusy(false);
+    }
+  }, [canType, input, game, gameId, applyState, flash, load, activeLength, isMeaning, t]);
+
+  // "Harf al": one more letter of the current word, shown in its place (lowers the word's points).
+  // Taking the last hidden letter ends the word with 0 points, like running out of guesses.
+  const takeLetter = useCallback(async () => {
+    if (!canType || !activeWord?.canHint) return;
+    setBusy(true);
+    const pos = game.currentPosition;
+    try {
+      const { result, state } = await api(`/api/games/${gameId}/hint`, { method: 'POST' });
+      // An old message ("Yanlış! 2 tahmin hakkın kaldı") no longer applies once a letter is taken.
+      clearTimeout(toastTimer.current);
+      setToast(null);
+      if (result.wordFinished) {
+        setInput([]);
+        setReviewPos(pos);
+      }
+      applyState(state);
+    } catch (err) {
+      flash(err.message);
+      if (err.status === 409) load();
+    } finally {
+      setBusy(false);
+    }
+  }, [canType, activeWord, game, gameId, applyState, flash, load]);
+
+  const nextWord = useCallback(() => {
+    clearTimeout(toastTimer.current);
+    setToast(null);
+    setReviewPos(null);
+    setInput([]);
+  }, []);
+
+  const onKey = useCallback(
+    (key) => {
+      if (reviewPos !== null && playing && key === 'ENTER') return nextWord();
+      if (!canType) return;
+      if (key === 'ENTER') return submit();
+      if (key === 'BACK') return setInput((p) => p.slice(0, -1));
+      if (upperLettersFor(wordLang).has(key)) setInput((p) => (p.length < activeLength ? [...p, key] : p));
+    },
+    [reviewPos, playing, canType, submit, nextWord, activeLength, wordLang],
+  );
+
+  useEffect(() => {
+    function handler(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        onKey('ENTER');
+      } else if (e.key === 'Backspace') {
+        onKey('BACK');
+      } else if (e.key.length === 1) {
+        // Turkish games: Turkish upper-casing keeps I and İ apart. English games: A–Z.
+        const k = keyToLetter(wordLang, e.key);
+        if (k) onKey(k);
+      }
+    }
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [onKey, wordLang]);
+
+  // Timers, measured on the server clock.
+  const serverNow = now + skew;
+  const startedMs = game ? new Date(game.startedAt).getTime() : 0;
+  const endMs = game?.finishedAt ? new Date(game.finishedAt).getTime() : serverNow;
+  const elapsed = game ? Math.max(0, (endMs - startedMs) / 1000) : 0;
+  const remaining = game?.endsAt ? Math.max(0, (new Date(game.endsAt).getTime() - serverNow) / 1000) : null;
+
+  useEffect(() => {
+    if (playing && remaining !== null && remaining <= 0) load();
+  }, [playing, remaining, load]);
+
+  if (loadError) {
+    return (
+      <div className="card">
+        <p className="alert">{loadError}</p>
+        <Link href="/">{t('home')}</Link>
+      </div>
+    );
+  }
+  if (!game) return <p className="muted center">{t('loading')}</p>;
+
+  // Kelime türet / Word builder has its own screen.
+  if (game.mode === 'letters') {
+    return (
+      <LettersGame
+        game={game}
+        inRoom={inRoom}
+        applyState={applyState}
+        load={load}
+        remaining={remaining}
+        t={t}
+        uiLang={uiLang}
+      />
+    );
+  }
+
+  // Meaning mode gives no per-letter hints, so the keyboard stays uncolored.
+  const statuses = activeWord && !isMeaning ? letterStatuses(activeWord.guesses) : {};
+  const activeMax = activeWord?.maxGuesses ?? game?.maxGuesses ?? 5;
+  const triesLeft = activeWord ? activeMax - activeWord.guesses.length : 0;
+  const showReview = activeWord?.finished;
+
+  return (
+    <div className="game">
+      <div className="game-head">
+        <span className="pill">
+          {game.lang !== uiLang ? `${String(game.lang).toUpperCase()} · ` : ''}
+          {gameLabel(game, uiLang)}
+        </span>
+        {game.wordCount > 1 && (
+          <span className="pill">{t('wordN', { i: Math.min(activePos + 1, game.wordCount), n: game.wordCount })}</span>
+        )}
+        {(game.type === 'serial' || inRoom) && <span className="pill">⏱ {formatSeconds(elapsed)}</span>}
+        {remaining !== null && playing && (
+          <span className={`pill ${remaining < 60 ? 'warn' : ''}`}>{t('timeLeftShort', { t: formatSeconds(remaining) })}</span>
+        )}
+        <span className="pill strong">{t('pointsN', { n: game.score })}</span>
+        <HelpButton onClick={showTut} />
+      </div>
+      {tutOpen && <Tutorial mode={tutMode} onClose={hideTut} />}
+
+      {toast && (
+        <div className={`toast ${isMeaning ? 'below-clue' : ''}`} role="status">
+          {toast}
+        </div>
+      )}
+
+      {game.mode === 'opponent' && activeWord && (
+        <p className="author">{t('authorWord', { name: activeWord.author })}</p>
+      )}
+
+      {isMeaning && activeWord && (
+        <section className={`clue ${isPhrase ? 'phrase-clue' : ''}`} aria-live="polite">
+          <span className="label">
+            {t(game.mode === 'idiom' ? 'idiomClue' : game.mode === 'proverb' ? 'proverbClue' : 'clueLabel', { n: activeLength })}
+          </span>
+          {isPhrase && activeWord.phrase && <p className="phrase">{activeWord.phrase}</p>}
+          <p>{activeWord.clue}</p>
+        </section>
+      )}
+
+      {isMeaning && activeWord?.hint && activeWord.revealed > 0 && !activeWord.finished && (
+        <div className="hint-row" style={{ '--cols': activeLength }} aria-label={t('hintNote')}>
+          {activeWord.hint.map((ch, i) => (
+            <span key={i} className={`hint-tile ${ch ? 'shown' : ''}`}>
+              {ch}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {activeWord && (
+        <Board
+          key={activePos}
+          length={activeLength}
+          maxGuesses={activeMax}
+          guesses={activeWord.guesses}
+          input={input}
+          showInput={canType}
+          shake={shake}
+        />
+      )}
+
+      {showReview && (
+        <div className={`reveal ${activeWord.solved ? 'win' : 'lose'}`}>
+          {activeWord.solved ? (
+            <span>
+              {t('youGotIt')} <strong>{activeWord.answer}</strong> · {t('plusPoints', { n: activeWord.points })}
+            </span>
+          ) : activeWord.allRevealed ? (
+            <span>
+              {t('allLettersTaken')} <strong>{activeWord.answer}</strong> · {t('pointsN', { n: 0 })}
+            </span>
+          ) : (
+            <span>
+              {t('answerWas')} <strong>{activeWord.answer}</strong>
+            </span>
+          )}
+          {playing && reviewPos !== null && (
+            <button className="primary" onClick={nextWord}>
+              {t('nextWord')}
+            </button>
+          )}
+        </div>
+      )}
+
+      {isMeaning && canType && (
+        <div className="hint-bar">
+          <p className="tries">{t('triesHint', { n: triesLeft })}</p>
+          <button
+            type="button"
+            className="hint-button"
+            onClick={takeLetter}
+            disabled={!activeWord?.canHint}
+            title={t('hintNote')}
+          >
+            {activeWord?.canHint ? t('hintButton', { p: hintCostPercent(activeLength) }) : t('hintAll')}
+          </button>
+        </div>
+      )}
+
+      {playing && (
+        <Keyboard
+          statuses={statuses}
+          onKey={onKey}
+          disabled={!canType}
+          lang={wordLang}
+          label={t('keyboard')}
+          enterLabel={t('enter')}
+        />
+      )}
+
+      {!playing && <Results game={game} elapsed={elapsed} inRoom={inRoom} t={t} />}
+    </div>
+  );
+}
+
+function Results({ game, elapsed, inRoom, t }) {
+  const board = new URLSearchParams();
+  if (game.mode !== 'classic') board.set('mode', game.mode);
+  board.set('lang', game.lang);
+  return (
+    <div className="card results">
+      <h2>{game.wordsCorrect > 0 ? t('congrats') : t('gameOver')}</h2>
+      <div className="stats">
+        <div>
+          <strong>{game.score}</strong>
+          <span>{t('statPoints')}</span>
+        </div>
+        <div>
+          <strong>
+            {game.wordsCorrect}/{game.wordCount}
+          </strong>
+          <span>{t('statCorrect')}</span>
+        </div>
+        <div>
+          <strong>{formatSeconds(elapsed)}</strong>
+          <span>{t('statTime')}</span>
+        </div>
+      </div>
+      {game.timeBonus > 0 && <p className="muted center">{t('timeBonus', { n: game.timeBonus })}</p>}
+      <ul className="word-list">
+        {game.words.map((w) => (
+          <li key={w.position} className={`${w.solved ? 'ok' : 'miss'} ${w.clue || w.author ? 'with-clue' : ''}`}>
+            <span>{w.solved ? '✓' : '✗'}</span>
+            <strong>{w.answer}</strong>
+            <span className="muted">
+              {w.solved ? t('solvedOnTry', { n: w.guessesUsed, p: w.points }) : w.allRevealed ? t('allLettersRow') : t('notFound')}
+            </span>
+            {w.phrase && <span className="clue-line phrase">{fillPhrase(w.phrase, w.answer, game.lang)}</span>}
+            {w.clue && <span className="clue-line">{w.clue}</span>}
+            {w.author && <span className="clue-line">{t('authorWord', { name: w.author })}</span>}
+          </li>
+        ))}
+      </ul>
+      {!inRoom && (
+        <div className="actions">
+          <Link href="/" className="button primary">
+            {t('newGame')}
+          </Link>
+          <Link href={`/leaderboard${board.toString() ? `?${board}` : ''}`} className="button">
+            {t('leaderboard')}
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** "___ vermek" + "KULAK" → "Kulak vermek" (the phrase with its hidden word put back). */
+function fillPhrase(phrase, answer, lang) {
+  if (!answer) return phrase;
+  const locale = LOCALES[lang] ?? 'tr-TR';
+  const word = answer.toLocaleLowerCase(locale);
+  const filled = phrase.replace('___', word);
+  return phrase.startsWith('___') ? filled.charAt(0).toLocaleUpperCase(locale) + filled.slice(1) : filled;
+}

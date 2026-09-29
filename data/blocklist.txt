@@ -1,0 +1,3 @@
+# Words that must never be picked as a secret word (they are still accepted as guesses).
+# One word per line, lower case. Lines starting with # are ignored.
+# After editing, run:  npm run words:build  and then  npm run db:setup

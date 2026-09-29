@@ -1,0 +1,293 @@
+package app.kelime;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.provider.Settings;
+import android.view.Gravity;
+import android.view.View;
+import android.webkit.CookieManager;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.window.OnBackInvokedDispatcher;
+
+/**
+ * Kelime Oyunu for Android: the website (res/values/config.xml → site_url) in a full-screen
+ * WebView, behind a splash screen (the logo as letter cards) until the game has loaded.
+ * The site talks to the app through window.KelimeApp (AppBridge): invite links open Android's
+ * share sheet, and a daily reminder can be turned on (Reminders: made on the phone itself, no server
+ * or Google service). A tapped notification may carry a page to open (the "url" extra).
+ */
+public class MainActivity extends Activity {
+
+    private static final int REQUEST_NOTIFICATIONS = 7;
+    private static final long SPLASH_MIN_MS = 700;
+
+    private WebView webView;
+    private ProgressBar progress;
+    private View offline;
+    private String siteUrl;
+    private String siteHost;
+    private String siteScheme;
+    private int sitePort;
+    private View splash;
+    private long startedAt;
+
+    @SuppressLint("SetJavaScriptEnabled")
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        webView = findViewById(R.id.web);
+        progress = findViewById(R.id.progress);
+        offline = findViewById(R.id.offline);
+        splash = findViewById(R.id.splash);
+        startedAt = SystemClock.elapsedRealtime();
+        buildSplashCards();
+        findViewById(R.id.retry).setOnClickListener(v -> retry());
+
+        siteUrl = getString(R.string.site_url).trim().replaceAll("/+$", "");
+        Uri site = Uri.parse(siteUrl);
+        siteHost = site.getHost();
+        siteScheme = site.getScheme();
+        sitePort = site.getPort();
+
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setSupportMultipleWindows(false);
+        settings.setUserAgentString(settings.getUserAgentString() + " KelimeApp/1");
+        CookieManager.getInstance().setAcceptCookie(true);
+
+        webView.addJavascriptInterface(new AppBridge(this), "KelimeApp");
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onProgressChanged(WebView view, int newProgress) {
+                progress.setProgress(newProgress);
+                progress.setVisibility(newProgress < 100 ? View.VISIBLE : View.GONE);
+            }
+        });
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                if (isOwnSite(uri)) return false; // the game itself stays in the app
+                openOutside(uri); // other sites, mailto:, WhatsApp … open in their own apps
+                return true;
+            }
+
+            @Override
+            public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                offline.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                hideSplash();
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) {
+                    offline.setVisibility(View.VISIBLE);
+                    hideSplash();
+                }
+            }
+        });
+
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
+        }
+
+        String fromNotification = pageFromIntent(getIntent());
+        if (fromNotification != null) {
+            webView.loadUrl(fromNotification);
+        } else if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
+            webView.loadUrl(siteUrl + "/");
+        }
+
+        // Keep the daily reminder's alarm set (Android drops alarms when the app is force-stopped).
+        Reminders.schedule(this);
+    }
+
+    /** A tapped notification opens the game page it points to (only pages of the game itself). */
+    private String pageFromIntent(Intent intent) {
+        String path = intent != null ? intent.getStringExtra("url") : null;
+        if (path == null || !path.startsWith("/") || path.startsWith("//")) return null;
+        return siteUrl + path;
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String page = pageFromIntent(intent);
+        if (page != null) webView.loadUrl(page);
+    }
+
+    // ── Splash screen ─────────────────────────────────────────────────────────────────────
+
+    /** The logo as a row of letter cards, the first one terracotta, alternately tilted. */
+    private void buildSplashCards() {
+        LinearLayout row = findViewById(R.id.splash_cards);
+        String word = getString(R.string.splash_word);
+        float density = getResources().getDisplayMetrics().density;
+        int i = 0;
+        for (int offset = 0; offset < word.length(); ) {
+            int cp = word.codePointAt(offset);
+            offset += Character.charCount(cp);
+            TextView card = new TextView(this);
+            card.setText(new String(Character.toChars(cp)));
+            card.setGravity(Gravity.CENTER);
+            card.setTextSize(26);
+            card.setTypeface(android.graphics.Typeface.create("serif", android.graphics.Typeface.BOLD));
+            card.setTextColor(getColor(i == 0 ? R.color.on_accent : R.color.text));
+            card.setBackgroundResource(i == 0 ? R.drawable.letter_card_accent : R.drawable.letter_card);
+            card.setRotation(i % 2 == 0 ? -3f : 2.5f);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (44 * density), (int) (54 * density));
+            lp.setMargins((int) (3 * density), 0, (int) (3 * density), 0);
+            row.addView(card, lp);
+            i++;
+        }
+    }
+
+    private void hideSplash() {
+        if (splash.getVisibility() != View.VISIBLE) return;
+        long wait = Math.max(0, SPLASH_MIN_MS - (SystemClock.elapsedRealtime() - startedAt));
+        splash.postDelayed(() -> splash.animate().alpha(0f).setDuration(250)
+                .withEndAction(() -> splash.setVisibility(View.GONE)).start(), wait);
+    }
+
+    // ── Daily reminder (on the phone only, see Reminders) ─────────────────────────────────
+
+    private void tellPage() {
+        if (webView == null) return;
+        webView.evaluateJavascript(
+                "window.__kelimeReminderChanged && window.__kelimeReminderChanged('" + Reminders.status(this) + "')", null);
+    }
+
+    void setReminder(boolean enabled, int hour, int minute, String title, String body) {
+        Reminders.save(this, enabled, hour, minute, title, body);
+        if (enabled && !Reminders.permitted(this)) {
+            if (Build.VERSION.SDK_INT >= 33 && !"denied".equals(Reminders.status(this))) {
+                Reminders.markAsked(this);
+                requestPermissions(new String[] {Reminders.PERMISSION}, REQUEST_NOTIFICATIONS);
+                return;
+            }
+            openNotificationSettings();
+        }
+        tellPage();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        if (requestCode == REQUEST_NOTIFICATIONS) tellPage();
+    }
+
+    void openNotificationSettings() {
+        Intent intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+        }
+    }
+
+    // ── Called by the website (AppBridge, already on the main thread) ──────────────────────
+
+    void share(String text) {
+        Intent send = new Intent(Intent.ACTION_SEND);
+        send.setType("text/plain");
+        send.putExtra(Intent.EXTRA_TEXT, text);
+        try {
+            startActivity(Intent.createChooser(send, getString(R.string.share_title)));
+        } catch (ActivityNotFoundException ignored) {
+            // no app can share text
+        }
+    }
+
+    // ── Navigation ────────────────────────────────────────────────────────────────────────
+
+    private boolean isOwnSite(Uri uri) {
+        // Same scheme, host and port as site_url (https in the release app; http only in a debug build).
+        return siteScheme != null && siteScheme.equals(uri.getScheme())
+                && siteHost != null && siteHost.equalsIgnoreCase(uri.getHost())
+                && sitePort == uri.getPort();
+    }
+
+    private void openOutside(Uri uri) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (ActivityNotFoundException ignored) {
+            // nothing on the phone can open this link
+        }
+    }
+
+    private void retry() {
+        offline.setVisibility(View.GONE);
+        String current = webView.getUrl();
+        if (current == null || current.startsWith("about:")) webView.loadUrl(siteUrl + "/");
+        else webView.reload();
+    }
+
+    private void handleBack() {
+        if (webView.canGoBack()) webView.goBack();
+        else finish();
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onBackPressed() {
+        // Android 12 and older (13+ uses the callback registered in onCreate).
+        handleBack();
+    }
+
+    // ── Lifecycle ─────────────────────────────────────────────────────────────────────────
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        webView.onResume();
+        Reminders.markPlayedToday(this); // no reminder needed today
+        // Back from the phone's settings: the page may need to update its reminder switch.
+        tellPage();
+    }
+
+    @Override
+    protected void onPause() {
+        CookieManager.getInstance().flush(); // stay logged in
+        webView.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        webView.saveState(outState);
+    }
+
+    @Override
+    protected void onDestroy() {
+        webView.removeJavascriptInterface("KelimeApp");
+        webView.destroy();
+        super.onDestroy();
+    }
+}

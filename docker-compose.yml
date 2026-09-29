@@ -1,0 +1,73 @@
+# Kelime Oyunu on one VPS: MySQL database + the app + Caddy (HTTPS for your domain).
+#
+#   cp .env.example .env        then fill in the values
+#   docker compose up -d --build
+#   docker compose run --rm app npm run db:setup      (tables + word lists; again after every word build)
+#
+# Local test on your computer: set DOMAIN=localhost in .env and open http://localhost:3000
+# (see DEPLOY.md).
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-kelime}
+      MYSQL_USER: ${DB_USER:-kelime}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+      TZ: UTC
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--max-connections=300"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+    # Only reachable from this machine (backups, a MySQL client over an SSH tunnel), never from the internet.
+    ports:
+      - "127.0.0.1:3306:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-kelime}
+      DB_USER: ${DB_USER:-kelime}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+      ADMIN_USERNAMES: ${ADMIN_USERNAMES:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
+    volumes:
+      # Word lists: built on the server (npm run words:build …) and loaded with db:setup.
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env (your domain, or localhost)}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  mysql-data:
+  caddy-data:
+  caddy-config:

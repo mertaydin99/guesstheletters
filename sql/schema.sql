@@ -1,0 +1,265 @@
+-- Kelime Oyunu schema (MySQL 8 / TiDB compatible).
+-- Safe to run more than once: every statement is CREATE ... IF NOT EXISTS.
+--
+-- Word columns use utf8mb4_bin on purpose: the default (accent-insensitive)
+-- collations treat ı = i, ç = c, ş = s ... which would merge different words.
+-- All timestamps are stored in UTC (the app always passes them in).
+
+CREATE TABLE IF NOT EXISTS users (
+  id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email         VARCHAR(191) NOT NULL,
+  username      VARCHAR(20)  NOT NULL,
+  password_hash VARCHAR(100) NOT NULL,
+  created_at    DATETIME     NOT NULL,
+  last_seen     DATETIME     NULL,             -- last time an app page of theirs checked in (online count)
+  banned_at     DATETIME     NULL,             -- banned by an admin (reports): logged out, can't log in
+  UNIQUE KEY uq_users_email (email),
+  KEY idx_users_last_seen (last_seen),
+  UNIQUE KEY uq_users_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Secret-word pools (the common words picked at random).
+--   active = 1          → used in the classic game (5-7 letters)
+--   meaning_active = 1  → used in Kelime anlamı modu, with `clue` = its TDK meaning (answer hidden)
+CREATE TABLE IF NOT EXISTS words (
+  id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  lang           VARCHAR(2) NOT NULL DEFAULT 'tr', -- 'tr' or 'en'
+  word           VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  word_length    TINYINT UNSIGNED NOT NULL,
+  active         TINYINT(1) NOT NULL DEFAULT 1,
+  meaning_active TINYINT(1) NOT NULL DEFAULT 0,
+  clue           TEXT NULL,
+  letters_seed   TINYINT(1) NOT NULL DEFAULT 0, -- Kelime türet: common 10-letter word used for boards
+  UNIQUE KEY uq_words_lang_word (lang, word),
+  KEY idx_words_pick (word_length, active),
+  KEY idx_words_meaning (meaning_active)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Every accepted guess: the full 5-7 letter TDK list plus words confirmed by the TDK API.
+CREATE TABLE IF NOT EXISTS valid_words (
+  word     VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  source   VARCHAR(16) NOT NULL DEFAULT 'tdk-list',
+  added_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- English guesses: words confirmed by dictionaryapi.dev (source 'api'), plus the ENABLE word
+-- list (source 'list'), which is only used when the API can't be reached.
+CREATE TABLE IF NOT EXISTS valid_words_en (
+  word     VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  source   VARCHAR(8) NOT NULL DEFAULT 'list', -- 'dict' accepted at once · 'api' confirmed by dictionaryapi.dev · 'list' ENABLE, used only when the API is down
+  added_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- German, French, Spanish, Italian guesses: every word and inflected form from that language's
+-- Wiktionary (source 'list', loaded by db:setup) plus words Wiktionary's API confirmed during play ('api').
+CREATE TABLE IF NOT EXISTS valid_words_intl (
+  lang     VARCHAR(2) NOT NULL,
+  word     VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  source   VARCHAR(8) NOT NULL DEFAULT 'list',
+  added_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (lang, word)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Multiplayer challenges.
+CREATE TABLE IF NOT EXISTS rooms (
+  id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  code        CHAR(6) NOT NULL,
+  host_id     INT UNSIGNED NOT NULL,
+  word_length TINYINT UNSIGNED NOT NULL,          -- 0 in meaning mode (mixed lengths)
+  type        ENUM('single','serial') NOT NULL,
+  mode        VARCHAR(10) NOT NULL DEFAULT 'classic', -- 'classic', 'meaning', 'opponent' or 'liar'
+  lang        VARCHAR(2) NOT NULL DEFAULT 'tr',       -- language of the words: 'tr' or 'en'
+  phase       VARCHAR(10) NOT NULL DEFAULT 'play',    -- opponent: lobby → submit → guess; liar: lobby → round ⇄ vote → over
+  status      ENUM('open','closed') NOT NULL DEFAULT 'open',
+  matchmaking TINYINT(1) NOT NULL DEFAULT 0,          -- 1 = lobby match (strangers), 0 = invite link
+  deadline_at DATETIME NULL,                          -- match: countdown end in the lobby, word-entry end (opponent)
+  round_id    INT UNSIGNED NULL,                      -- Word builder: the room's letters (letter_rounds.id)
+  created_at  DATETIME NOT NULL,
+  ends_at     DATETIME NOT NULL,
+  UNIQUE KEY uq_rooms_code (code),
+  KEY idx_rooms_match (matchmaking, phase, mode, lang),
+  CONSTRAINT fk_rooms_host FOREIGN KEY (host_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Rakibine sor modu: who joined the room, and the word each player submitted.
+CREATE TABLE IF NOT EXISTS room_players (
+  room_id      INT UNSIGNED NOT NULL,
+  user_id      INT UNSIGNED NOT NULL,
+  joined_at    DATETIME NOT NULL,
+  word         VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL,
+  submitted_at DATETIME NULL,
+  eliminated   TINYINT(1) NOT NULL DEFAULT 0, -- Yalancıyı bul: voted out
+  last_seen    DATETIME NULL,                 -- lobby matches: last poll, to drop players who left
+  PRIMARY KEY (room_id, user_id),
+  KEY idx_room_players_user (user_id),          -- "the lobbies I'm waiting in" (Oyuncu bul)
+  CONSTRAINT fk_room_players_room FOREIGN KEY (room_id) REFERENCES rooms(id),
+  CONSTRAINT fk_room_players_user FOREIGN KEY (user_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- The words of a challenge, fixed when the room is created (same for every player).
+CREATE TABLE IF NOT EXISTS room_words (
+  room_id  INT UNSIGNED NOT NULL,
+  position TINYINT UNSIGNED NOT NULL,
+  word_id  INT UNSIGNED NOT NULL,
+  phrase_id INT UNSIGNED NULL, -- Deyim / Atasözü modes: the phrase (word_id = its hidden word)
+  PRIMARY KEY (room_id, position),
+  CONSTRAINT fk_room_words_room FOREIGN KEY (room_id) REFERENCES rooms(id),
+  CONSTRAINT fk_room_words_word FOREIGN KEY (word_id) REFERENCES words(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- One row per player per challenge (single player or inside a room).
+CREATE TABLE IF NOT EXISTS games (
+  id               INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id          INT UNSIGNED NOT NULL,
+  room_id          INT UNSIGNED NULL,
+  word_length      TINYINT UNSIGNED NOT NULL,          -- 0: meaning mode or Karışık (every word its own length)
+  type             ENUM('single','serial') NOT NULL,
+  mode             VARCHAR(10) NOT NULL DEFAULT 'classic', -- 'classic', 'meaning', 'opponent', 'liar' or 'letters'
+  lang             VARCHAR(2) NOT NULL DEFAULT 'tr',       -- language of the words: 'tr' or 'en'
+  status           ENUM('playing','finished') NOT NULL DEFAULT 'playing',
+  word_count       TINYINT UNSIGNED NOT NULL,
+  current_position TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  words_correct    TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  score            INT NOT NULL DEFAULT 0,
+  time_bonus       INT NOT NULL DEFAULT 0,
+  round_id         INT UNSIGNED NULL,                   -- Word builder: the letters (letter_rounds.id)
+  started_at       DATETIME NOT NULL,
+  finished_at      DATETIME NULL,
+  UNIQUE KEY uq_games_room_user (room_id, user_id),
+  KEY idx_games_leaderboard (status, finished_at),
+  KEY idx_games_user (user_id, started_at),
+  CONSTRAINT fk_games_user FOREIGN KEY (user_id) REFERENCES users(id),
+  CONSTRAINT fk_games_room FOREIGN KEY (room_id) REFERENCES rooms(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS game_words (
+  game_id      INT UNSIGNED NOT NULL,
+  position     TINYINT UNSIGNED NOT NULL,
+  word_id      INT UNSIGNED NOT NULL,
+  finished     TINYINT(1) NOT NULL DEFAULT 0,
+  solved       TINYINT(1) NOT NULL DEFAULT 0,
+  guesses_used TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  author_id    INT UNSIGNED NULL, -- Rakibine sor modu: the player who submitted this word
+  phrase_id    INT UNSIGNED NULL, -- Deyim / Atasözü modes: the phrase (word_id = its hidden word)
+  revealed     VARCHAR(40) NULL,  -- "Harf al": letter positions shown so far, e.g. "0,3"
+  PRIMARY KEY (game_id, position),
+  KEY idx_game_words_word (word_id),
+  CONSTRAINT fk_game_words_game FOREIGN KEY (game_id) REFERENCES games(id),
+  CONSTRAINT fk_game_words_word FOREIGN KEY (word_id) REFERENCES words(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS guesses (
+  id         BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  game_id    INT UNSIGNED NOT NULL,
+  position   TINYINT UNSIGNED NOT NULL,
+  guess      VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  pattern    VARCHAR(16) NOT NULL,
+  created_at DATETIME NOT NULL,
+  KEY idx_guesses_game (game_id, position),
+  CONSTRAINT fk_guesses_game FOREIGN KEY (game_id) REFERENCES games(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Yalancıyı bul modu: one row per started game (secret word, imposter, current round).
+CREATE TABLE IF NOT EXISTS liar_state (
+  room_id       INT UNSIGNED NOT NULL PRIMARY KEY,
+  word_id       INT UNSIGNED NOT NULL,
+  imposter_id   INT UNSIGNED NOT NULL,
+  imposter2_id  INT UNSIGNED NULL,  -- the second liar (games that started with more than 6 players)
+  player_count  TINYINT UNSIGNED NOT NULL,
+  round_no      TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  phase_ends_at DATETIME NOT NULL,
+  started_at    DATETIME NOT NULL,
+  winner        VARCHAR(10) NULL,  -- 'crew' or 'imposter' when the game is over
+  last_event    TEXT NULL,         -- JSON: result of the last vote
+  CONSTRAINT fk_liar_state_room FOREIGN KEY (room_id) REFERENCES rooms(id),
+  CONSTRAINT fk_liar_state_word FOREIGN KEY (word_id) REFERENCES words(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS liar_votes (
+  room_id    INT UNSIGNED NOT NULL,
+  round_no   TINYINT UNSIGNED NOT NULL,
+  voter_id   INT UNSIGNED NOT NULL,
+  target_id  INT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (room_id, round_no, voter_id),
+  CONSTRAINT fk_liar_votes_room FOREIGN KEY (room_id) REFERENCES rooms(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Room chat (Yalancıyı bul).
+CREATE TABLE IF NOT EXISTS room_messages (
+  id         BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  room_id    INT UNSIGNED NOT NULL,
+  user_id    INT UNSIGNED NOT NULL,
+  body       VARCHAR(300) NOT NULL,
+  created_at DATETIME NOT NULL,
+  KEY idx_room_messages_room (room_id, id),
+  CONSTRAINT fk_room_messages_room FOREIGN KEY (room_id) REFERENCES rooms(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Kelime türet / Word builder: one set of 10 letters (a round), shared by everyone in a room.
+--   letters  = the 10 letters in board order (lower case, no separator)
+--   possible = not used any more (kept so older databases don't need a change)
+CREATE TABLE IF NOT EXISTS letter_rounds (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  lang       VARCHAR(2) NOT NULL DEFAULT 'tr',
+  letters    VARCHAR(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  seed_word  VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  possible   MEDIUMTEXT NULL,
+  created_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Words a player formed in a Word builder game.
+CREATE TABLE IF NOT EXISTS letter_words (
+  game_id    INT UNSIGNED NOT NULL,
+  word       VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  points     SMALLINT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (game_id, word),
+  CONSTRAINT fk_letter_words_game FOREIGN KEY (game_id) REFERENCES games(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Deyim / Atasözü (Idiom / Proverb) modes: an idiom or proverb with one word hidden.
+--   Turkish from TDK; English idioms from Open English WordNet, English proverbs from MAPS.
+--   word_id = the hidden word (the answer), masked = the phrase with "___", meaning = its meaning
+CREATE TABLE IF NOT EXISTS phrases (
+  id      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  kind    VARCHAR(10) NOT NULL, -- 'idiom' or 'proverb'
+  lang    VARCHAR(2) NOT NULL DEFAULT 'tr',
+  phrase  VARCHAR(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  word_id INT UNSIGNED NOT NULL,
+  masked  VARCHAR(191) NOT NULL,
+  meaning TEXT NOT NULL,
+  active  TINYINT(1) NOT NULL DEFAULT 1,
+  UNIQUE KEY uq_phrases_lang (kind, lang, phrase),
+  KEY idx_phrases_active (kind, lang, active),
+  CONSTRAINT fk_phrases_word FOREIGN KEY (word_id) REFERENCES words(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Reports of chat messages / players (Google Play: user-generated content must be reportable).
+CREATE TABLE IF NOT EXISTS reports (
+  id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  reporter_id   INT UNSIGNED NULL,
+  reported_id   INT UNSIGNED NULL,
+  reported_name VARCHAR(40) NOT NULL,
+  room_id       INT UNSIGNED NULL,
+  message_id    INT UNSIGNED NULL,
+  message_body  VARCHAR(400) NULL,        -- copy of the reported message, kept for review
+  reason        VARCHAR(20) NOT NULL,     -- offensive, harassment, spam, username, cheating, other
+  note          VARCHAR(300) NULL,
+  status        VARCHAR(10) NOT NULL DEFAULT 'open', -- 'open' or 'done'
+  created_at    DATETIME NOT NULL,
+  handled_at    DATETIME NULL,
+  KEY idx_reports_status (status, created_at),
+  KEY idx_reports_reporter (reporter_id, created_at),
+  KEY idx_reports_reported (reported_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Players a player has blocked: their chat messages are hidden, and lobby matches never put them together.
+CREATE TABLE IF NOT EXISTS user_blocks (
+  blocker_id INT UNSIGNED NOT NULL,
+  blocked_id INT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (blocker_id, blocked_id),
+  KEY idx_user_blocks_blocked (blocked_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

@@ -1,0 +1,2 @@
+# Extra secret words to add to the pool even if the frequency list missed them.
+# They must be real TDK entries of 5, 6 or 7 letters. One per line, lower case.

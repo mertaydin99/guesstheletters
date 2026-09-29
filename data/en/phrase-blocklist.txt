@@ -1,0 +1,4 @@
+# Idioms and proverbs left out of the Idiom / Proverb modes (crude or touchy), one per line.
+take a leak
+gender is between your ears, not between your legs
+draw and quarter

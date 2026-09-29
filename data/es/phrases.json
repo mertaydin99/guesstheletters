@@ -1,0 +1,8010 @@
+{
+ "idiom": [
+  [
+   "tal vez",
+   "vez",
+   "Tal ___",
+   "Úsase para denotar que lo que se expresa es posible, pero no cierto."
+  ],
+  [
+   "buenos días",
+   "dias",
+   "Buenos ___",
+   "Expresión cordial y formal de saludo usada entre el amanecer y el mediodía."
+  ],
+  [
+   "buen día",
+   "dia",
+   "Buen ___",
+   "Expresión cordial y formal de saludo usada entre el amanecer y el mediodía."
+  ],
+  [
+   "alter ego",
+   "ego",
+   "Alter ___",
+   "Trastorno de identidad disociativo, referido a quien lleva doble vida. Es un segundo yo, a quien se atribuye personalidad distinta de la normal u original. Se trata de una persona real o imaginaria, a quien admira y…"
+  ],
+  [
+   "es decir",
+   "decir",
+   "Es ___",
+   "Úsase para introducir una aclaración, explicación o definición de lo precedente."
+  ],
+  [
+   "muchas gracias",
+   "gracias",
+   "Muchas ___",
+   "Úsase para expresar un gran agradecimiento."
+  ],
+  [
+   "tener en cuenta",
+   "cuenta",
+   "Tener en ___",
+   "Considerar a alguien o algo."
+  ],
+  [
+   "poner los cuernos",
+   "cuernos",
+   "Poner los ___",
+   "Ser infiel uno de los miembros de una pareja a las reglas de exclusividad mutua, especialmente sexual"
+  ],
+  [
+   "por favor",
+   "favor",
+   "Por ___",
+   "Expresión empleada para hacer una solicitud de manera amable o cortés."
+  ],
+  [
+   "más o menos",
+   "mas",
+   "___ o menos",
+   "De manera aproximada; en cantidad, intensidad o gradación próxima a la indicada, pero no necesariamente exactamente igual a esta."
+  ],
+  [
+   "de nuevo",
+   "nuevo",
+   "De ___",
+   "Otra vez, una vez más, repetidamente. Indica repetición de una acción o situación."
+  ],
+  [
+   "por tanto",
+   "tanto",
+   "Por ___",
+   "Por ende, en consecuencia, por eso, por ende, por tal razón, por consiguiente, como resultado, por el motivo o las razones antes mencionadas, a causa de lo que antes de ha dicho."
+  ],
+  [
+   "había una vez",
+   "vez",
+   "Había una ___",
+   "Expresión con la que se inician tradicionalmente los cuentos."
+  ],
+  [
+   "érase una vez",
+   "erase",
+   "___ una vez",
+   "Expresión con la que tradicionalmente se inician los cuentos."
+  ],
+  [
+   "acerca de",
+   "acerca",
+   "___ de",
+   "Respecto a, en lo que concierne a, en relación con."
+  ],
+  [
+   "de vez en cuando",
+   "cuando",
+   "De vez en ___",
+   "Con cierta discontinuidad en el tiempo, mediando algún tiempo entre acciones o situaciones y sin regularidad establecida, no siempre."
+  ],
+  [
+   "dejar de",
+   "dejar",
+   "___ de",
+   "Interrumpir una actividad."
+  ],
+  [
+   "buenas tardes",
+   "tardes",
+   "Buenas ___",
+   "Fórmula de saludo vespertino."
+  ],
+  [
+   "a veces",
+   "veces",
+   "A ___",
+   "En algunas ocasiones"
+  ],
+  [
+   "de repente",
+   "repente",
+   "De ___",
+   "Prontamente, sin preparación, sin discurrir o pensar."
+  ],
+  [
+   "de acuerdo",
+   "acuerdo",
+   "De ___",
+   "De la misma opinión o voluntad; con un mismo sentir, parecer o dictamen."
+  ],
+  [
+   "palo seco",
+   "seco",
+   "Palo ___",
+   "Dicho de un tipo, que carece de remates o serifas"
+  ],
+  [
+   "bautismo de fuego",
+   "fuego",
+   "Bautismo de ___",
+   "Primera experiencia de situación en combate real de un soldado o combatiente."
+  ],
+  [
+   "a lo mejor",
+   "mejor",
+   "A lo ___",
+   "Quizá, quizás, puede ser, tal vez."
+  ],
+  [
+   "dar la talla",
+   "talla",
+   "Dar la ___",
+   "Estar a la altura, dicho de una persona, ser lo suficientemente apta para ejercer una profesión u oficio."
+  ],
+  [
+   "romper el hielo",
+   "hielo",
+   "Romper el ___",
+   "Llevar a cabo alguna acción con el fin de aliviar la tensión o falta de confianza que exista en una relación o reunión concreta."
+  ],
+  [
+   "sin embargo",
+   "embargo",
+   "Sin ___",
+   "Pero, no obstante, sin que sirva de impedimento."
+  ],
+  [
+   "en persona",
+   "persona",
+   "En ___",
+   "Físicamente presente, sin intermediarios."
+  ],
+  [
+   "a pie",
+   "pie",
+   "A ___",
+   "Con los pies."
+  ],
+  [
+   "entre la espada y la pared",
+   "espada",
+   "Entre la ___ y la pared",
+   "En sentido figurado, estar en una situación difícil y comprometida."
+  ],
+  [
+   "pedir la luna",
+   "luna",
+   "Pedir la ___",
+   "En sentido figurado, pedir algo imposible."
+  ],
+  [
+   "ser todo oídos",
+   "oidos",
+   "Ser todo ___",
+   "Escuchar a algo o a alguien con mucha atención."
+  ],
+  [
+   "de ahí",
+   "ahi",
+   "De ___",
+   "Introduce un elemento como resultado o consecuencia de algo expuesto anteriormente; conecta un efecto con su origen. Esa es la causa de; de allí proviene."
+  ],
+  [
+   "estar de pie",
+   "pie",
+   "Estar de ___",
+   "Dicho de una persona: estar en posición erguida, sosteniéndose sobre los pies."
+  ],
+  [
+   "estar en la luna",
+   "luna",
+   "Estar en la ___",
+   "Hallarse ajeno a la realidad o no percibir lo que sucede alrededor."
+  ],
+  [
+   "noche y día",
+   "dia",
+   "Noche y ___",
+   "De manera continua y recurrente."
+  ],
+  [
+   "caído a la botella",
+   "botella",
+   "Caído a la ___",
+   "Que bebe alcohol en exceso y se emborracha con frecuencia."
+  ],
+  [
+   "poner la mesa",
+   "mesa",
+   "Poner la ___",
+   "Preparar los platos, cubiertos, etc. para una comida."
+  ],
+  [
+   "no obstante",
+   "obstante",
+   "No ___",
+   "A pesar de."
+  ],
+  [
+   "querer bien",
+   "bien",
+   "Querer ___",
+   "Amar."
+  ],
+  [
+   "tirar la primera piedra",
+   "piedra",
+   "Tirar la primera ___",
+   "Ser el primero en criticar algo."
+  ],
+  [
+   "sacar del armario",
+   "armario",
+   "Sacar del ___",
+   "Proceso de hacer pública la orientación sexual o la identidad de género de una persona, especialmente si es sin su consentimiento."
+  ],
+  [
+   "por ende",
+   "ende",
+   "Por ___",
+   "Por tanto, en consecuencia, por eso. Indica lo que viene como consecuencia lógica de otra cosa."
+  ],
+  [
+   "importar un pito",
+   "pito",
+   "Importar un ___",
+   "Tener poca o ninguna importancia."
+  ],
+  [
+   "sálvese quien pueda",
+   "pueda",
+   "Sálvese quien ___",
+   "Fórmula clásica en una situación de pánico, para que cada uno ponga a salvo su vida."
+  ],
+  [
+   "dar caza",
+   "caza",
+   "Dar ___",
+   "Perseguir un animal para matarlo o apresarlo"
+  ],
+  [
+   "no, gracias",
+   "gracias",
+   "No, ___",
+   "Frase de buena educación para rechazar una proposición."
+  ],
+  [
+   "por eso",
+   "eso",
+   "Por ___",
+   "Introduce un elemento como resultado o consecuencia de algo expuesto anteriormente; conecta un efecto con su origen"
+  ],
+  [
+   "tratar de tú",
+   "tratar",
+   "___ de tú",
+   "Utilizar el pronombre tú (en contraste con Usted) al hablar con una persona."
+  ],
+  [
+   "por cierto",
+   "cierto",
+   "Por ___",
+   "Se usa para cambiar de tema o introducir uno nuevo relacionado con el anterior."
+  ],
+  [
+   "morder la mano que te da de comer",
+   "comer",
+   "Morder la mano que te da de ___",
+   "Criticar o perjudicar a la persona o empresa que te proporciona ayuda o dinero."
+  ],
+  [
+   "dolor de cabeza",
+   "cabeza",
+   "Dolor de ___",
+   "Cefalea en racimo"
+  ],
+  [
+   "de lujo",
+   "lujo",
+   "De ___",
+   "Se dice de objetos o servicios que tienen características de comodidad, elegancia o calidad superiores y a menudo suntuosas."
+  ],
+  [
+   "en vivo",
+   "vivo",
+   "En ___",
+   "Directamente, en persona, o en directo."
+  ],
+  [
+   "al mismo tiempo",
+   "mismo",
+   "Al ___ tiempo",
+   "A la vez."
+  ],
+  [
+   "no tener pelos en la lengua",
+   "pelos",
+   "No tener ___ en la lengua",
+   "Dícese de alguien que habla siempre claro, incluso cuando puede molestar a alguien."
+  ],
+  [
+   "tomar el pelo",
+   "pelo",
+   "Tomar el ___",
+   "Bromear haciendo creer algo ficticio a una persona para reírse de su reacción."
+  ],
+  [
+   "hasta mañana",
+   "mañana",
+   "Hasta ___",
+   "Fórmula de despedida utilizada cuando los que se despiden saben que se van a volver a ver al día siguiente."
+  ],
+  [
+   "hasta luego",
+   "luego",
+   "Hasta ___",
+   "Despedida, que indica intención de volver a verse dentro de poco."
+  ],
+  [
+   "jugar con fuego",
+   "fuego",
+   "Jugar con ___",
+   "Hacer cosas que pueden ocasionar desgracias, calamidades o traer malas consecuencias para quien ejecuta estas acciones."
+  ],
+  [
+   "a cuatro patas",
+   "patas",
+   "A cuatro ___",
+   "A gatas."
+  ],
+  [
+   "echar una mano",
+   "mano",
+   "Echar una ___",
+   "Ayudar."
+  ],
+  [
+   "hacer fotos",
+   "fotos",
+   "Hacer ___",
+   "Utilizar una cámara fotográfica para retratar algo."
+  ],
+  [
+   "punto muerto",
+   "muerto",
+   "Punto ___",
+   "Situación en la que no se avanza ni retrocede."
+  ],
+  [
+   "tirar la toalla",
+   "toalla",
+   "Tirar la ___",
+   "Rendirse, dejar de luchar o esforzarse."
+  ],
+  [
+   "estar pez",
+   "pez",
+   "Estar ___",
+   "Carecer de conocimientos o habilidades en una materia."
+  ],
+  [
+   "de ahí que",
+   "ahi",
+   "De ___ que",
+   "Introduce una oración como resultado o consecuencia de algo expuesto anteriormente. Es por eso que."
+  ],
+  [
+   "leer entre líneas",
+   "lineas",
+   "Leer entre ___",
+   "Descubrir un sentido oculto, una segunda intención o una alusión velada, en lo que se ha dicho o escrito."
+  ],
+  [
+   "sacar fotos",
+   "fotos",
+   "Sacar ___",
+   "Utilizar una cámara fotográfica para retratar algo."
+  ],
+  [
+   "llover a cántaros",
+   "cantaros",
+   "Llover a ___",
+   "Llover mucho o con intensidad."
+  ],
+  [
+   "mar adentro",
+   "adentro",
+   "Mar ___",
+   "En dirección opuesta a la de la costa."
+  ],
+  [
+   "de la a a la zeta",
+   "zeta",
+   "De la a a la ___",
+   "Enteramente, en toda su extensión, desde el principio hasta el fin. Se dice de explicaciones, relatos o saberes."
+  ],
+  [
+   "a fuerza de",
+   "fuerza",
+   "A ___ de",
+   "Usada con un nombre para intensificar la cantidad que este expresa, o con un verbo para señalar la repetición insistente de la acción."
+  ],
+  [
+   "a pesar de",
+   "pesar",
+   "A ___ de",
+   "Indica el conjunto de obstáculos considerados para algo que aún así sucede o se lleva a cabo. Aun con la resistencia u oposición de."
+  ],
+  [
+   "por lo que respecta a",
+   "respecta",
+   "Por lo que ___ a",
+   "(se emplea como preposición para hacer referencia a un aspecto de algo) En relación con aquello que se menciona o de que se habla."
+  ],
+  [
+   "de pie",
+   "pie",
+   "De ___",
+   "En posición erguida (por oposición a echado, sentado, tumbado, etc.)"
+  ],
+  [
+   "tener que ver con",
+   "ver",
+   "Tener que ___ con",
+   "Tener una relación, relevancia o conexión lógica (de significado, semejanza, concordancia, analogía, etc.)."
+  ],
+  [
+   "tener algo que ver con",
+   "ver",
+   "Tener algo que ___ con",
+   "Tener una relación, relevancia o conexión lógica (de significado, semejanza, concordancia, analogía, etc.)."
+  ],
+  [
+   "dado que",
+   "dado",
+   "___ que",
+   "Introduce la razón, motivo o causa de algo que se ha mencionado o se va a mencionar después."
+  ],
+  [
+   "aquí y allí",
+   "alli",
+   "Aquí y ___",
+   "En varios lugares; en ningún sitio fijo."
+  ],
+  [
+   "puesto que",
+   "puesto",
+   "___ que",
+   "Introduce la razón, motivo o causa de algo que se ha mencionado o se va a mencionar después."
+  ],
+  [
+   "se puede",
+   "puede",
+   "Se ___",
+   "Fórmula para pedir autorización."
+  ],
+  [
+   "tener alguien que ver con",
+   "ver",
+   "Tener alguien que ___ con",
+   "Tener una relación, relevancia o conexión lógica (de significado, semejanza, concordancia, analogía, etc.)."
+  ],
+  [
+   "he aquí",
+   "aqui",
+   "He ___",
+   "Dirige tu atención a…"
+  ],
+  [
+   "a pelo",
+   "pelo",
+   "A ___",
+   "Dicho de la acción de montar una caballería, directamente sobre el lomo del animal, sin montura o silla."
+  ],
+  [
+   "a través",
+   "traves",
+   "A ___",
+   "Indica que se encuentra de una manera transversal o cruzada."
+  ],
+  [
+   "ser un cero a la izquierda",
+   "cero",
+   "Ser un ___ a la izquierda",
+   "Ser un completo inútil, no servir para nada, no valer nada."
+  ],
+  [
+   "echar de menos",
+   "echar",
+   "___ de menos",
+   "Sentir la ausencia o falta de alguien o algo."
+  ],
+  [
+   "al día",
+   "dia",
+   "Al ___",
+   "Sin atraso ni retraso, de un modo exacto o actualizado."
+  ],
+  [
+   "a ojo",
+   "ojo",
+   "A ___",
+   "Con imprecisión o usando una medida meramente estimada, sin ayudarse de ningún tipo de peso o medida."
+  ],
+  [
+   "un montón",
+   "monton",
+   "Un ___",
+   "Mucho de algo."
+  ],
+  [
+   "hacer luz de gas",
+   "gas",
+   "Hacer luz de ___",
+   "Tipo de abuso psicológico en la que se hace a alguien cuestionar su propia realidad."
+  ],
+  [
+   "en público",
+   "publico",
+   "En ___",
+   "De modo accesible al conocimiento general de la gente."
+  ],
+  [
+   "al lado",
+   "lado",
+   "Al ___",
+   "En un lugar próximo, a corta distancia."
+  ],
+  [
+   "tentar a la suerte",
+   "suerte",
+   "Tentar a la ___",
+   "Correr un riesgo excesivo o innecesario, creando la posibilidad de un percance."
+  ],
+  [
+   "con gusto",
+   "gusto",
+   "Con ___",
+   "Expresión para indicar que una persona está dispuesta a hacer algo (y que encuentra placer en ello)."
+  ],
+  [
+   "matar dos pájaros de un tiro",
+   "pajaros",
+   "Matar dos ___ de un tiro",
+   "Resolver dos problemas con una sola acción."
+  ],
+  [
+   "de antemano",
+   "antemano",
+   "De ___",
+   "Desde antes, con anterioridad."
+  ],
+  [
+   "acá y allá",
+   "alla",
+   "Acá y ___",
+   "En varios lugares; en ningún sitio fijo."
+  ],
+  [
+   "hacer caso",
+   "caso",
+   "Hacer ___",
+   "Escuchar, prestar la atención debida a algo o a alguien."
+  ],
+  [
+   "ni hablar",
+   "hablar",
+   "Ni ___",
+   "Expresión con la que se expresa un rechazo total de algo."
+  ],
+  [
+   "a simple vista",
+   "simple",
+   "A ___ vista",
+   "Sin ayuda de aparatos o técnicas específicas"
+  ],
+  [
+   "estar en chino",
+   "chino",
+   "Estar en ___",
+   "Ser muy difícil de comprender o descifrar; ser incomprensible o indescifrable."
+  ],
+  [
+   "ser como chino",
+   "chino",
+   "Ser como ___",
+   "Ser muy difícil de comprender o descifrar; ser incomprensible o indescifrable."
+  ],
+  [
+   "prohibido el paso",
+   "paso",
+   "Prohibido el ___",
+   "Expresión por no disponible autorizado."
+  ],
+  [
+   "hacer falta",
+   "falta",
+   "Hacer ___",
+   "Ser necesaria una cosa o persona."
+  ],
+  [
+   "pensar en la inmortalidad del cangrejo",
+   "cangrejo",
+   "Pensar en la inmortalidad del ___",
+   "Estar absorto en algún pensamiento."
+  ],
+  [
+   "pese a",
+   "pese",
+   "___ a",
+   "Indica el conjunto de obstáculos considerados para algo que aún así sucede o se lleva a cabo. Aun con la resistencia u oposición de."
+  ],
+  [
+   "la curiosidad mató al gato",
+   "gato",
+   "La curiosidad mató al ___",
+   "Se usa para advertir que alguien está indagando asuntos peligrosos o que no son de su incumbencia."
+  ],
+  [
+   "estar dentro del armario",
+   "armario",
+   "Estar dentro del ___",
+   "Situación en la que una persona LGBTI no hace pública su orientación sexual o identidad de género."
+  ],
+  [
+   "tarde o temprano",
+   "temprano",
+   "Tarde o ___",
+   "Expresión para indicar que algo ocurrirá indudablemente, aunque se intente evitar, sea antes en el tiempo, o más tarde."
+  ],
+  [
+   "un taco",
+   "taco",
+   "Un ___",
+   "Mucho de algo."
+  ],
+  [
+   "zapatero, a tus zapatos",
+   "zapatos",
+   "Zapatero, a tus ___",
+   "Se usa para criticar a los que opinan de materias de las que no entienden o que hablan de cosas que no saben."
+  ],
+  [
+   "sin querer",
+   "querer",
+   "Sin ___",
+   "Involuntariamente, sin tener la intención de hacerlo."
+  ],
+  [
+   "leer la cartilla",
+   "cartilla",
+   "Leer la ___",
+   "Reconvenir severamente a una persona y advertirle sobre la conducta correcta."
+  ],
+  [
+   "muchísimas gracias",
+   "gracias",
+   "Muchísimas ___",
+   "Úsase para expresar un agradecimiento inmenso."
+  ],
+  [
+   "llover a mares",
+   "mares",
+   "Llover a ___",
+   "Llover mucho."
+  ],
+  [
+   "hacer caso omiso",
+   "omiso",
+   "Hacer caso ___",
+   "No prestar atención, generalmente de modo deliberado; no considerar o no tener presente."
+  ],
+  [
+   "dar lección",
+   "leccion",
+   "Dar ___",
+   "Explicarla el maestro al o a los discípulos."
+  ],
+  [
+   "tentar al diablo",
+   "diablo",
+   "Tentar al ___",
+   "Correr un riesgo excesivo o innecesario, creando la posibilidad de perjudicarse."
+  ],
+  [
+   "sin disputa",
+   "disputa",
+   "Sin ___",
+   "Sí de manera absoluta, sin ningún lugar para una duda."
+  ],
+  [
+   "a punto de",
+   "punto",
+   "A ___ de",
+   "Precede a un infinitivo para expresar la inminencia de la acción o suceso indicado por el verbo: A poco (tiempo) de."
+  ],
+  [
+   "a falta de",
+   "falta",
+   "A ___ de",
+   "Empleando un recurso en sustitución de otro que no se posee."
+  ],
+  [
+   "a través de",
+   "traves",
+   "A ___ de",
+   "Por entre."
+  ],
+  [
+   "pelar la pava",
+   "pava",
+   "Pelar la ___",
+   "Tener los jóvenes conversaciones amorosas."
+  ],
+  [
+   "quiera que no",
+   "quiera",
+   "___ que no",
+   "Sin tomar en cuenta su voluntad, de todos modos."
+  ],
+  [
+   "de primera",
+   "primera",
+   "De ___",
+   "Que tiene el mejor nivel, de la mejor calidad."
+  ],
+  [
+   "dentro de",
+   "dentro",
+   "___ de",
+   "Espresión para indicar un plazo futuro de tiempo."
+  ],
+  [
+   "de viejo",
+   "viejo",
+   "De ___",
+   "Aplicado a los artículos de segunda mano, es decir usados, así como a las tiendas donde se venden."
+  ],
+  [
+   "de vuelta",
+   "vuelta",
+   "De ___",
+   "De nuevo, otra vez."
+  ],
+  [
+   "pedir prestado",
+   "prestado",
+   "Pedir ___",
+   "Solicitar a una persona que le otorgue algún bien con el compromiso de restituírselo una vez finalizado el uso que se le da."
+  ],
+  [
+   "en cuanto a",
+   "cuanto",
+   "En ___ a",
+   "Por lo que toca o corresponde a."
+  ],
+  [
+   "por lo mucho",
+   "mucho",
+   "Por lo ___",
+   "A lo sumo."
+  ],
+  [
+   "por lo que a mí respecta",
+   "respecta",
+   "Por lo que a mí ___",
+   "Expresión para indicar cómo se siente uno frente a algo, de qué manera le afecta o concierne a uno, o cuál es su parecer u opinión subjetiva, sin que necesariamente se considere que es aplicable a los demás."
+  ],
+  [
+   "a más ver",
+   "ver",
+   "A más ___",
+   "Expresión que se emplea como saludo de despedida."
+  ],
+  [
+   "recién nacido",
+   "nacido",
+   "Recién ___",
+   "Se dice del bebé desde que nace hasta transcurridos unos días o pocas semanas."
+  ],
+  [
+   "políticamente correcto",
+   "correcto",
+   "Políticamente ___",
+   "Aplica a expresiones, dichos, valoraciones o juicios que no comprometen al emisor por cumplir normas, mayormente convencionales o tradicionales, que imponen unos tabúes al lenguaje."
+  ],
+  [
+   "hablar de la mar",
+   "mar",
+   "Hablar de la ___",
+   "Hablar de algo cuya ejecución es imposible."
+  ],
+  [
+   "dar calabazas",
+   "dar",
+   "___ calabazas",
+   "Ser rechazado o no correspondido en un requerimiento amoroso."
+  ],
+  [
+   "de segunda",
+   "segunda",
+   "De ___",
+   "De mala calidad, considerado como de inferior calidad a la norma."
+  ],
+  [
+   "de mírame y no me toques",
+   "toques",
+   "De mírame y no me ___",
+   "Delicado, sensible₅; frágil."
+  ],
+  [
+   "de golpe",
+   "golpe",
+   "De ___",
+   "De una vez, de repente."
+  ],
+  [
+   "de entrada",
+   "entrada",
+   "De ___",
+   "Antes que todo lo demás; en primer lugar o término; en el comienzo; para empezar."
+  ],
+  [
+   "a merced de",
+   "merced",
+   "A ___ de",
+   "Encontrarse en una situación de dependencia o de debilidad con respecto a alguna circunstancia u otra persona."
+  ],
+  [
+   "poner la mente de uno en algo",
+   "mente",
+   "Poner la ___ de uno en algo",
+   "Concentrarse o centrar esfuerzos en la resolución de una tarea o trabajo."
+  ],
+  [
+   "tener las de ganar",
+   "ganar",
+   "Tener las de ___",
+   "Tener ventaja frente a otro."
+  ],
+  [
+   "si yo fuera tú",
+   "fuera",
+   "Si yo ___ tú",
+   "Expresión introductoria para informar o convencer a alguien de que haga o deje de hacer algo con base en la experiencia personal de quien refiere la misma."
+  ],
+  [
+   "a despecho de",
+   "despecho",
+   "A ___ de",
+   "A pesar de."
+  ],
+  [
+   "de ninguna manera",
+   "ninguna",
+   "De ___ manera",
+   "Forma enfática de rechazar o negar algo tajantemente y de plano."
+  ],
+  [
+   "hablar de broma",
+   "broma",
+   "Hablar de ___",
+   "Hablar aparentando seriedad cuando no se habla en serio."
+  ],
+  [
+   "a buen seguro",
+   "buen",
+   "A ___ seguro",
+   "Sin duda, seguro."
+  ],
+  [
+   "al pie de la letra",
+   "letra",
+   "Al pie de la ___",
+   "Siguiendo escrupulosamente las instrucciones."
+  ],
+  [
+   "con las manos en la masa",
+   "masa",
+   "Con las manos en la ___",
+   "En el momento en el que se produce el acto, especialmente referido a un hecho delictivo o reprobable."
+  ],
+  [
+   "a la deriva",
+   "deriva",
+   "A la ___",
+   "Sin rumbo o propósito previo, a merced de las eventualidades o circunstancias."
+  ],
+  [
+   "echar a la cara",
+   "cara",
+   "Echar a la ___",
+   "Reprender, reconvenir, reprochar o presionar a alguien recordándole algo censurable o un beneficio concedido."
+  ],
+  [
+   "en grande",
+   "grande",
+   "En ___",
+   "Que se considera en vastas cantidades, conjuntándolo."
+  ],
+  [
+   "pasar a mejor vida",
+   "vida",
+   "Pasar a mejor ___",
+   "Morir, dejar de vivir."
+  ],
+  [
+   "de ciento a viento",
+   "ciento",
+   "De ___ a viento",
+   "Muy raramente, casi nunca, cada mucho tiempo."
+  ],
+  [
+   "en torno a",
+   "torno",
+   "En ___ a",
+   "Acerca de."
+  ],
+  [
+   "ser de cajón",
+   "cajon",
+   "Ser de ___",
+   "Ser obvio, claro, evidente, que está fuera de toda duda."
+  ],
+  [
+   "corazón de oro",
+   "oro",
+   "Corazón de ___",
+   "Benevolencia o generosidad."
+  ],
+  [
+   "como pez en el agua",
+   "pez",
+   "Como ___ en el agua",
+   "En una situación muy cómoda, agradable o en que se sabe cómo moverse con acierto."
+  ],
+  [
+   "de cajón",
+   "cajon",
+   "De ___",
+   "Obvio, claro, evidente, que está fuera de toda duda."
+  ],
+  [
+   "echar en la cara",
+   "cara",
+   "Echar en la ___",
+   "Reprender, reconvenir, reprochar o presionar a alguien recordándole algo censurable o un beneficio concedido."
+  ],
+  [
+   "de sobra",
+   "sobra",
+   "De ___",
+   "En abundancia, excesivamente, en mayor cantidad o proporción de lo necesario."
+  ],
+  [
+   "hablar como un libro",
+   "libro",
+   "Hablar como un ___",
+   "Hablar de forma argumentada, con autoridad y elegancia."
+  ],
+  [
+   "a la tercera, va la vencida",
+   "vencida",
+   "A la tercera, va la ___",
+   "Expresión que indica que tras dos tentativas infructuosas, la tercera tendrá éxito."
+  ],
+  [
+   "cada muerte de un judío",
+   "judio",
+   "Cada muerte de un ___",
+   "Muy raramente, casi nunca, cada mucho tiempo."
+  ],
+  [
+   "de ciento en viento",
+   "ciento",
+   "De ___ en viento",
+   "Muy raramente, casi nunca, cada mucho tiempo."
+  ],
+  [
+   "hasta la vista",
+   "vista",
+   "Hasta la ___",
+   "Expresión que se emplea como saludo de despedida."
+  ],
+  [
+   "perder de vista",
+   "vista",
+   "Perder de ___",
+   "Dejar de ver una persona o cosa por haberse alejado o no alcanzar a distinguirla."
+  ],
+  [
+   "hacer el ridículo",
+   "ridiculo",
+   "Hacer el ___",
+   "Dicho de una persona, incurrir en actos o quedar en situaciones que pueden ser motivo de humillaciones y/o de burlas."
+  ],
+  [
+   "como Dios lo trajo al mundo",
+   "trajo",
+   "Como Dios lo ___ al mundo",
+   "Completamente desnudo."
+  ],
+  [
+   "en línea",
+   "linea",
+   "En ___",
+   "Por/en internet."
+  ],
+  [
+   "de sentido común",
+   "comun",
+   "De sentido ___",
+   "De acuerdo con lo que en una sociedad o cultura generalmente se consideraría lógico, razonable u obvio, especialmente con relación al bienestar, la supervivencia y la convivencia."
+  ],
+  [
+   "poner de patitas en la calle",
+   "patitas",
+   "Poner de ___ en la calle",
+   "Echar a una persona de un sitio, despedir de un lugar de trabajo o expulsar de un recinto educativo. Generalmente de manera violenta."
+  ],
+  [
+   "o sea",
+   "sea",
+   "O ___",
+   "Se utiliza para introducir la explicación, aclaración o corrección de lo anteriormente dicho."
+  ],
+  [
+   "a cada rato",
+   "rato",
+   "A cada ___",
+   "Todo el tiempo."
+  ],
+  [
+   "perder la cabeza",
+   "cabeza",
+   "Perder la ___",
+   "Faltarle u ofuscársele la razón o el juicio por algún accidente."
+  ],
+  [
+   "a primera vista",
+   "vista",
+   "A primera ___",
+   "Ligeramente y de paso en el reconocimiento de una cosa."
+  ],
+  [
+   "a mayores",
+   "mayores",
+   "A ___",
+   "Además, también, incluso."
+  ],
+  [
+   "por partes",
+   "partes",
+   "Por ___",
+   "En orden y despacio."
+  ],
+  [
+   "hablar en broma",
+   "broma",
+   "Hablar en ___",
+   "Hablar aparentando sinceridad cuando no se habla en serio."
+  ],
+  [
+   "dar en cara",
+   "cara",
+   "Dar en ___",
+   "Reprender, reconvenir, reprochar o presionar a alguien recordándole algo censurable que ha hecho o un beneficio concedido en el pasado."
+  ],
+  [
+   "al punto",
+   "punto",
+   "Al ___",
+   "Sin la menor dilación; prontamente."
+  ],
+  [
+   "hablar de burlas",
+   "burlas",
+   "Hablar de ___",
+   "Hablar aparentando franqueza cuando no se habla en serio."
+  ],
+  [
+   "de clóset",
+   "closet",
+   "De ___",
+   "Que oculta o no expresa abiertamente una parte importante de su identidad, gustos o creencias."
+  ],
+  [
+   "estar como agua para chocolate",
+   "agua",
+   "Estar como ___ para chocolate",
+   "Estar muy enfadado."
+  ],
+  [
+   "cada muerte de obispo",
+   "obispo",
+   "Cada muerte de ___",
+   "Muy raramente, casi nunca, cada mucho tiempo."
+  ],
+  [
+   "a mano limpia",
+   "limpia",
+   "A mano ___",
+   "Sin utilizar armas."
+  ],
+  [
+   "sacar en cara",
+   "cara",
+   "Sacar en ___",
+   "Reprender, reconvenir, reprochar o presionar a alguien recordándole algo censurable o un beneficio concedido."
+  ],
+  [
+   "entre broma y broma la verdad se asoma",
+   "asoma",
+   "Entre broma y broma la verdad se ___",
+   "Al hacer ciertos chistes estamos dejando ver, de forma consciente o inconsciente, lo que de verdad pensamos."
+  ],
+  [
+   "irse uno al sobre",
+   "uno",
+   "Irse ___ al sobre",
+   "Irse a la cama a dormir, especialmente cuando se está muy cansado."
+  ],
+  [
+   "hacer punto",
+   "punto",
+   "Hacer ___",
+   "Tejer a mano jerséis, medias, gorros u otras prendas."
+  ],
+  [
+   "lo prometido es deuda",
+   "deuda",
+   "Lo prometido es ___",
+   "Expresión que indica que lo que se ha prometido debe cumplirse."
+  ],
+  [
+   "cortado por el mismo patrón",
+   "patron",
+   "Cortado por el mismo ___",
+   "Muy semejante en su conducta o en su aspecto."
+  ],
+  [
+   "cuando el infierno se congele",
+   "congele",
+   "Cuando el infierno se ___",
+   "Nunca, en ningún caso."
+  ],
+  [
+   "dar la lección",
+   "leccion",
+   "Dar la ___",
+   "Decirla el discípulo al maestro."
+  ],
+  [
+   "echar en cara",
+   "cara",
+   "Echar en ___",
+   "Reprender, reconvenir, reprochar o presionar a alguien recordándole algo censurable o un beneficio concedido."
+  ],
+  [
+   "desde luego",
+   "luego",
+   "Desde ___",
+   "Por supuesto, obviamente."
+  ],
+  [
+   "cerrar la boca",
+   "boca",
+   "Cerrar la ___",
+   "Dejar de hablar."
+  ],
+  [
+   "hacer la tijera",
+   "tijera",
+   "Hacer la ___",
+   "Girar de forma accidental la cabina de un camión articulado."
+  ],
+  [
+   "nos vemos",
+   "vemos",
+   "Nos ___",
+   "Expresión que se emplea como saludo de despedida."
+  ],
+  [
+   "poner contra la pared",
+   "pared",
+   "Poner contra la ___",
+   "En sentido figurado, ser enfrentado por una persona o situación adversa sin posibilidad de escapar."
+  ],
+  [
+   "tirar en cara",
+   "cara",
+   "Tirar en ___",
+   "Reprender, reconvenir, reprochar o presionar a alguien recordándole algo censurable o un beneficio concedido."
+  ],
+  [
+   "en buen romance",
+   "romance",
+   "En buen ___",
+   "Dicho con claridad y de manera que sea comprensible para todos."
+  ],
+  [
+   "en vano",
+   "vano",
+   "En ___",
+   "Sin obtener resultados, de manera inútil."
+  ],
+  [
+   "al pie del cañón",
+   "cañon",
+   "Al pie del ___",
+   "Siempre atento y dispuesto a llevar a cabo un trabajo, deber o misión."
+  ],
+  [
+   "sin par",
+   "par",
+   "Sin ___",
+   "Sin igual."
+  ],
+  [
+   "tener un pedo",
+   "pedo",
+   "Tener un ___",
+   "Estar loco, decir incoherencias (en Argentina)."
+  ],
+  [
+   "nunca jamás",
+   "jamas",
+   "Nunca ___",
+   "Nunca"
+  ],
+  [
+   "en bruto",
+   "bruto",
+   "En ___",
+   "Sin tallar y pulir."
+  ],
+  [
+   "en torno",
+   "torno",
+   "En ___",
+   "A su alredededor:."
+  ],
+  [
+   "entre semana",
+   "semana",
+   "Entre ___",
+   "En cualquiera de los días comprendidos entre el lunes y el viernes, ambos incluidos."
+  ],
+  [
+   "leer en voz baja",
+   "baja",
+   "Leer en voz ___",
+   "Leer silenciosamente, solo para sí mismo."
+  ],
+  [
+   "tener sentido",
+   "sentido",
+   "Tener ___",
+   "Ser lógico o coherente un argumento."
+  ],
+  [
+   "lavar el cerebro",
+   "cerebro",
+   "Lavar el ___",
+   "Manipular intensamente la mente de una persona para alterar sus convicciones o valores, mediante métodos coercitivos o psicológicos."
+  ],
+  [
+   "de poca monta",
+   "monta",
+   "De poca ___",
+   "De poca importancia o valor."
+  ],
+  [
+   "echar en rostro",
+   "rostro",
+   "Echar en ___",
+   "Reprender o presionar a alguien recordándole un beneficio concedido."
+  ],
+  [
+   "a grandes rasgos",
+   "rasgos",
+   "A grandes ___",
+   "Sin entrar en detalles. De un modo general."
+  ],
+  [
+   "valer la pena",
+   "pena",
+   "Valer la ___",
+   "Estar justificado el trabajo o esfuerzo que se hace para conseguir algún beneficio ya sea material o no."
+  ],
+  [
+   "echar un polvo",
+   "polvo",
+   "Echar un ___",
+   "Realizar el coito."
+  ],
+  [
+   "a buen recaudo",
+   "recaudo",
+   "A buen ___",
+   "Seguro, bien cuidado, en buenas manos, exento de riesgo."
+  ],
+  [
+   "irse a hacer gárgaras",
+   "gargaras",
+   "Irse a hacer ___",
+   "Utilizada para exhortar a que se retire a alguien de quien no se desea su presencia."
+  ],
+  [
+   "sin cargo",
+   "cargo",
+   "Sin ___",
+   "Sin coste alguno"
+  ],
+  [
+   "meter la pata",
+   "pata",
+   "Meter la ___",
+   "Cometer un error."
+  ],
+  [
+   "buscarle el pelo al huevo",
+   "huevo",
+   "Buscarle el pelo al ___",
+   "Buscar todos los defectos posibles a algo, incluso si no los hay."
+  ],
+  [
+   "a gatas",
+   "gatas",
+   "A ___",
+   "Con los pies y manos en el suelo, como el gato y demás cuadrúpedos."
+  ],
+  [
+   "sonar a chino",
+   "chino",
+   "Sonar a ___",
+   "Ser algo incomprensible o inconcebible."
+  ],
+  [
+   "el que se pica, ajos mastica",
+   "ajos",
+   "El que se pica, ___ mastica",
+   "Indica que aquel que se siente aludido durante una conversación tiene algo que ocultar o que ver con el motivo de la alusión."
+  ],
+  [
+   "hablar de bueyes perdidos",
+   "bueyes",
+   "Hablar de ___ perdidos",
+   "Hablar de asuntos sin importancia o que no vienen al caso."
+  ],
+  [
+   "brillar por su ausencia",
+   "ausencia",
+   "Brillar por su ___",
+   "Modo de denotar el hecho de que una persona o un objeto específico no se encuentran en un lugar determinado cuando se tiene la necesidad de ello."
+  ],
+  [
+   "a palo seco",
+   "seco",
+   "A palo ___",
+   "Sin acompañamiento, sin aderezos ni adornos."
+  ],
+  [
+   "a recaudo",
+   "recaudo",
+   "A ___",
+   "Seguro, bien cuidado, en buenas manos, exento de riesgo."
+  ],
+  [
+   "tirar de talonario",
+   "tirar",
+   "___ de talonario",
+   "Pagar mucho dinero para conseguir algo."
+  ],
+  [
+   "caer en saco roto",
+   "saco",
+   "Caer en ___ roto",
+   "Ser inútil un esfuerzo, en especial, no lograr que se tenga en cuenta un consejo, petición o advertencia."
+  ],
+  [
+   "de bien",
+   "bien",
+   "De ___",
+   "Dicho de una persona, que es seria, decente, honesta y trabajadora y no anda en malos pasos."
+  ],
+  [
+   "viento en popa",
+   "popa",
+   "Viento en ___",
+   "De una manera favorable, con suerte."
+  ],
+  [
+   "dormirse en los laureles",
+   "laureles",
+   "Dormirse en los ___",
+   "Descuidar una actividad por la confianza producida por éxitos anteriores"
+  ],
+  [
+   "de más",
+   "mas",
+   "De ___",
+   "De sobra o demasía."
+  ],
+  [
+   "llevarse la palma",
+   "palma",
+   "Llevarse la ___",
+   "Ganar una competición, ser el más destacado de un grupo."
+  ],
+  [
+   "en vilo",
+   "vilo",
+   "En ___",
+   "Suspendido; sin el fundamento o apoyo necesario; sin estabilidad."
+  ],
+  [
+   "de la mano de",
+   "mano",
+   "De la ___ de",
+   "Gracias a."
+  ],
+  [
+   "oído cocina",
+   "cocina",
+   "Oído ___",
+   "Indica que se ha escuchado y entendido algo."
+  ],
+  [
+   "¿qué es eso?",
+   "eso",
+   "¿qué es ___?",
+   "Manera de preguntar sobre un asunto en específico."
+  ],
+  [
+   "eso sí que no",
+   "eso",
+   "___ sí que no",
+   "Manera enfática de rechazar o negar de plano algo."
+  ],
+  [
+   "sacar con sacacorchos",
+   "sacar",
+   "___ con sacacorchos",
+   "Extraer a la fuerza algo especialmente, refiriéndose a palabras en alguien que no quiere hablar."
+  ],
+  [
+   "de suerte que",
+   "suerte",
+   "De ___ que",
+   "De manera que, de tal forma que."
+  ],
+  [
+   "por más que",
+   "mas",
+   "Por ___ que",
+   "Se usa para ponderar la dificultad de ejecutar o conseguir una cosa, aunque se esfuercen las diligencias para su logro."
+  ],
+  [
+   "así que",
+   "asi",
+   "___ que",
+   "Denota deducción, consecuencia o resultado de una proposición antes mencionada."
+  ],
+  [
+   "de quiero y no puedo",
+   "quiero",
+   "De ___ y no puedo",
+   "Se dice de la cosa que imita algo de buena calidad, pero que no consigue engañar."
+  ],
+  [
+   "quien se pica, ajos come",
+   "ajos",
+   "Quien se pica, ___ come",
+   "Indica que aquel que se siente aludido durante una conversación tiene algo que ocultar o que ver con el motivo de la alusión."
+  ],
+  [
+   "hacer bulto",
+   "bulto",
+   "Hacer ___",
+   "Contribuir con la presencia en algún evento u ocasión, comúnmente solo para aparentar números."
+  ],
+  [
+   "de favor",
+   "favor",
+   "De ___",
+   "Gratuito."
+  ],
+  [
+   "darse cuenta",
+   "cuenta",
+   "Darse ___",
+   "Percatarse, notar, o tomar conciencia de algo"
+  ],
+  [
+   "una y no más",
+   "mas",
+   "Una y no ___",
+   "Expresión que indica decisión firme o resolución de no repetir un error."
+  ],
+  [
+   "esta y no más",
+   "mas",
+   "Esta y no ___",
+   "Expresión que indica decisión firme o resolución de no repetir un error."
+  ],
+  [
+   "a la vez",
+   "vez",
+   "A la ___",
+   "A un tiempo, simultáneamente."
+  ],
+  [
+   "de antes",
+   "antes",
+   "De ___",
+   "Anteriormente."
+  ],
+  [
+   "arder las orejas",
+   "orejas",
+   "Arder las ___",
+   "Dicho de alguien de quien se habla no estando presente."
+  ],
+  [
+   "en lugar de",
+   "lugar",
+   "En ___ de",
+   "Situación que ocurre en sustitución de otra."
+  ],
+  [
+   "no así",
+   "asi",
+   "No ___",
+   "En dos proposiciones, indica afirmación de la primera y negación de la segunda."
+  ],
+  [
+   "a como dé lugar",
+   "lugar",
+   "A como dé ___",
+   "De cualquier manera, sin pensar o reparar en las consecuencias."
+  ],
+  [
+   "puede que",
+   "puede",
+   "___ que",
+   "Es posible, quizás."
+  ],
+  [
+   "a la buena de Dios",
+   "buena",
+   "A la ___ de Dios",
+   "De forma descuidada, abandonada, de forma que puede ocurrir lo que Dios quiera."
+  ],
+  [
+   "en una de esas",
+   "esas",
+   "En una de ___",
+   "Quizá."
+  ],
+  [
+   "qué quieres",
+   "quieres",
+   "Qué ___",
+   "Forma interrogativa para conocer los deseos o intenciones de otra persona."
+  ],
+  [
+   "entre rejas",
+   "rejas",
+   "Entre ___",
+   "En prisión."
+  ],
+  [
+   "a la mano de Dios",
+   "mano",
+   "A la ___ de Dios",
+   "Con voluntad."
+  ],
+  [
+   "hacer pucheros",
+   "pucheros",
+   "Hacer ___",
+   "Gesto de estar a punto de empezar a llorar, ya sea real o fingido."
+  ],
+  [
+   "no poder más que",
+   "poder",
+   "No ___ más que",
+   "No tener más alternativa que ejecutar lo previsto, no haber otra solución."
+  ],
+  [
+   "gracias a",
+   "gracias",
+   "___ a",
+   "Por causa de."
+  ],
+  [
+   "otra que",
+   "otra",
+   "___ que",
+   "Calificador que antecede a un nombre, cuya función es introducirlo para compararlo en grado inferior (aunque similar en cierto sentido) con respecto a aquello a lo que se venía haciendo referencia en el discurso."
+  ],
+  [
+   "es más",
+   "mas",
+   "Es ___",
+   "Manera de añadir un punto para reforzar un argumento."
+  ],
+  [
+   "de paso",
+   "paso",
+   "De ___",
+   "Se dice del lugar que está en una ubicación intermedia en el camino que se toma para ir entre otros dos lugares."
+  ],
+  [
+   "que si quieres",
+   "quieres",
+   "Que si ___",
+   "Expresión de rechazo a algo que se pide o pretende."
+  ],
+  [
+   "quiero y no puedo",
+   "puedo",
+   "Quiero y no ___",
+   "Se dice de personas que intentan aparentar lo que no son, sin lograrlo."
+  ],
+  [
+   "en la vida",
+   "vida",
+   "En la ___",
+   "Nunca."
+  ],
+  [
+   "¿qué sabes tú?",
+   "sabes",
+   "¿qué ___ tú?",
+   "Expresión aplicada para las personas que acostumbran a prejuzgar y a decir las cosas sin conocer realmente el meollo del asunto."
+  ],
+  [
+   "tal que",
+   "tal",
+   "___ que",
+   "Se usa para introducir una condición que debe cumplir el sujeto u objeto gramatical mencionado."
+  ],
+  [
+   "tocar madera",
+   "madera",
+   "Tocar ___",
+   "Usada para ahuyentar una posible desgracia o evitar que algo salga mal."
+  ],
+  [
+   "a partir de",
+   "partir",
+   "A ___ de",
+   "Desde algo."
+  ],
+  [
+   "por el amor de Dios",
+   "amor",
+   "Por el ___ de Dios",
+   "Expresión que denota ruego, enojo o sorpresa."
+  ],
+  [
+   "de aquí para allí",
+   "alli",
+   "De aquí para ___",
+   "De un lugar a otro, sin quedarse en ninguno."
+  ],
+  [
+   "así es",
+   "asi",
+   "___ es",
+   "Se usa para expresar afirmación y confirmación."
+  ],
+  [
+   "de una vez por todas",
+   "vez",
+   "De una ___ por todas",
+   "Finalmente (luego de una larga espera). Úsase más para insistir con imperativos."
+  ],
+  [
+   "de cuidado",
+   "cuidado",
+   "De ___",
+   "Dicho de un individuo: Peligroso, que exige cautela."
+  ],
+  [
+   "a tiempo",
+   "tiempo",
+   "A ___",
+   "En el momento justo, ni muy tarde ni muy temprano."
+  ],
+  [
+   "cerca de",
+   "cerca",
+   "___ de",
+   "Aproximadamente; con corta diferencia; poco menos de."
+  ],
+  [
+   "a la mano",
+   "mano",
+   "A la ___",
+   "Accesible al entendimiento"
+  ],
+  [
+   "a dos",
+   "dos",
+   "A ___",
+   "En el juego de la pelota significa que ambos partidos están igualmente a treinta."
+  ],
+  [
+   "qué más quieres",
+   "quieres",
+   "Qué más ___",
+   "Respuesta negativa a alguien que cree merecer más, que pide más o es exigente, caprichoso o quisquilloso."
+  ],
+  [
+   "eso no se hace",
+   "hace",
+   "Eso no se ___",
+   "Expresión empleada como reprensión a una persona (generalmente a un niño) cuando ejecuta una acción indebida."
+  ],
+  [
+   "a costa de",
+   "costa",
+   "A ___ de",
+   "Riesgo que se asume al tratar de obtener alguna prebenda o beneficio."
+  ],
+  [
+   "a más no poder",
+   "poder",
+   "A más no ___",
+   "Muchísimo, en exceso. Demasiado."
+  ],
+  [
+   "qué te importa",
+   "importa",
+   "Qué te ___",
+   "Manera de decirle a alguien que no se entrometa en asuntos que no le incumben."
+  ],
+  [
+   "a lo que íbamos",
+   "ibamos",
+   "A lo que ___",
+   "Se usa para indicar a alguien que vuelva hablar del tema principal, tras haberse desviado de él."
+  ],
+  [
+   "de una buena vez",
+   "buena",
+   "De una ___ vez",
+   "Finalmente (luego de una larga espera). Úsase más para insistir con imperativos."
+  ],
+  [
+   "a la par",
+   "par",
+   "A la ___",
+   "Juntamente o simultáneamente."
+  ],
+  [
+   "a ver",
+   "ver",
+   "A ___",
+   "Se usa para introducir un nuevo razonamiento, generalmente en forma de respuesta a una pregunta o contraargumentación previamente formulada."
+  ],
+  [
+   "mal que bien",
+   "bien",
+   "Mal que ___",
+   "Sea como fuere."
+  ],
+  [
+   "por lo que más quieras",
+   "quieras",
+   "Por lo que más ___",
+   "Por favor, te ruego encarecidamente que."
+  ],
+  [
+   "de aquí para allá",
+   "alla",
+   "De aquí para ___",
+   "De un lugar a otro, sin quedarse en ninguno."
+  ],
+  [
+   "a poco",
+   "poco",
+   "A ___",
+   "A breve término; corto espacio de tiempo después."
+  ],
+  [
+   "más vale que",
+   "vale",
+   "Más ___ que",
+   "Se usa para exhortar a alguien a que cumpla con una determinada obligación, o a veces para que tome recaudos de un cierto peligro."
+  ],
+  [
+   "está bien",
+   "bien",
+   "Está ___",
+   "Indica que algo es de excelente calidad en una cualidad."
+  ],
+  [
+   "sí y solo si",
+   "solo",
+   "Sí y ___ si",
+   "Denota una condición sine qua non, es decir, que una cosa está supeditada a otra sin la cual no podrá llevarse a cabo, ejecutarse o consumarse."
+  ],
+  [
+   "de a huevo",
+   "huevo",
+   "De a ___",
+   "Fácil, sin dificultad."
+  ],
+  [
+   "qué quieres que le haga",
+   "haga",
+   "Qué quieres que le ___",
+   "Expresa conformismo con algo malo que ha ocurrido, especialmente si no se tiene la solución a la mano."
+  ],
+  [
+   "por qué diablos",
+   "diablos",
+   "Por qué ___",
+   "Interjección interrogativa que denota impaciencia, molestia o irritación"
+  ],
+  [
+   "pero eso sí",
+   "eso",
+   "Pero ___ sí",
+   "Forma enfática de denotar que se da consentimiento a algo bajo una condición o para denotar chantaje o amenaza."
+  ],
+  [
+   "estar a la mira",
+   "mira",
+   "Estar a la ___",
+   "Observar con particular cuidado y atención los pases y lances de un negocio o dependencia."
+  ],
+  [
+   "si bien",
+   "bien",
+   "Si ___",
+   "Denota contraposición entre dos proposiciones."
+  ],
+  [
+   "no puede ser",
+   "puede",
+   "No ___ ser",
+   "Es imposible."
+  ],
+  [
+   "no poder menos que",
+   "poder",
+   "No ___ menos que",
+   "No ser capaz de evitar algo o no resistir a una tentación."
+  ],
+  [
+   "no es el fin del mundo",
+   "mundo",
+   "No es el fin del ___",
+   "Se usa para indicar que un problema no es tan grave como parece."
+  ],
+  [
+   "a lo loco",
+   "loco",
+   "A lo ___",
+   "Sin pensar, de manera irreflexiva o impulsiva."
+  ],
+  [
+   "tener a bien",
+   "bien",
+   "Tener a ___",
+   "Predisponerse a realizar alguna cosa."
+  ],
+  [
+   "hacer de cuenta",
+   "cuenta",
+   "Hacer de ___",
+   "Fingir tener o padecer algo que no se posee."
+  ],
+  [
+   "como así me lo quiero",
+   "quiero",
+   "Como así me lo ___",
+   "Se dice de algo que sale exactamente como se deseaba."
+  ],
+  [
+   "esta y nunca más",
+   "nunca",
+   "Esta y ___ más",
+   "Expresión que indica decisión firme o resolución de no repetir un error."
+  ],
+  [
+   "con todas las de la ley",
+   "ley",
+   "Con todas las de la ___",
+   "De forma completamente justa, sin polémicas."
+  ],
+  [
+   "a una mano",
+   "mano",
+   "A una ___",
+   "Con movimiento circular que se produce siempre en un sentido."
+  ],
+  [
+   "de través",
+   "traves",
+   "De ___",
+   "En dirección transversal."
+  ],
+  [
+   "no ha lugar",
+   "lugar",
+   "No ha ___",
+   "Expresión con que se declara que no se accede a lo que se pide."
+  ],
+  [
+   "por el pronto",
+   "pronto",
+   "Por el ___",
+   "Interinamente, en el entretanto, provisionalmente."
+  ],
+  [
+   "en mi vida",
+   "vida",
+   "En mi ___",
+   "Nunca."
+  ],
+  [
+   "no me digas",
+   "digas",
+   "No me ___",
+   "Expresión para denotar asombro por algo inesperado."
+  ],
+  [
+   "como por la mano",
+   "mano",
+   "Como por la ___",
+   "Con habilidad y soltura."
+  ],
+  [
+   "a lo perro",
+   "perro",
+   "A lo ___",
+   "A lo loco."
+  ],
+  [
+   "qué quiere ser esto",
+   "quiere",
+   "Qué ___ ser esto",
+   "Expresión de extrañeza o incredulidad."
+  ],
+  [
+   "en un dos por tres",
+   "tres",
+   "En un dos por ___",
+   "En un momento, rápidamente."
+  ],
+  [
+   "de prisa",
+   "prisa",
+   "De ___",
+   "Con prontitud y celeridad."
+  ],
+  [
+   "a la de tres, va la vencida",
+   "vencida",
+   "A la de tres, va la ___",
+   "Expresión que indica que tras dos tentativas infructuosas, la tercera tendrá éxito."
+  ],
+  [
+   "no pasa nada",
+   "pasa",
+   "No ___ nada",
+   "No es problemático; es inconsecuente; está bien."
+  ],
+  [
+   "por lo tanto",
+   "tanto",
+   "Por lo ___",
+   "Por ende, en consecuencia, por eso, por tal razón, dado que, por consiguiente, como resultado, por el motivo o las razones antes mencionadas, a causa de lo que antes se ha dicho."
+  ],
+  [
+   "fuera de lugar",
+   "lugar",
+   "Fuera de ___",
+   "Inapropiado, inoportuno, especialmente si se trata de algo descortés u ofensivo."
+  ],
+  [
+   "de juro",
+   "juro",
+   "De ___",
+   "Ciertamente, por fuerza, sin remedio."
+  ],
+  [
+   "a saber",
+   "saber",
+   "A ___",
+   "Se usa para introducir más información y precisiones respecto de lo que se mencionó previamente en el discurso."
+  ],
+  [
+   "qué quiere decir eso",
+   "quiere",
+   "Qué ___ decir eso",
+   "Expresa una amenaza o advertencia ante la conducta de alguien."
+  ],
+  [
+   "hijo de su madre",
+   "madre",
+   "Hijo de su ___",
+   "Variante de hijo de puta."
+  ],
+  [
+   "eso te pasa por",
+   "pasa",
+   "Eso te ___ por",
+   "Manera de advertir a una persona de las consecuencias de sus actitudes."
+  ],
+  [
+   "a dos por tres",
+   "tres",
+   "A dos por ___",
+   "Pronta y demostrativamente."
+  ],
+  [
+   "a cara de perro",
+   "perro",
+   "A cara de ___",
+   "Hostilmente, sin concesiones."
+  ],
+  [
+   "a un largo",
+   "largo",
+   "A un ___",
+   "Dicho del rumbo de navegación: entre la posición de través y la de aleta."
+  ],
+  [
+   "tener de hijo",
+   "hijo",
+   "Tener de ___",
+   "Dominar o estar en una condición de superioridad frente a alguien."
+  ],
+  [
+   "de veras",
+   "veras",
+   "De ___",
+   "Con verdad."
+  ],
+  [
+   "con todo el peso de la ley",
+   "peso",
+   "Con todo el ___ de la ley",
+   "Dicho de un delito o crimen, sanción extrema debido a la gravedad del mismo. Puede llegar a ser pena de muerte o cadena perpetua según la legislación de cada país."
+  ],
+  [
+   "de pies a cabeza",
+   "pies",
+   "De ___ a cabeza",
+   "Completamente, totalmente."
+  ],
+  [
+   "a la vera",
+   "vera",
+   "A la ___",
+   "A la orilla."
+  ],
+  [
+   "¿a mí, que las vendo?",
+   "vendo",
+   "¿a mí, que las ___?",
+   "Manera de hacer ver a la persona que no va a caer en sus tretas y engaños porque conoce la verdad"
+  ],
+  [
+   "hijo de tu madre",
+   "madre",
+   "Hijo de tu ___",
+   "Variante de hijo de puta."
+  ],
+  [
+   "como quien no quiere la cosa",
+   "cosa",
+   "Como quien no quiere la ___",
+   "Disimuladamente, tratando de no despertar sospechas, solapada o cautelosamente."
+  ],
+  [
+   "a vista de ojos",
+   "vista",
+   "A ___ de ojos",
+   "Que uno ve por sí mismo una cosa."
+  ],
+  [
+   "ir a la par",
+   "par",
+   "Ir a la ___",
+   "Ir al mismo paso o ir todos juntos en paso firme."
+  ],
+  [
+   "no poder más",
+   "poder",
+   "No ___ más",
+   "Estar extenuado."
+  ],
+  [
+   "de fondo",
+   "fondo",
+   "De ___",
+   "Dicho de una carrera: de larga distancia."
+  ],
+  [
+   "en base a",
+   "base",
+   "En ___ a",
+   "Utilizada para introducir un fundamento sobre la situación o estado mencionado en el discurso."
+  ],
+  [
+   "por lo pronto",
+   "pronto",
+   "Por lo ___",
+   "Hasta ahora."
+  ],
+  [
+   "qué diablos",
+   "diablos",
+   "Qué ___",
+   "Úsase para enfatizar una pregunta o para expresar asombro, incredulidad o sorpresa."
+  ],
+  [
+   "poder de Dios",
+   "poder",
+   "___ de Dios",
+   "Se usa para alabar, destacar y realzar enormemente alguna cosa."
+  ],
+  [
+   "no perder de vista",
+   "vista",
+   "No perder de ___",
+   "Estar observando una persona o cosa sin apartarse de ella."
+  ],
+  [
+   "no sin antes",
+   "antes",
+   "No sin ___",
+   "Denota el hecho de que deberá ejecutarse una acción previa necesaria para llevar a cabo otra."
+  ],
+  [
+   "la policía no es tonta",
+   "tonta",
+   "La policía no es ___",
+   "Se usa para advertir a alguien que está subestimando la inteligencia de otro a quien intenta engañar."
+  ],
+  [
+   "siempre y cuando",
+   "cuando",
+   "Siempre y ___",
+   "Con tal de que. Denota la condición de que un acto o evento esté necesariamente condicionado o supeditado por otro en particular."
+  ],
+  [
+   "de suyo",
+   "suyo",
+   "De ___",
+   "Naturalmente, propiamente o sin sugestión ni ayuda ajena."
+  ],
+  [
+   "qué raro",
+   "raro",
+   "Qué ___",
+   "Expresión que denota extrañeza ante una situación fuera de lo común."
+  ],
+  [
+   "al calor de",
+   "calor",
+   "Al ___ de",
+   "Bajo la protección de."
+  ],
+  [
+   "de mentira",
+   "mentira",
+   "De ___",
+   "Que simula ser cierto, auténtico o real pero no lo es"
+  ],
+  [
+   "no dar más",
+   "dar",
+   "No ___ más",
+   "Estar muy cansado."
+  ],
+  [
+   "con las manos en la cabeza",
+   "manos",
+   "Con las ___ en la cabeza",
+   "Referido a un asunto, con adversidad, infortunio o pérdidas."
+  ],
+  [
+   "de un saque",
+   "saque",
+   "De un ___",
+   "De una sola vez."
+  ],
+  [
+   "como quiera que",
+   "quiera",
+   "Como ___ que",
+   "Grafía alternativa de comoquiera que."
+  ],
+  [
+   "estar en el ojo de la tormenta",
+   "tormenta",
+   "Estar en el ojo de la ___",
+   "Estar en el foco de atención de una situación conflictiva, polémica o difícil."
+  ],
+  [
+   "con la sangre en el ojo",
+   "sangre",
+   "Con la ___ en el ojo",
+   "Con deseos de venganza."
+  ],
+  [
+   "estar a la vista",
+   "vista",
+   "Estar a la ___",
+   "Observar con particular cuidado y atención los pases y lances de un negocio o dependencia."
+  ],
+  [
+   "a la sombra",
+   "sombra",
+   "A la ___",
+   "En la cárcel."
+  ],
+  [
+   "lo mismo",
+   "mismo",
+   "Lo ___",
+   "Se utiliza como la suma de las partes: consulte las entradas de cada término por separado."
+  ],
+  [
+   "en claro",
+   "claro",
+   "En ___",
+   "Sin dormir, y quizás con sueño."
+  ],
+  [
+   "por siempre",
+   "siempre",
+   "Por ___",
+   "Perpetuamente o por tiempo sin fin."
+  ],
+  [
+   "hacer carrera de",
+   "carrera",
+   "Hacer ___ de",
+   "Encaminar o instruir a alguien de la manera apropiada, con tal de que se consiga provecho."
+  ],
+  [
+   "a fin de cuentas",
+   "cuentas",
+   "A fin de ___",
+   "Úsase para indicar que lo dicho anteriormente no modifica lo que se mencionará, que es una conclusión que ya se había establecido explícita o implícitamente."
+  ],
+  [
+   "por ahí",
+   "ahi",
+   "Por ___",
+   "Se utiliza como la suma de las partes: consulte las entradas de cada término por separado."
+  ],
+  [
+   "qué más quisiera",
+   "quisiera",
+   "Qué más ___",
+   "Expresión irónica de rechazo a una afirmación tenida por inverosímil.."
+  ],
+  [
+   "no poder con alguien",
+   "poder",
+   "No ___ con alguien",
+   "No ser capaz de hacer entrar en razón a alguien, no ser capaz de controlarlo."
+  ],
+  [
+   "por poco",
+   "poco",
+   "Por ___",
+   "Que estuvo muy cerca de ocurrir o darse algo en específico."
+  ],
+  [
+   "palabra de hombre",
+   "hombre",
+   "Palabra de ___",
+   "Expresa una afirmación enfática, cuya validez se sostiene en el honor de quien se expresa."
+  ],
+  [
+   "en pie de guerra",
+   "guerra",
+   "En pie de ___",
+   "Listo para entrar en combate."
+  ],
+  [
+   "a sangre",
+   "sangre",
+   "A ___",
+   "Dicho de una fotografía o un objeto gráfico: que está puesto sobre la página tal que se sale de los márgenes establecidos."
+  ],
+  [
+   "darse con de todo",
+   "darse",
+   "___ con de todo",
+   "Dicho de dos personas: agredirse con todo el arsenal que tienen a disposición."
+  ],
+  [
+   "en una palabra",
+   "palabra",
+   "En una ___",
+   "Usada para denotar la brevedad o concisión con que se expresa o se dice una cosa."
+  ],
+  [
+   "en virtud de",
+   "virtud",
+   "En ___ de",
+   "En fuerza, a consecuencia o por resultado de."
+  ],
+  [
+   "no como quiera",
+   "quiera",
+   "No como ___",
+   "Se dice de algo o alguien que sobresale, que destaca."
+  ],
+  [
+   "bien, gracias",
+   "gracias",
+   "Bien, ___",
+   "Manera positiva de responder cuando una persona pregunta por otra."
+  ],
+  [
+   "conocer como a la palma de la mano",
+   "palma",
+   "Conocer como a la ___ de la mano",
+   "Saber algo o conocer algo o a alguien muy bien."
+  ],
+  [
+   "ir de mal en peor",
+   "peor",
+   "Ir de mal en ___",
+   "Empeorar una situación o cosa que ya de por sí era mala llegando incluso al grado superlativo (pésimo)."
+  ],
+  [
+   "no así como quiera",
+   "quiera",
+   "No así como ___",
+   "Se dice de algo o alguien que sobresale, que destaca."
+  ],
+  [
+   "en torno de",
+   "torno",
+   "En ___ de",
+   "Alrededor de (en su valor locativo)."
+  ],
+  [
+   "por nada del mundo",
+   "mundo",
+   "Por nada del ___",
+   "Bajo ninguna circunstancia o ningún concepto, en ningún caso."
+  ],
+  [
+   "traer de aquí para allí",
+   "alli",
+   "Traer de aquí para ___",
+   "Tener algo o a alguien en movimiento constante, sin dejarlo parar o descansar."
+  ],
+  [
+   "de todos modos",
+   "modos",
+   "De todos ___",
+   "Independientemente de cualquier situación tenga o no relación con ella."
+  ],
+  [
+   "por su cuenta",
+   "cuenta",
+   "Por su ___",
+   "Por sí solo, sin ayuda de nadie."
+  ],
+  [
+   "a la francesa",
+   "francesa",
+   "A la ___",
+   "Dicho del contenido: que se presenta usando como eje horizontal el lado más corto del papel."
+  ],
+  [
+   "a la postre",
+   "postre",
+   "A la ___",
+   "A lo último, al fin."
+  ],
+  [
+   "darse a la tarea de",
+   "tarea",
+   "Darse a la ___ de",
+   "Manera de denotar la acción llevada a cabo por otra persona. Por lo general se suele emplear en sentido negativo o peyorativo."
+  ],
+  [
+   "a la capa",
+   "capa",
+   "A la ___",
+   "Dicho de un barco: que está con las velas amuradas al revés de lo normal, de modo tal que quede quieto, moviéndose solo por el oleaje."
+  ],
+  [
+   "en pro de",
+   "pro",
+   "En ___ de",
+   "En favor de."
+  ],
+  [
+   "de gracia",
+   "gracia",
+   "De ___",
+   "Gratuitamente, sin premio ni interés alguno."
+  ],
+  [
+   "de tres al cuarto",
+   "cuarto",
+   "De tres al ___",
+   "De poco valor, calidad o importancia, poco apreciado, tenido en poca consideración."
+  ],
+  [
+   "en tanto",
+   "tanto",
+   "En ___",
+   "Mientras."
+  ],
+  [
+   "no hay derecho",
+   "derecho",
+   "No hay ___",
+   "Expresa disgusto y rechazo hacia aquello que se considera intolerable.."
+  ],
+  [
+   "de contado",
+   "contado",
+   "De ___",
+   "Sin la menor dilación; prontamente."
+  ],
+  [
+   "en serio",
+   "serio",
+   "En ___",
+   "Seriamente."
+  ],
+  [
+   "flor de un día",
+   "dia",
+   "Flor de un ___",
+   "Que no dura."
+  ],
+  [
+   "hacer el amor",
+   "amor",
+   "Hacer el ___",
+   "Tener relaciones sexuales."
+  ],
+  [
+   "a demonios",
+   "demonios",
+   "A ___",
+   "Muy mal, fatal."
+  ],
+  [
+   "de mentiras",
+   "mentiras",
+   "De ___",
+   "Que simula ser cierto, auténtico o real pero no lo es"
+  ],
+  [
+   "no querer nada con",
+   "querer",
+   "No ___ nada con",
+   "Estar disgustado con, no hablarse con."
+  ],
+  [
+   "dejar con la palabra en la boca",
+   "boca",
+   "Dejar con la palabra en la ___",
+   "Marcharse de un sitio sin escuchar a alguien que nos está hablando."
+  ],
+  [
+   "no piensa ser",
+   "piensa",
+   "No ___ ser",
+   "Expresión de negación total que significa que de ningún modo las cosas son así: De ningún modo es."
+  ],
+  [
+   "a lo bestia",
+   "bestia",
+   "A lo ___",
+   "Violentamente, sin miramientos ni cuidado."
+  ],
+  [
+   "que Dios lo tenga en su gloria",
+   "gloria",
+   "Que Dios lo tenga en su ___",
+   "Expresión piadosa para referirse a alguien que ha muerto."
+  ],
+  [
+   "cómo es posible",
+   "posible",
+   "Cómo es ___",
+   "Denota contrariedad, extrañeza o decepción."
+  ],
+  [
+   "de juzgado de guardia",
+   "juzgado",
+   "De ___ de guardia",
+   "Cosa inadmisible, absurda o sin sentido."
+  ],
+  [
+   "de bolsillo",
+   "bolsillo",
+   "De ___",
+   "Que posee la hechura y tamaño adecuados para llevarlo en la faltriquera."
+  ],
+  [
+   "ni de broma",
+   "broma",
+   "Ni de ___",
+   "De ninguna manera, absolutamente no."
+  ],
+  [
+   "en pos de",
+   "pos",
+   "En ___ de",
+   "Detrás, después de."
+  ],
+  [
+   "quieras o no",
+   "quieras",
+   "___ o no",
+   "Manera de imponer algo a la fuerza aunque la contraparte se oponga."
+  ],
+  [
+   "por si fuera poco",
+   "fuera",
+   "Por si ___ poco",
+   "Manera de añadir argumentos para reforzar el contexto de un tema en específico."
+  ],
+  [
+   "sentido arácnido",
+   "aracnido",
+   "Sentido ___",
+   "Intuición de que hay un peligro o sucede algo extraño."
+  ],
+  [
+   "para siempre",
+   "siempre",
+   "Para ___",
+   "Por todo tiempo o por tiempo indefinido."
+  ],
+  [
+   "y dale con que va a llover",
+   "llover",
+   "Y dale con que va a ___",
+   "Expresión de fastidio ante la insistencia de una persona en un asunto o ante la falta de novedad de un argumento."
+  ],
+  [
+   "de moda",
+   "moda",
+   "De ___",
+   "Dicho de una prenda de vestir, tela o color: que en la actualidad la gente lo usa o estila."
+  ],
+  [
+   "dar como para que tenga",
+   "tenga",
+   "Dar como para que ___",
+   "Llenar de golpes (a alguien)."
+  ],
+  [
+   "a la inglesa",
+   "inglesa",
+   "A la ___",
+   "Dividido de forma proporcional a lo que cada quien haya consumido, referido a la forma de pagar algo entre varias personas."
+  ],
+  [
+   "y dale con",
+   "dale",
+   "Y ___ con",
+   "Expresión de hastío ante una acción o discurso que se hace insistente, repetitivo o monótono al punto que ya cansa o aburre."
+  ],
+  [
+   "de grado",
+   "grado",
+   "De ___",
+   "Voluntaria y gustosamente."
+  ],
+  [
+   "al borde de",
+   "borde",
+   "Al ___ de",
+   "A punto de."
+  ],
+  [
+   "más se perdió en la guerra",
+   "perdio",
+   "Más se ___ en la guerra",
+   "Se usa para expresar resignación o restar importancia a un problema o contratiempo."
+  ],
+  [
+   "fuera de servicio",
+   "servicio",
+   "Fuera de ___",
+   "Dicho de una máquina, que no está en funcionamiento por hallarse en mal estado o en reparación o mantenimiento."
+  ],
+  [
+   "toda la vida",
+   "vida",
+   "Toda la ___",
+   "Desde siempre."
+  ],
+  [
+   "dar que hablar",
+   "hablar",
+   "Dar que ___",
+   "Provocar con el propio comportamiento comentarios y rumores en los demás."
+  ],
+  [
+   "andar a la mira",
+   "mira",
+   "Andar a la ___",
+   "Observar con particular cuidado y atención los pases y lances de un negocio o dependencia."
+  ],
+  [
+   "a dos manos",
+   "manos",
+   "A dos ___",
+   "Con entusiasmo e interés."
+  ],
+  [
+   "por encima de mi cadáver",
+   "cadaver",
+   "Por encima de mi ___",
+   "Se usa para oponerse enfáticamente a algo."
+  ],
+  [
+   "de allá para acá",
+   "alla",
+   "De ___ para acá",
+   "De un lugar a otro, sin quedarse en ninguno."
+  ],
+  [
+   "de acá para allá",
+   "alla",
+   "De acá para ___",
+   "De un lugar a otro, sin quedarse en ninguno."
+  ],
+  [
+   "a todo tren",
+   "tren",
+   "A todo ___",
+   "Muy rápido, todo lo que se puede en un medio dado."
+  ],
+  [
+   "venir en conocimiento de",
+   "venir",
+   "___ en conocimiento de",
+   "Tener noticia o enterarse de algo."
+  ],
+  [
+   "como para una boda",
+   "boda",
+   "Como para una ___",
+   "En gran cantidad."
+  ],
+  [
+   "hablar de veras",
+   "veras",
+   "Hablar de ___",
+   "Hablar con toda sinceridad, dando a entender que se dice lo que se pretende expresar."
+  ],
+  [
+   "tener en mucho",
+   "mucho",
+   "Tener en ___",
+   "Tener en gran estima a alguien; valorar o apreciar a alguien."
+  ],
+  [
+   "así las cosas",
+   "cosas",
+   "Así las ___",
+   "Se usa para introducir una información (a menudo al comienzo de un nuevo párrafo o tras una pausa), tomando en consideración el discurso previo, a menudo presentando algo como conclusión o consecuencia lógica."
+  ],
+  [
+   "manos a la obra",
+   "obra",
+   "Manos a la ___",
+   "Se usa para indicar que alguien ha empezado o va a comenzar a realizar un trabajo o tarea."
+  ],
+  [
+   "a vista de pájaro",
+   "pajaro",
+   "A vista de ___",
+   "Que se ven o describen los objetos desde un punto muy elevado sobre ellos."
+  ],
+  [
+   "en aras de",
+   "aras",
+   "En ___ de",
+   "Favoreciendo a; por el interés de."
+  ],
+  [
+   "a la italiana",
+   "italiana",
+   "A la ___",
+   "Dicho del contenido: que se presenta usando como eje horizontal el lado más largo del papel."
+  ],
+  [
+   "de un tirón",
+   "tiron",
+   "De un ___",
+   "Sin interrupción, de una vez."
+  ],
+  [
+   "más perdido que el hijo de Lindbergh",
+   "perdido",
+   "Más ___ que el hijo de Lindbergh",
+   "Se dice a una persona que no se le ha visto por un tiempo prolongado."
+  ],
+  [
+   "a por ellos, que son pocos y cobardes",
+   "cobardes",
+   "A por ellos, que son pocos y ___",
+   "Se usa para animar a alguien a afrontar un reto o dificultad."
+  ],
+  [
+   "amén de",
+   "amen",
+   "___ de",
+   "Añadido a lo precedente."
+  ],
+  [
+   "a caja",
+   "caja",
+   "A ___",
+   "Dicho de una fotografía o un objeto gráfico: que está puesto sobre la página tal que cae dentro de los cuatro márgenes establecidos."
+  ],
+  [
+   "dicho sea de paso",
+   "paso",
+   "Dicho sea de ___",
+   "A parte de todo lo que se mencionó."
+  ],
+  [
+   "a salvo",
+   "salvo",
+   "A ___",
+   "Que está fuera de peligro."
+  ],
+  [
+   "pagado de sí mismo",
+   "mismo",
+   "Pagado de sí ___",
+   "Arrogante, creído, presuncioso."
+  ],
+  [
+   "pensar con la cabeza",
+   "cabeza",
+   "Pensar con la ___",
+   "Dicho de una persona, actuar con sentido común, sensatez y raciocinio, aplicar estrategias adecuadas."
+  ],
+  [
+   "irse de la lengua",
+   "lengua",
+   "Irse de la ___",
+   "Contar algo que debía permanecer en secreto."
+  ],
+  [
+   "enfrente de",
+   "enfrente",
+   "___ de",
+   "En la parte anterior de alguien o algo."
+  ],
+  [
+   "poder a uno",
+   "uno",
+   "Poder a ___",
+   "Ser más fuerte, vencerlo."
+  ],
+  [
+   "hablar de repente",
+   "repente",
+   "Hablar de ___",
+   "Decir lo primero que se le ocurre a uno."
+  ],
+  [
+   "al por mayor",
+   "mayor",
+   "Al por ___",
+   "En cantidad grande."
+  ],
+  [
+   "por supuesto",
+   "supuesto",
+   "Por ___",
+   "Manera de afirmar rotundamente."
+  ],
+  [
+   "a llorar a otra parte",
+   "llorar",
+   "A ___ a otra parte",
+   "Se usa para indicar menosprecio o falta de interés ante las quejas de alguien."
+  ],
+  [
+   "llevar las de ganar",
+   "ganar",
+   "Llevar las de ___",
+   "Tener ventaja frente a otro."
+  ],
+  [
+   "tirarse con de todo",
+   "tirarse",
+   "___ con de todo",
+   "Variante de darse con de todo."
+  ],
+  [
+   "de mala muerte",
+   "mala",
+   "De ___ muerte",
+   "De poco valor o importancia, baladí, despreciable."
+  ],
+  [
+   "hacer de las suyas",
+   "suyas",
+   "Hacer de las ___",
+   "Obrar, proceder una persona según su genio y costumbre. Tómase, por lo común, en mala parte."
+  ],
+  [
+   "hablar de memoria",
+   "memoria",
+   "Hablar de ___",
+   "Decir lo primero que se le pasa a uno por la cabeza."
+  ],
+  [
+   "salir a pedir de boca",
+   "pedir",
+   "Salir a ___ de boca",
+   "Resultar algo exactamente como se deseaba."
+  ],
+  [
+   "qué niño muerto",
+   "niño",
+   "Qué ___ muerto",
+   "Expresión de negación terminante de lo previamente expresado. Va precedido de \"qué\" más la palabra que se niega.."
+  ],
+  [
+   "venir a las manos",
+   "manos",
+   "Venir a las ___",
+   "Reñir, pelear."
+  ],
+  [
+   "a juzgar por",
+   "juzgar",
+   "A ___ por",
+   "Manera de opinar sobre un asunto basándose en un criterio determinado."
+  ],
+  [
+   "a la romana",
+   "romana",
+   "A la ___",
+   "Dividido en partes iguales, especialmente referido a la forma de pagar algo."
+  ],
+  [
+   "no tener dos dedos de frente",
+   "dedos",
+   "No tener dos ___ de frente",
+   "No tener capacidad para razonar, tener muy poca inteligencia."
+  ],
+  [
+   "pasar por",
+   "pasar",
+   "___ por",
+   "Concurrir a un lugar momentáneamente."
+  ],
+  [
+   "cagado de la cabeza",
+   "cabeza",
+   "Cagado de la ___",
+   "Que no está en su sano juicio, que se comporta de forma irracional."
+  ],
+  [
+   "de todas formas",
+   "formas",
+   "De todas ___",
+   "Úsase para indicar que lo dicho anteriormente no modifica lo que se mencionará, que es una conclusión que ya se había establecido explícita o implícitamente."
+  ],
+  [
+   "cambiar de manos",
+   "manos",
+   "Cambiar de ___",
+   "Pasar una pertenencia de una persona a otra."
+  ],
+  [
+   "tratar como a un perro",
+   "perro",
+   "Tratar como a un ___",
+   "Maltratar o tratar mal, como si uno fuera un animal en vez de una persona."
+  ],
+  [
+   "fuera de serie",
+   "serie",
+   "Fuera de ___",
+   "Dicho de una persona: que su habilidad y calidad en algún rubro excede ampliamente al promedio."
+  ],
+  [
+   "a flor de piel",
+   "flor",
+   "A ___ de piel",
+   "Dicho de un sentimiento: manifiestamente expuesto y evidente."
+  ],
+  [
+   "hablar con los ojos",
+   "ojos",
+   "Hablar con los ___",
+   "Expresar con la mirada lo que se quiere decir."
+  ],
+  [
+   "dar la vida",
+   "vida",
+   "Dar la ___",
+   "Acompañado de la preposición por, denota algo que se apetece con muchas ansias o que se es capaz de hacer un gran sacrificio."
+  ],
+  [
+   "faltar a la verdad",
+   "faltar",
+   "___ a la verdad",
+   "Realizar aseveraciones o comentarios de los que se sabe que no son ciertos."
+  ],
+  [
+   "a llorar a otro lado",
+   "llorar",
+   "A ___ a otro lado",
+   "Se usa para indicar menosprecio o falta de interés ante las quejas de alguien."
+  ],
+  [
+   "con razón",
+   "razon",
+   "Con ___",
+   "Existiendo causa justificada de un fenómeno, conducta o hecho concreto."
+  ],
+  [
+   "ser la alegría de la huerta",
+   "huerta",
+   "Ser la alegría de la ___",
+   "Ser una persona optimista y con muy buen humor."
+  ],
+  [
+   "como es debido",
+   "debido",
+   "Como es ___",
+   "De manera correcta, adecuada o lógica."
+  ],
+  [
+   "pero cómo hago",
+   "hago",
+   "Pero cómo ___",
+   "Manera enfática de justificarse cuando se hace algo que no se debía o que se le dijo que no hiciera pero hubo que hacerlo por no tener otra solución o alternativa."
+  ],
+  [
+   "a lo bruto",
+   "bruto",
+   "A lo ___",
+   "De forma desmesurada."
+  ],
+  [
+   "por fin",
+   "fin",
+   "Por ___",
+   "Denota algo que se logra por primera vez, después de mucho tiempo o de mucho trabajo o esfuerzo."
+  ],
+  [
+   "en medio",
+   "medio",
+   "En ___",
+   "En la posición central de un espacio o momento, igualmente distante de los extremos."
+  ],
+  [
+   "como sea",
+   "sea",
+   "Como ___",
+   "De cualquier forma, sin tomar en cuenta las circunstancias ni reparar en las posibles consecuencias."
+  ],
+  [
+   "armar la de Dios es Cristo",
+   "armar",
+   "___ la de Dios es Cristo",
+   "Formar un lío, escándalo o barullo."
+  ],
+  [
+   "hablar con Dios",
+   "hablar",
+   "___ con Dios",
+   "Hacer oración."
+  ],
+  [
+   "con arreglo a",
+   "arreglo",
+   "Con ___ a",
+   "En conformidad con, conforme a; según."
+  ],
+  [
+   "tú te lo pierdes",
+   "pierdes",
+   "Tú te lo ___",
+   "Dicho a alguien, que le hace ver que podría no disfrutar de algo que le gusta mucho o que podría perder un privilegio."
+  ],
+  [
+   "dar a alguien de su propia medicina",
+   "medicina",
+   "Dar a alguien de su propia ___",
+   "Fastidiar o frustrar a alguien tratándolo exactamente de la misma forma que trata a los demás."
+  ],
+  [
+   "a la inversa",
+   "inversa",
+   "A la ___",
+   "Por el contrario."
+  ],
+  [
+   "que se escapa el gato",
+   "escapa",
+   "Que se ___ el gato",
+   "Se usa para advertir que se está quedando frío un lugar por tener abierta una puerta, ventana, etc.."
+  ],
+  [
+   "tirar de la lengua",
+   "lengua",
+   "Tirar de la ___",
+   "Sonsacar información a alguien."
+  ],
+  [
+   "darle a la botella",
+   "botella",
+   "Darle a la ___",
+   "Beber mucho, ser alcohólico o casi."
+  ],
+  [
+   "mentir más que dar por Dios",
+   "dar",
+   "Mentir más que ___ por Dios",
+   "Decir muchas mentiras."
+  ],
+  [
+   "por arte de magia",
+   "magia",
+   "Por arte de ___",
+   "Surgido de la nada, sin intervención humana."
+  ],
+  [
+   "tal como",
+   "tal",
+   "___ como",
+   "Igual a, semejante a."
+  ],
+  [
+   "a las tres, va la vencida",
+   "vencida",
+   "A las tres, va la ___",
+   "Expresión que indica que tras dos tentativas infructuosas, la tercera tendrá éxito."
+  ],
+  [
+   "de autor",
+   "autor",
+   "De ___",
+   "Que pertenece a la visión individual, original y distintiva de una persona."
+  ],
+  [
+   "estar en la onda",
+   "onda",
+   "Estar en la ___",
+   "Seguir las tendencias actuales o lo que está de moda."
+  ],
+  [
+   "más quemado que la pipa de un indio",
+   "pipa",
+   "Más quemado que la ___ de un indio",
+   "Muy harto, enfadado o irritado."
+  ],
+  [
+   "puede ser",
+   "puede",
+   "___ ser",
+   "Posiblemente."
+  ],
+  [
+   "la carne de burro no es transparente",
+   "burro",
+   "La carne de ___ no es transparente",
+   "Se usa para recriminar a alguien que está tapando algo que se desea ver."
+  ],
+  [
+   "más viejo que mear de pie",
+   "mear",
+   "Más viejo que ___ de pie",
+   "Muy sabido o conocido"
+  ],
+  [
+   "caer bajo el poder de alguien",
+   "bajo",
+   "Caer ___ el poder de alguien",
+   "Quedar sujeto a la voluntad de alguien, no tener independencia."
+  ],
+  [
+   "salvar de la quema",
+   "quema",
+   "Salvar de la ___",
+   "Excluir algo o a alguien de un suceso desfavorable o negativo."
+  ],
+  [
+   "por salir del paso",
+   "paso",
+   "Por salir del ___",
+   "Que se hace a la ligera para evadir una actividad que suele ser desagradable o simplemente por cumplir con tal de librarse de la misma de cualquier manera sin importar las consecuencias."
+  ],
+  [
+   "a salto de mata",
+   "salto",
+   "A ___ de mata",
+   "Desordenadamente, sin plan, cogiendo la ocasión que se presenta."
+  ],
+  [
+   "dar por",
+   "dar",
+   "___ por",
+   "Aceptar o considerar que una persona o cosa es o está como se dice, sin confirmarlo, o antes de que sea así."
+  ],
+  [
+   "a la porra",
+   "porra",
+   "A la ___",
+   "Úsase para despedir groseramente a una persona."
+  ],
+  [
+   "dar más mal que un hijo tonto",
+   "tonto",
+   "Dar más mal que un hijo ___",
+   "Comportarse de forma grosera o maleducada."
+  ],
+  [
+   "mentir más que hablar",
+   "hablar",
+   "Mentir más que ___",
+   "Decir muchas mentiras."
+  ],
+  [
+   "con la lengua fuera",
+   "lengua",
+   "Con la ___ fuera",
+   "Muy cansado o agotado."
+  ],
+  [
+   "si Dios quiere",
+   "quiere",
+   "Si Dios ___",
+   "Expresa el vivo deseo de que ocurra algo."
+  ],
+  [
+   "tirar de la cuerda",
+   "cuerda",
+   "Tirar de la ___",
+   "Variante de tirar del hilo."
+  ],
+  [
+   "con el dolor del alma",
+   "alma",
+   "Con el dolor del ___",
+   "Hacer una cosa que supone un gran sacrificio por la pérdida de algo muy querido o que se apreciaba."
+  ],
+  [
+   "no conocer al rey por la moneda",
+   "moneda",
+   "No conocer al rey por la ___",
+   "Ser muy pobre."
+  ],
+  [
+   "habido y por haber",
+   "habido",
+   "___ y por haber",
+   "Se usa para indicar que un conjunto comprende toda clase de cosas imaginables."
+  ],
+  [
+   "en cambio",
+   "cambio",
+   "En ___",
+   "Se usa para contrastar lo que se dirá con respecto a lo que se venía hablando en el discurso."
+  ],
+  [
+   "dar de baja",
+   "baja",
+   "Dar de ___",
+   "Tomar nota de la falta de un individuo, ocasionada por muerte, enfermedad, deserción, etc."
+  ],
+  [
+   "en la boca del lobo",
+   "lobo",
+   "En la boca del ___",
+   "En una situación de riesgo obvio e inminente."
+  ],
+  [
+   "como debe ser",
+   "debe",
+   "Como ___ ser",
+   "Correctamente, adecuadamente, ajustado a la normativa."
+  ],
+  [
+   "no tener abuela",
+   "abuela",
+   "No tener ___",
+   "Alabarse uno mismo."
+  ],
+  [
+   "no deber",
+   "deber",
+   "No ___",
+   "(seguido de infinitivo) Tener prohibido o vetado hacer algo en específico"
+  ],
+  [
+   "ser peor el remedio que la enfermedad",
+   "remedio",
+   "Ser peor el ___ que la enfermedad",
+   "Se dice cuando lo que se supone que va a arreglar un problema al final no hace más que empeorarlo."
+  ],
+  [
+   "tarde, mal y nunca",
+   "nunca",
+   "Tarde, mal y ___",
+   "De forma extemporánea o con escasa regularidad y de mala gana."
+  ],
+  [
+   "de pega",
+   "pega",
+   "De ___",
+   "Falso, fingido, ficticio."
+  ],
+  [
+   "¡qué asco!",
+   "asco",
+   "¡qué ___!",
+   "Manera de expresarse ante un estímulo repugnante, asqueroso o desagradable."
+  ],
+  [
+   "al filo de",
+   "filo",
+   "Al ___ de",
+   "A punto de."
+  ],
+  [
+   "no quieras saber",
+   "quieras",
+   "No ___ saber",
+   "Pondera o exalta lo relatado."
+  ],
+  [
+   "jamás y nunca",
+   "nunca",
+   "Jamás y ___",
+   "Manera enfática de reforzar la idea de algo que no se ha dado ni se dará en ninguna ocasión ni bajo ninguna circunstancia."
+  ],
+  [
+   "hasta la próxima",
+   "proxima",
+   "Hasta la ___",
+   "Manera formal de despedirse."
+  ],
+  [
+   "de quita y pon",
+   "quita",
+   "De ___ y pon",
+   "Que se puede colocar, poner, adosar, etc o lo inverso con algún medio, ya sean botones, velcro, tornillos, cremalleras, o cualquier método de fijación que no sea permanente."
+  ],
+  [
+   "alguno que otro",
+   "otro",
+   "Alguno que ___",
+   "Se refiere a un número reducido de individuos u objetos entre un conjunto mayor: algunos, pero pocos."
+  ],
+  [
+   "de todas maneras",
+   "maneras",
+   "De todas ___",
+   "Independientemente de lo que esté ocurriendo o de las circunstancias."
+  ],
+  [
+   "palabra de honor",
+   "honor",
+   "Palabra de ___",
+   "Afirmación de que algo que se dice es cierto poniendo el buen nombre como garantía."
+  ],
+  [
+   "por la tremenda",
+   "tremenda",
+   "Por la ___",
+   "De modo brutal, desconsiderado o violento."
+  ],
+  [
+   "hasta cuándo",
+   "cuando",
+   "Hasta ___",
+   "Forma enfática de denotar hastío, cansancio o molestia por algo repetitivo, aburrido o monótono."
+  ],
+  [
+   "lo único que faltaba",
+   "faltaba",
+   "Lo único que ___",
+   "Manera de expresar una sensación de que algo ha llegado al colmo de lo inimaginable o inconcebible."
+  ],
+  [
+   "así sea",
+   "sea",
+   "Así ___",
+   "Se utiliza como la suma de las partes: consulte las entradas de cada término por separado."
+  ],
+  [
+   "como Pedro por su casa",
+   "casa",
+   "Como Pedro por su ___",
+   "Con llaneza, sin respeto, ni permiso, de manera confianzuda, haciendo referencia a alguien que entra en un lugar."
+  ],
+  [
+   "sacar lo que el negro del sermón",
+   "sermon",
+   "Sacar lo que el negro del ___",
+   "No sacar provecho de una explicación, discurso, etc. por no entenderlo."
+  ],
+  [
+   "ser un sol",
+   "sol",
+   "Ser un ___",
+   "Ser muy apreciado o muy querido."
+  ],
+  [
+   "discutir sobre el sexo de los ángeles",
+   "angeles",
+   "Discutir sobre el sexo de los ___",
+   "Discutir sobre asuntos poco prácticos o importantes, especialmente cuando hay temas más importantes de los que preocuparse."
+  ],
+  [
+   "ser más viejo que la tana",
+   "tana",
+   "Ser más viejo que la ___",
+   "Ser muy viejo."
+  ],
+  [
+   "ser lo que bota la ola",
+   "bota",
+   "Ser lo que ___ la ola",
+   "Ser lo último en valor o importancia, lo más despreciable."
+  ],
+  [
+   "ser más raro que un perro verde",
+   "verde",
+   "Ser más raro que un perro ___",
+   "Ser muy raro, extraño o maniático."
+  ],
+  [
+   "la tercera es la vencida",
+   "vencida",
+   "La tercera es la ___",
+   "Expresión que indica que tras dos tentativas infructuosas, la tercera tendrá éxito."
+  ],
+  [
+   "conocer como a sus manos",
+   "manos",
+   "Conocer como a sus ___",
+   "Conocer algo o a alguien en profundidad."
+  ],
+  [
+   "a tres, va la vencida",
+   "vencida",
+   "A tres, va la ___",
+   "Expresión que indica que tras dos tentativas infructuosas, la tercera tendrá éxito."
+  ],
+  [
+   "con conocimiento de causa",
+   "causa",
+   "Con conocimiento de ___",
+   "Adrede, con toda intención."
+  ],
+  [
+   "corazón de piedra",
+   "piedra",
+   "Corazón de ___",
+   "Frialdad, insensibilidad."
+  ],
+  [
+   "al compás de",
+   "compas",
+   "Al ___ de",
+   "Al ritmo de."
+  ],
+  [
+   "eso lo saben los negros",
+   "negros",
+   "Eso lo saben los ___",
+   "Ser algo ampliamente conocido."
+  ],
+  [
+   "sin en cambio",
+   "cambio",
+   "Sin en ___",
+   "Sin embargo."
+  ],
+  [
+   "en blanco",
+   "blanco",
+   "En ___",
+   "Sin rellenar, vacío, hueco."
+  ],
+  [
+   "fuerte y al medio",
+   "medio",
+   "Fuerte y al ___",
+   "Intentando asegurar sin complicaciones."
+  ],
+  [
+   "llevarse como el perro y el gato",
+   "gato",
+   "Llevarse como el perro y el ___",
+   "Llevarse muy mal."
+  ],
+  [
+   "hacer al caso",
+   "caso",
+   "Hacer al ___",
+   "Ser adecuado, oportuno, o a propósito."
+  ],
+  [
+   "falta de respeto",
+   "respeto",
+   "Falta de ___",
+   "Dicho de una persona, que no observa las normas de decoro y comportamiento debidos."
+  ],
+  [
+   "no poder tragar a alguien",
+   "tragar",
+   "No poder ___ a alguien",
+   "No poder tolerar a alguien por considerarlo detestable o aborrecible."
+  ],
+  [
+   "saltar a los ojos",
+   "ojos",
+   "Saltar a los ___",
+   "Llamar fuertemente la atención por sus vivos colores o por otras calidades o circunstancias semejantes."
+  ],
+  [
+   "por si las moscas",
+   "moscas",
+   "Por si las ___",
+   "Por si acaso."
+  ],
+  [
+   "con una mano atrás y otra delante",
+   "delante",
+   "Con una mano atrás y otra ___",
+   "Sin posesiones de valor, con penuria y miseria."
+  ],
+  [
+   "al final del día",
+   "final",
+   "Al ___ del día",
+   "En última instancia, habiendo superado todas las dificultades (solo importará si ...)"
+  ],
+  [
+   "dar por hecho",
+   "hecho",
+   "Dar por ___",
+   "Tener la convicción o firme creencia de que algo es verdad, se va a hacer, va a suceder, se hizo, o sucedió."
+  ],
+  [
+   "a llorar a la FIFA",
+   "llorar",
+   "A ___ a la FIFA",
+   "Se usa para indicar menosprecio o falta de interés ante las quejas de alguien."
+  ],
+  [
+   "de cuerpo presente",
+   "presente",
+   "De cuerpo ___",
+   "Dicho de un cadáver: que está expuesto y preparado para llevar después al entierro."
+  ],
+  [
+   "no haber color",
+   "color",
+   "No haber ___",
+   "Expresa que una cosa es claramente superior a otra con la que se le compara."
+  ],
+  [
+   "eso lo saben hasta los negros",
+   "negros",
+   "Eso lo saben hasta los ___",
+   "Ser algo ampliamente conocido."
+  ],
+  [
+   "de refresco",
+   "refresco",
+   "De ___",
+   "De reserva, suplente."
+  ],
+  [
+   "al por menor",
+   "menor",
+   "Al por ___",
+   "En pequeñas cantidades."
+  ],
+  [
+   "por fuerza",
+   "fuerza",
+   "Por ___",
+   "Violentamente."
+  ],
+  [
+   "no me hagas reír",
+   "reir",
+   "No me hagas ___",
+   "Manera de denotar que lo que dice otra persona no es cierto o de tomar a broma o burla lo que expresa."
+  ],
+  [
+   "no quieras pensar",
+   "quieras",
+   "No ___ pensar",
+   "Pondera o exalta lo relatado."
+  ],
+  [
+   "lo menos posible",
+   "posible",
+   "Lo menos ___",
+   "Llevar algo a su mínima expresión absoluta."
+  ],
+  [
+   "con todo respeto",
+   "respeto",
+   "Con todo ___",
+   "Manera cortés de dar una opinión o hacer una observación para evitar ofender o incomodar a la contraparte."
+  ],
+  [
+   "dar a alguien una lección",
+   "leccion",
+   "Dar a alguien una ___",
+   "Hacer comprender a una persona la falta que ha cometido, corrigiéndola hábil o duramente."
+  ],
+  [
+   "en frío",
+   "frio",
+   "En ___",
+   "Sin calentar."
+  ],
+  [
+   "usar la cabeza",
+   "cabeza",
+   "Usar la ___",
+   "Aplicar la inteligencia a la resolución de un problema."
+  ],
+  [
+   "doler la lengua de decir",
+   "lengua",
+   "Doler la ___ de decir",
+   "Repetir insistentemente un sermón hasta la saciedad."
+  ],
+  [
+   "siempre en línea",
+   "linea",
+   "Siempre en ___",
+   "Dícese de un videojuego o sistema, que aplica DRM siempre activo."
+  ],
+  [
+   "dar las gracias",
+   "gracias",
+   "Dar las ___",
+   "Manifestar de palabra o por medio de ademanes el agradecimiento por el beneficio recibido."
+  ],
+  [
+   "hablar en general",
+   "general",
+   "Hablar en ___",
+   "Hablar refiriéndose a una totalidad sin citar casos concretos."
+  ],
+  [
+   "del tres al cuatro",
+   "cuatro",
+   "Del tres al ___",
+   "De poco valor, calidad o importancia, poco apreciado, tenido en poca consideración."
+  ],
+  [
+   "café para todos",
+   "cafe",
+   "___ para todos",
+   "Anuncia o llama a llevar a cabo tal trato₁ indiscriminadamente igualitario."
+  ],
+  [
+   "ni por pienso",
+   "pienso",
+   "Ni por ___",
+   "Expresa que no se tiene ni remotamente la idea o intención de la que se habla."
+  ],
+  [
+   "de cabo a rabo",
+   "rabo",
+   "De cabo a ___",
+   "De principio a fin."
+  ],
+  [
+   "a cara perro",
+   "perro",
+   "A cara ___",
+   "Hostilmente, sin concesiones."
+  ],
+  [
+   "traer de acá para allá",
+   "alla",
+   "Traer de acá para ___",
+   "Tener algo o a alguien en movimiento constante, sin dejarlo parar o descansar."
+  ],
+  [
+   "tal para cual",
+   "cual",
+   "Tal para ___",
+   "Complementarios."
+  ],
+  [
+   "por las dudas",
+   "dudas",
+   "Por las ___",
+   "Indica que lo que se dice o se hace tiene el fin de eliminar ambigüedades que podrían desencadenar futuros problemas."
+  ],
+  [
+   "otra vez",
+   "vez",
+   "Otra ___",
+   "De nuevo, reiteradamente."
+  ],
+  [
+   "a boca de jarro",
+   "jarro",
+   "A boca de ___",
+   "Variante de a bocajarro."
+  ],
+  [
+   "cuando menos",
+   "cuando",
+   "___ menos",
+   "Por lo menos, al menos."
+  ],
+  [
+   "no valer la pena",
+   "valer",
+   "No ___ la pena",
+   "Ser inútil o en vano cualquier trabajo o esfuerzo para lograr un propósito determinado que nunca se concretará."
+  ],
+  [
+   "al paso",
+   "paso",
+   "Al ___",
+   "Dicho de la captura de un peón sobre otro peón: que fue realizada inmediatamente después de que este último haya avanzado dos casillas en su primer movimiento (de la segunda a la cuarta fila), como si en realidad…"
+  ],
+  [
+   "morir como un perro",
+   "perro",
+   "Morir como un ___",
+   "Morir solo y abandonado."
+  ],
+  [
+   "por la cresta",
+   "cresta",
+   "Por la ___",
+   "Expresión de disgusto y enojo.."
+  ],
+  [
+   "de mala gana",
+   "gana",
+   "De mala ___",
+   "Con desagrado, a disgusto, obligado por la fuerza."
+  ],
+  [
+   "como a un santo dos pistolas",
+   "pistolas",
+   "Como a un santo dos ___",
+   "Referido a dos cosas, no encajar, no combinar bien o ser discordantes."
+  ],
+  [
+   "de pro",
+   "pro",
+   "De ___",
+   "Dicho de una persona: de bien."
+  ],
+  [
+   "caer de pie",
+   "pie",
+   "Caer de ___",
+   "Tener suerte."
+  ],
+  [
+   "con la lengua afuera",
+   "lengua",
+   "Con la ___ afuera",
+   "Muy cansado o agotado."
+  ],
+  [
+   "a todas luces",
+   "luces",
+   "A todas ___",
+   "Evidentemente, manifiestamente, notoriamente."
+  ],
+  [
+   "hablar como el gigante por la bragueta",
+   "bragueta",
+   "Hablar como el gigante por la ___",
+   "Dícese de quien repite desatinadamente conceptos ajenos."
+  ],
+  [
+   "a buena fe",
+   "buena",
+   "A ___ fe",
+   "Ciertamente, de seguro, sin duda."
+  ],
+  [
+   "por amor al arte",
+   "arte",
+   "Por amor al ___",
+   "Por el mero hecho de amar, sin tener ningún interés económico o que consista en algún beneficio egoísta."
+  ],
+  [
+   "ir para atrás",
+   "atras",
+   "Ir para ___",
+   "Hacer algo de la peor manera posible."
+  ],
+  [
+   "ni se te ocurra",
+   "ocurra",
+   "Ni se te ___",
+   "Manera enfática de negar rotundamente o rechazar algo de plano."
+  ],
+  [
+   "hablar por demás",
+   "demas",
+   "Hablar por ___",
+   "Expresión que demuestra lo inútil de lo que se dice por no afectar a quien nos escucha."
+  ],
+  [
+   "traer de los pelos",
+   "pelos",
+   "Traer de los ___",
+   "Ofrecer una solución subóptima, que no termina de ser del todo convincente o que tiene algunos puntos débiles a mejorar."
+  ],
+  [
+   "hacer un tiro",
+   "tiro",
+   "Hacer un ___",
+   "Tirarse un lance, intentar conseguir algo, aunque sean dudosas o escasas las posibilidades de lograrlo."
+  ],
+  [
+   "no ser rana",
+   "rana",
+   "No ser ___",
+   "Ser competente, hábil o sobresaliente."
+  ],
+  [
+   "estar en las nubes",
+   "nubes",
+   "Estar en las ___",
+   "Estar distraído o absorto"
+  ],
+  [
+   "no poder parar",
+   "parar",
+   "No poder ___",
+   "Sufrir de una intensa molestia física o emocional que causa gran desasosiego."
+  ],
+  [
+   "con el diario del lunes",
+   "lunes",
+   "Con el diario del ___",
+   "Se dice cuando se opina, juzga o critica un suceso a posteriori, es decir, una vez que el mismo se ha consumado; de modo que la crítica pierde su valor pues cualquiera cuenta con la información suficiente para realizar…"
+  ],
+  [
+   "contárselo a la abuela",
+   "abuela",
+   "Contárselo a la ___",
+   "Se usa para expresar falta de interés en lo que alguien nos cuenta."
+  ],
+  [
+   "más pesado que un collar de melones",
+   "melones",
+   "Más pesado que un collar de ___",
+   "Muy molesto o insoportable."
+  ],
+  [
+   "caerse de las manos",
+   "manos",
+   "Caerse de las ___",
+   "Referido a un texto, ser insignificante, irrelevante, aburrido o tedioso."
+  ],
+  [
+   "abierto de mente",
+   "mente",
+   "Abierto de ___",
+   "Dispuesto a considerar conceptos, ideas u opiniones nuevos y diferentes."
+  ],
+  [
+   "ahogarse en un vaso de agua",
+   "vaso",
+   "Ahogarse en un ___ de agua",
+   "Agobiarse, afligirse o formar drama por cosas de poca importancia."
+  ],
+  [
+   "de estado sólido",
+   "solido",
+   "De estado ___",
+   "Se dice de los sistemas que no requieren de ningún actuador mecánico para poder funcionar debidamente."
+  ],
+  [
+   "pasar las de Caín",
+   "pasar",
+   "___ las de Caín",
+   "Sufrir grandes dificultades y penalidades."
+  ],
+  [
+   "a todo pulmón",
+   "pulmon",
+   "A todo ___",
+   "Con toda la potencia, al máximo."
+  ],
+  [
+   "reírse de los peces de colores",
+   "colores",
+   "Reírse de los peces de ___",
+   "Reírse de las dificultades y problemas, especialmente cuando se ha pasado por sinsabores que ya se han superado."
+  ],
+  [
+   "cara de palo",
+   "palo",
+   "Cara de ___",
+   "Que dice o hace, sin inmutarse, cosas por las que debiera avergonzarse."
+  ],
+  [
+   "hasta nunca",
+   "nunca",
+   "Hasta ___",
+   "Forma de despedirse de una persona de mala manera, de echar a alguien de un sitio de modo que no regrese o para no volver a verla jamás; generalmente denota hostilidad o enemistad."
+  ],
+  [
+   "hecho un trapo de piso",
+   "trapo",
+   "Hecho un ___ de piso",
+   "Derrotado, deprimido."
+  ],
+  [
+   "en absoluto",
+   "absoluto",
+   "En ___",
+   "De una manera general, resuelta y terminante."
+  ],
+  [
+   "toma y dame",
+   "dame",
+   "Toma y ___",
+   "Contienda o competencia muy reñida donde el resultado es muy ajustado."
+  ],
+  [
+   "no tener pies ni cabeza",
+   "pies",
+   "No tener ___ ni cabeza",
+   "Ser algo absurdo."
+  ],
+  [
+   "ir por partes",
+   "partes",
+   "Ir por ___",
+   "Hacer algo ordenadamente y despacio."
+  ],
+  [
+   "a huevo",
+   "huevo",
+   "A ___",
+   "Fácil, sin dificultad."
+  ],
+  [
+   "tomar cartas en el asunto",
+   "cartas",
+   "Tomar ___ en el asunto",
+   "Encargarse, abordar o intervenir en un problema para llegar a una solución."
+  ],
+  [
+   "ser culo de mal asiento",
+   "asiento",
+   "Ser culo de mal ___",
+   "Ser muy inconstante. No permanecer mucho tiempo en un mismo oficio, lugar, compañía, etc."
+  ],
+  [
+   "hasta la bola",
+   "bola",
+   "Hasta la ___",
+   "Dicho de un lugar, lleno de gente."
+  ],
+  [
+   "de cal y canto",
+   "canto",
+   "De cal y ___",
+   "Fuerte, macizo y muy durable."
+  ],
+  [
+   "hablar al caso",
+   "caso",
+   "Hablar al ___",
+   "Hablar acertada y oportunamente."
+  ],
+  [
+   "chocolate por la noticia",
+   "noticia",
+   "Chocolate por la ___",
+   "Se dice tras el anuncio de una supuesta novedad que no es tal"
+  ],
+  [
+   "a cuatro pies",
+   "pies",
+   "A cuatro ___",
+   "Variante de a cuatro patas."
+  ],
+  [
+   "de balde",
+   "balde",
+   "De ___",
+   "En vano."
+  ],
+  [
+   "hablar por las espaldas",
+   "espaldas",
+   "Hablar por las ___",
+   "Criticar a alguien sin que esté presente."
+  ],
+  [
+   "tener un as en la manga",
+   "manga",
+   "Tener un as en la ___",
+   "Tener una ventaja o conocimiento oculto que puede ayudar a salir airoso de una dificultad."
+  ],
+  [
+   "estirar más el brazo que la manga",
+   "manga",
+   "Estirar más el brazo que la ___",
+   "Gastar por encima de las posibilidades económicas. Vivir por encima de sus medios."
+  ],
+  [
+   "estar en su elemento",
+   "elemento",
+   "Estar en su ___",
+   "Encontrarse en la situación más cómoda y agradable, o en la que más se adapta a sus gustos e inclinaciones, como el ser vivo en el medio ambiente que le es propio."
+  ],
+  [
+   "de faldas",
+   "faldas",
+   "De ___",
+   "Relativo a las mujeres."
+  ],
+  [
+   "no estar el horno para bollos",
+   "bollos",
+   "No estar el horno para ___",
+   "Significa que la situación no es propicia para hacer algo determinado."
+  ],
+  [
+   "hablar en común",
+   "comun",
+   "Hablar en ___",
+   "Hablar para todos y en general."
+  ],
+  [
+   "en serie",
+   "serie",
+   "En ___",
+   "Dicho de dos o más elementos: que comparten la misma rama, pero difieren en al menos uno de sus nodos terminales."
+  ],
+  [
+   "poner los ojos en blanco",
+   "blanco",
+   "Poner los ojos en ___",
+   "Cerrar los ojos o desviar la mirada como muestra de desprecio."
+  ],
+  [
+   "venir el mundo encima",
+   "encima",
+   "Venir el mundo ___",
+   "Percibir una situación muy desfavorable, quedar con el ánimo seriamente afectado debido a algún evento."
+  ],
+  [
+   "pasar uno algo por el forro",
+   "forro",
+   "Pasar uno algo por el ___",
+   "Tomar muy poca importancia a una advertencia o al cumplimiento de una norma."
+  ],
+  [
+   "hacer de tripas corazón",
+   "tripas",
+   "Hacer de ___ corazón",
+   "Sobreponerse a un evento aciago o adverso."
+  ],
+  [
+   "salirse de madre",
+   "madre",
+   "Salirse de ___",
+   "Estar una situación fuera de control, estar una situación muy por encima de lo que se considera normal o deseable."
+  ],
+  [
+   "al final",
+   "final",
+   "Al ___",
+   "Úsase para indicar que lo dicho anteriormente no modifica lo que se mencionará, que es una conclusión que ya se había establecido explícita o implícitamente."
+  ],
+  [
+   "hasta siempre",
+   "siempre",
+   "Hasta ___",
+   "Manera de despedirse de una persona cuando no se le va a volver a ver en mucho tiempo o quizá no se vuelvan a ver jamás."
+  ],
+  [
+   "cuatro de copas",
+   "copas",
+   "Cuatro de ___",
+   "Dicho de una persona: insignificante."
+  ],
+  [
+   "ser un balazo para",
+   "balazo",
+   "Ser un ___ para",
+   "Ser muy bueno en algo."
+  ],
+  [
+   "llamar la atención",
+   "atencion",
+   "Llamar la ___",
+   "Interesar mucho un asunto específico."
+  ],
+  [
+   "abrir la puerta",
+   "puerta",
+   "Abrir la ___",
+   "Dar la oportunidad para que algo ocurra o se desarrolle."
+  ],
+  [
+   "hacer bomba de humo",
+   "humo",
+   "Hacer bomba de ___",
+   "Irse de un sitio sin despedirse."
+  ],
+  [
+   "a voces",
+   "voces",
+   "A ___",
+   "A gritos o en voz alta."
+  ],
+  [
+   "no decir ni ahí te pudras",
+   "pudras",
+   "No decir ni ahí te ___",
+   "No decir nada, no dar explicaciones."
+  ],
+  [
+   "como Perico por su casa",
+   "casa",
+   "Como Perico por su ___",
+   "Sin respeto, sin cuidado, sin guardar las formas y sin el permiso conveniente, en referencia a alguien que entra en un sitio."
+  ],
+  [
+   "de entidad",
+   "entidad",
+   "De ___",
+   "De substancia, de consideración, de valor."
+  ],
+  [
+   "hasta la bandera",
+   "bandera",
+   "Hasta la ___",
+   "Dicho de un lugar, lleno de gente."
+  ],
+  [
+   "irse de lengua",
+   "lengua",
+   "Irse de ___",
+   "Revelar un secreto, hablar de más."
+  ],
+  [
+   "ser de chupete",
+   "chupete",
+   "Ser de ___",
+   "Frase con que se pondera que algunas cosas son delicadas y de buen gusto."
+  ],
+  [
+   "a reclamar a la FIFA",
+   "reclamar",
+   "A ___ a la FIFA",
+   "Se usa para indicar menosprecio o falta de interés ante las quejas de alguien."
+  ],
+  [
+   "sacar la vuelta",
+   "vuelta",
+   "Sacar la ___",
+   "Engañar, ser infiel en un matrimonio."
+  ],
+  [
+   "dejar en la nebulosa",
+   "nebulosa",
+   "Dejar en la ___",
+   "Dejar en el aire, dejar sin aclarar."
+  ],
+  [
+   "te arranco la cabeza",
+   "arranco",
+   "Te ___ la cabeza",
+   "Fórmula contundente de amenaza."
+  ],
+  [
+   "no tener todos los patitos en fila",
+   "patitos",
+   "No tener todos los ___ en fila",
+   "Dicho de una persona: tener una deficiencia en las capacidades mentales."
+  ],
+  [
+   "a los tumbos",
+   "tumbos",
+   "A los ___",
+   "Con dificultades."
+  ],
+  [
+   "alimentar a la bestia",
+   "bestia",
+   "Alimentar a la ___",
+   "Colaborar de forma imprudente para acrecentar algo que puede resultar dañino."
+  ],
+  [
+   "poner en tela de juicio",
+   "tela",
+   "Poner en ___ de juicio",
+   "Expresa dudas acerca de la legalidad o certeza de un hecho."
+  ],
+  [
+   "aquí paz y después gloria",
+   "gloria",
+   "Aquí paz y después ___",
+   "Expresión con que se da por solucionado un problema o por concluido un asunto."
+  ],
+  [
+   "tener el mono",
+   "mono",
+   "Tener el ___",
+   "Sufrir alteraciones desagradables del estado psíquico o físico por carencia de una sustancia a la que se es adicto."
+  ],
+  [
+   "pasar por el aro",
+   "aro",
+   "Pasar por el ___",
+   "Acceder a hacer lo que no se desea."
+  ],
+  [
+   "querer el oro y el moro",
+   "moro",
+   "Querer el oro y el ___",
+   "Pedir lo que no se puede conseguir, lo imposible."
+  ],
+  [
+   "estar como una seda",
+   "seda",
+   "Estar como una ___",
+   "Estar sin problemas o dificultades."
+  ],
+  [
+   "de color rosa",
+   "rosa",
+   "De color ___",
+   "Sencillamente alegre o excesivamente positivo, a veces ignorando aspectos negativos."
+  ],
+  [
+   "ni mucho menos",
+   "mucho",
+   "Ni ___ menos",
+   "Indica una negación rotunda y absoluta, incluso mayor que una primera."
+  ],
+  [
+   "a media voz",
+   "media",
+   "A ___ voz",
+   "En voz baja, o más baja que el tono regular."
+  ],
+  [
+   "como un libro abierto",
+   "abierto",
+   "Como un libro ___",
+   "Con total claridad y precisión."
+  ],
+  [
+   "las armas las carga el diablo",
+   "carga",
+   "Las armas las ___ el diablo",
+   "Se usa para recalcar lo peligrosas que son las armas de fuego y lo cuidadoso que hay que ser con su manejo"
+  ],
+  [
+   "bajar a tierra",
+   "tierra",
+   "Bajar a ___",
+   "Pasar en limpio o esclarecer las ideas de un discurso."
+  ],
+  [
+   "a mano abierta",
+   "abierta",
+   "A mano ___",
+   "Con generosidad y empeño."
+  ],
+  [
+   "vigésimo tercero",
+   "tercero",
+   "Vigésimo ___",
+   "Que ocupa el puesto siguiente al vigésimo segundo en una serie ordenada."
+  ],
+  [
+   "vivir en un frasco",
+   "frasco",
+   "Vivir en un ___",
+   "No tener contacto con la realidad o noción de ella."
+  ],
+  [
+   "hacer un frío que pela",
+   "pela",
+   "Hacer un frío que ___",
+   "Hacer mucho frío."
+  ],
+  [
+   "sacar el cuerpo",
+   "cuerpo",
+   "Sacar el ___",
+   "Esquivar o eludir algún deber, obligación o persona."
+  ],
+  [
+   "¿qué hora es? manzanas traigo",
+   "manzanas",
+   "¿qué hora es? ___ traigo",
+   "Se usa para burlarse de los que responden a una cuestión diciendo algo que no guarda relación con lo que se pregunta."
+  ],
+  [
+   "meter en el mismo saco",
+   "saco",
+   "Meter en el mismo ___",
+   "Tratar o considerar del mismo modo a personas que deberían serlo de forma diferente en función de la situación personal de cada cual."
+  ],
+  [
+   "más se perdió en Cuba",
+   "perdio",
+   "Más se ___ en Cuba",
+   "Se usa para expresar resignación o restar importancia a un problema o contratiempo."
+  ],
+  [
+   "como un tronco",
+   "tronco",
+   "Como un ___",
+   "Profundamente dormido."
+  ],
+  [
+   "a humo de pajas",
+   "pajas",
+   "A humo de ___",
+   "Sin pensar, sin lógica, sin pararse a considerar lo que se dice o hace."
+  ],
+  [
+   "la vaca se olvida que fue ternera",
+   "ternera",
+   "La vaca se olvida que fue ___",
+   "Indica que hay que ser indulgente con los fallos de los que son más jóvenes o menos experimentados que uno mismo, ya que todos hemos cometido errores en el pasado."
+  ],
+  [
+   "a puerta fría",
+   "fria",
+   "A puerta ___",
+   "Dicho de una venta, a un comprador que no ha demostrado interés previo en el producto"
+  ],
+  [
+   "no poder consigo mismo",
+   "consigo",
+   "No poder ___ mismo",
+   "Estar aburrido a más no poder."
+  ],
+  [
+   "dar la nota",
+   "nota",
+   "Dar la ___",
+   "Llamar o atraer la atención por tener un comportamiento inapropiado o no acorde a lo esperado."
+  ],
+  [
+   "a media vista",
+   "media",
+   "A ___ vista",
+   "Ligeramente y de paso en el reconocimiento de una cosa."
+  ],
+  [
+   "hablar hasta por los codos",
+   "codos",
+   "Hablar hasta por los ___",
+   "Hablar mucho y sin decir nada con sustancia."
+  ],
+  [
+   "que me quiten lo bailado",
+   "bailado",
+   "Que me quiten lo ___",
+   "Enfatiza que los réditos de los buenos momentos pasados no pueden perderse, aún si el resultado eventual de los mismos no es completamente satisfactorio."
+  ],
+  [
+   "a la pata coja",
+   "coja",
+   "A la pata ___",
+   "Con una pierna levantada y encogida y saltando con la otra."
+  ],
+  [
+   "so pena de",
+   "pena",
+   "So ___ de",
+   "En caso contrario, se sufrirá la exposición a."
+  ],
+  [
+   "pasarse de la raya",
+   "raya",
+   "Pasarse de la ___",
+   "Excederse, ir más allá de lo debido."
+  ],
+  [
+   "la Biblia en pasta",
+   "pasta",
+   "La Biblia en ___",
+   "Se usa para hacer referencia a un texto, listado, explicación, discurso, etc. muy farragoso o incomprensible o para hablar de un encargo muy trabajoso o inútil."
+  ],
+  [
+   "trabajar como un chino",
+   "chino",
+   "Trabajar como un ___",
+   "Trabajar mucho."
+  ],
+  [
+   "ser el mismo perro con diferente collar",
+   "collar",
+   "Ser el mismo perro con diferente ___",
+   "A pesar de que las personas o las condiciones se hayan modificado, la situación es muy similar a la anterior."
+  ],
+  [
+   "dar por perdido",
+   "perdido",
+   "Dar por ___",
+   "Abandonar la búsqueda de algo al dificultarse su hallazgo."
+  ],
+  [
+   "tira la piedra y esconde la mano",
+   "esconde",
+   "Tira la piedra y ___ la mano",
+   "Dicho de una persona, que se comporta de manera cínica o con hipocresía haciéndose el desentendido a sabiendas de que es culpable."
+  ],
+  [
+   "manzana de la discordia",
+   "manzana",
+   "___ de la discordia",
+   "Se utiliza para referirse al motivo u origen de un problema, a aquello que provoca de forma intencionada conflictos o desacuerdos, donde inicialmente no existían."
+  ],
+  [
+   "hablar por los codos",
+   "codos",
+   "Hablar por los ___",
+   "Hablar mucho y sin decir nada que tenga relevancia."
+  ],
+  [
+   "no dar pelota",
+   "pelota",
+   "No dar ___",
+   "No hacer caso, no prestar atención."
+  ],
+  [
+   "por menor",
+   "menor",
+   "Por ___",
+   "Se usa cuando las cosas se venden menudamente y no en grueso."
+  ],
+  [
+   "hablar en plata",
+   "plata",
+   "Hablar en ___",
+   "Decir las cosas como son, especialmente cuando éstas no se muestran favorables."
+  ],
+  [
+   "salvar la ropa",
+   "ropa",
+   "Salvar la ___",
+   "Escapar de una situación de apuros y evitar la catástrofe total tras haber fallado un cometido."
+  ],
+  [
+   "dar en la tecla",
+   "tecla",
+   "Dar en la ___",
+   "Acertar en una predicción o en una acción."
+  ],
+  [
+   "dar la gana",
+   "gana",
+   "Dar la ___",
+   "Sentir la voluntad de querer hacer algo por motu propio. Generalmente denotando insubordinación o desobediencia."
+  ],
+  [
+   "tener más miedo que siete viejas",
+   "viejas",
+   "Tener más miedo que siete ___",
+   "Tener mucho miedo."
+  ],
+  [
+   "hacer agua",
+   "agua",
+   "Hacer ___",
+   "Tener un desempeño pobre."
+  ],
+  [
+   "no dejar títere con cabeza",
+   "titere",
+   "No dejar ___ con cabeza",
+   "Arrasar con todo."
+  ],
+  [
+   "del montón",
+   "monton",
+   "Del ___",
+   "Normal, mediocre, que no destaca para bien ni para mal."
+  ],
+  [
+   "romper el corazón",
+   "corazon",
+   "Romper el ___",
+   "Causarle a alguien gran tristeza o aflicción."
+  ],
+  [
+   "de paisano",
+   "paisano",
+   "De ___",
+   "Referido a la forma de vestir de un militar o policía; que va con ropa normal en lugar de su uniforme."
+  ],
+  [
+   "darse de baja",
+   "baja",
+   "Darse de ___",
+   "Cesar en el ejercicio de una industria o profesión."
+  ],
+  [
+   "no pasar naranja",
+   "naranja",
+   "No pasar ___",
+   "No suceder cosa alguna."
+  ],
+  [
+   "pasar la pelota",
+   "pelota",
+   "Pasar la ___",
+   "Cederle a alguien el turno para que hable."
+  ],
+  [
+   "vender el cuerpo",
+   "cuerpo",
+   "Vender el ___",
+   "Ejercer coitos o actos de penetración sexual con la finalidad de obtener lucro financiero."
+  ],
+  [
+   "como quiera",
+   "quiera",
+   "Como ___",
+   "Grafía alternativa de comoquiera."
+  ],
+  [
+   "hablar el mismo idioma",
+   "idioma",
+   "Hablar el mismo ___",
+   "Seguir los lineamientos, reglas o normativas establecidas en un lugar determinado."
+  ],
+  [
+   "hablar al gusto",
+   "gusto",
+   "Hablar al ___",
+   "Hablar satisfaciendo el deseo de quien escucha o pregunta."
+  ],
+  [
+   "hablar claro",
+   "claro",
+   "Hablar ___",
+   "Decir uno lo que piensa sin tapujos."
+  ],
+  [
+   "pagar con la misma moneda",
+   "moneda",
+   "Pagar con la misma ___",
+   "Comportarse con una persona de la misma mala forma como esta se comportó con uno."
+  ],
+  [
+   "con el rabo entre las piernas",
+   "rabo",
+   "Con el ___ entre las piernas",
+   "Vergonzosamente, con humillación."
+  ],
+  [
+   "al aire",
+   "aire",
+   "Al ___",
+   "Se utiliza como la suma de las partes: consulte las entradas de cada término por separado."
+  ],
+  [
+   "a libro abierto",
+   "abierto",
+   "A libro ___",
+   "Sin consultar obras de referencia."
+  ],
+  [
+   "coger la cama",
+   "cama",
+   "Coger la ___",
+   "Acostarse."
+  ],
+  [
+   "otra cosa",
+   "cosa",
+   "Otra ___",
+   "Manera de traer a colación en una conversación otro tema distinto al que se está tratando"
+  ],
+  [
+   "hablar en chino",
+   "chino",
+   "Hablar en ___",
+   "No hacerse entender con palabras, usar un lenguaje confuso o difícil de entender."
+  ],
+  [
+   "hablar como un loro",
+   "loro",
+   "Hablar como un ___",
+   "Hablar mucho y sin decir nada relevante."
+  ],
+  [
+   "echar a perder",
+   "perder",
+   "Echar a ___",
+   "Malograr el correcto funcionamiento de una cosa."
+  ],
+  [
+   "sacar de las casillas",
+   "casillas",
+   "Sacar de las ___",
+   "Perturbar el buen ánimo o el buen humor de una persona."
+  ],
+  [
+   "en bolas",
+   "bolas",
+   "En ___",
+   "Desnudo."
+  ],
+  [
+   "poner el carro delante de los bueyes",
+   "bueyes",
+   "Poner el carro delante de los ___",
+   "Variante de poner el carro delante del caballo."
+  ],
+  [
+   "poner a cien",
+   "cien",
+   "Poner a ___",
+   "Dicho de una persona o de una cosa: Excitar a otra."
+  ],
+  [
+   "tomar la sartén por el mango",
+   "sarten",
+   "Tomar la ___ por el mango",
+   "Dominar en una disputa o hacerse con una ventaja indiscutible."
+  ],
+  [
+   "tomar la lección",
+   "leccion",
+   "Tomar la ___",
+   "Oírsela el maestro al discípulo, por lo regular con el libro o materia delante, para ver si la sabe."
+  ],
+  [
+   "bien hablado",
+   "hablado",
+   "Bien ___",
+   "Variante de bienhablado."
+  ],
+  [
+   "no tener voz ni voto",
+   "voto",
+   "No tener voz ni ___",
+   "Dicho de una persona, que no puede emitir opinión ni proponer nada y que solamente debe obedecer y callar."
+  ],
+  [
+   "con uñas y dientes",
+   "uñas",
+   "Con ___ y dientes",
+   "Se dice cuando alguien defiende algo con todo su esmero posible."
+  ],
+  [
+   "buena gente",
+   "gente",
+   "Buena ___",
+   "Persona benevolente y de buenas intenciones."
+  ],
+  [
+   "hacer juego",
+   "juego",
+   "Hacer ___",
+   "Combinar colores, formas o texturas a fin de lograr una armonía visual."
+  ],
+  [
+   "tener más paciencia que el santo Job",
+   "santo",
+   "Tener más paciencia que el ___ Job",
+   "Tener mucha paciencia."
+  ],
+  [
+   "no decir ni pío",
+   "pio",
+   "No decir ni ___",
+   "No decir nada, no dar explicaciones."
+  ],
+  [
+   "a palos",
+   "palos",
+   "A ___",
+   "Por la fuerza, usando fuerza."
+  ],
+  [
+   "poner en contacto",
+   "contacto",
+   "Poner en ___",
+   "Conectar, enlazar algo."
+  ],
+  [
+   "dar un baile",
+   "baile",
+   "Dar un ___",
+   "Superar al rival con holgura, vencerlo con gran superioridad."
+  ],
+  [
+   "más peligroso que mono con navaja",
+   "navaja",
+   "Más peligroso que mono con ___",
+   "Dicho de una persona: sumamente peligrosa e incompetente para la vasta cantidad de recursos y herrmamientas con las que cuenta."
+  ],
+  [
+   "por las puras",
+   "puras",
+   "Por las ___",
+   "Por nada; en vano."
+  ],
+  [
+   "meterse en un jardín",
+   "jardin",
+   "Meterse en un ___",
+   "Complicarse de forma innecesaria a la hora de explicar algo o implicarse sin quererlo en una situación difícil o comprometida."
+  ],
+  [
+   "entrar en calor",
+   "calor",
+   "Entrar en ___",
+   "Calentar (hacer ejercicio previo para desentumecer los músculos)."
+  ],
+  [
+   "tirarse a la piscina",
+   "piscina",
+   "Tirarse a la ___",
+   "Decidirse a hacer algo."
+  ],
+  [
+   "mal que pese",
+   "pese",
+   "Mal que ___",
+   "Introduce una frase que explica que algo desagradable ocurre u ocurrirá aunque se desearía que no fuera así."
+  ],
+  [
+   "cabeza de chorlito",
+   "chorlito",
+   "Cabeza de ___",
+   "Tonto."
+  ],
+  [
+   "perder la vergüenza",
+   "perder",
+   "___ la vergüenza",
+   "Abandonar el recato, superar la timidez."
+  ],
+  [
+   "ni idea",
+   "idea",
+   "Ni ___",
+   "Úsase como una versión más informal de \"no lo sé\", cuando se desconoce algo completamente."
+  ],
+  [
+   "tapar el sol con un dedo",
+   "dedo",
+   "Tapar el sol con un ___",
+   "Intentar ocultar algo que es demasiado evidente."
+  ],
+  [
+   "hacer la vista gorda",
+   "gorda",
+   "Hacer la vista ___",
+   "Fingir con disimulo que no ha visto una cosa."
+  ],
+  [
+   "a pico y pala",
+   "pala",
+   "A pico y ___",
+   "Con mucho esfuerzo."
+  ],
+  [
+   "zas, en toda la boca",
+   "boca",
+   "Zas, en toda la ___",
+   "Expresión que indica que se han dado argumentos o acontecimientos inesperados que desdicen clara y rotundamente las palabras u opiniones de alguien."
+  ],
+  [
+   "dárselas de",
+   "darselas",
+   "___ de",
+   "Manifestar, en palabras o con la actitud, un alto concepto de los propios logros, talentos o posesiones, que los demás consideran exagerado o falso. Darse ínfulas, protarse de modo pretencioso."
+  ],
+  [
+   "despedirse a la francesa",
+   "francesa",
+   "Despedirse a la ___",
+   "Irse de un lugar sin saludar a nadie."
+  ],
+  [
+   "ver la paja en el ojo ajeno",
+   "ajeno",
+   "Ver la paja en el ojo ___",
+   "Criticar al prójimo los defectos que posee sin ser consciente de que uno también los padece."
+  ],
+  [
+   "irse al otro mundo",
+   "otro",
+   "Irse al ___ mundo",
+   "Morirse una persona o animal."
+  ],
+  [
+   "hablar en romance",
+   "romance",
+   "Hablar en ___",
+   "Explicarse claramente y de modo directo."
+  ],
+  [
+   "cortar por lo sano",
+   "sano",
+   "Cortar por lo ___",
+   "Emplear el procedimiento más rápido, brusco y sin miramientos para solucionar o zanjar un problema o discusión."
+  ],
+  [
+   "no tener donde caerse muerto",
+   "caerse",
+   "No tener donde ___ muerto",
+   "Carecer de recursos para subsistir, hasta de lo más básico."
+  ],
+  [
+   "como perros y gatos",
+   "gatos",
+   "Como perros y ___",
+   "Dicho de la convivencia entre dos personas, que viven en conflicto constante."
+  ],
+  [
+   "a pulmón",
+   "pulmon",
+   "A ___",
+   "Con mucha dedicación y empeño."
+  ],
+  [
+   "a ciegas",
+   "ciegas",
+   "A ___",
+   "Sin ver."
+  ],
+  [
+   "ya veremos, dijo un ciego",
+   "ciego",
+   "Ya veremos, dijo un ___",
+   "Se usa para expresar escepticismo o incredulidad ante un comentario."
+  ],
+  [
+   "no subir agua al tanque",
+   "tanque",
+   "No subir agua al ___",
+   "Dicho de una persona: tener una deficiencia en las capacidades mentales."
+  ],
+  [
+   "en dos patadas",
+   "patadas",
+   "En dos ___",
+   "Se aplica a los problemas triviales que pueden resolverse de inmediato y con una solución muy sencilla y poco elaborada."
+  ],
+  [
+   "descubrir que el agua moja",
+   "moja",
+   "Descubrir que el agua ___",
+   "Poner de manifiesto una cosa que es demasiado obvia o simplemente decir perogrulladas."
+  ],
+  [
+   "tentar a la fortuna",
+   "fortuna",
+   "Tentar a la ___",
+   "Correr un riesgo excesivo o innecesario, creando la posibilidad de un percance."
+  ],
+  [
+   "ir al muere",
+   "muere",
+   "Ir al ___",
+   "Ir hacia un resultado peor."
+  ],
+  [
+   "y vuelta la mula al trigo",
+   "mula",
+   "Y vuelta la ___ al trigo",
+   "Expresa el fastidio ante la insistencia de un argumento o la falta de novedad por parte de otra persona."
+  ],
+  [
+   "con las manos vacías",
+   "vacias",
+   "Con las manos ___",
+   "Sin conseguir aquello que se tenía intención."
+  ],
+  [
+   "ser un diamante en bruto",
+   "bruto",
+   "Ser un diamante en ___",
+   "Poseer una cualidad o virtud con gran potencial, pero que aún ha de ser perfeccionada o educada."
+  ],
+  [
+   "comerse con los ojos",
+   "ojos",
+   "Comerse con los ___",
+   "Mostrar en las miradas el incentivo vehemente de una pasión; como codicia, amor, odio, envidia."
+  ],
+  [
+   "eso depende",
+   "depende",
+   "Eso ___",
+   "Expresión para indicar que algo es contingente o se acepta solo bajo determinadas condiciones.."
+  ],
+  [
+   "tomarse a la tremenda",
+   "tremenda",
+   "Tomarse a la ___",
+   "Dar demasiada trascendencia o poner dramatismo a algo."
+  ],
+  [
+   "en seco",
+   "seco",
+   "En ___",
+   "Sin agua."
+  ],
+  [
+   "a tope",
+   "tope",
+   "A ___",
+   "Con toda la voluntad puesta en un determinado quehacer."
+  ],
+  [
+   "como una fiera",
+   "fiera",
+   "Como una ___",
+   "Furioso."
+  ],
+  [
+   "a mata caballo",
+   "mata",
+   "A ___ caballo",
+   "De forma apresurada y violenta o atropellada."
+  ],
+  [
+   "ver con malos ojos",
+   "malos",
+   "Ver con ___ ojos",
+   "Juzgar una persona cualquier acción o actitud como inadecuada, incorrecta o al margen de lo que debe ser."
+  ],
+  [
+   "a salva mano",
+   "salva",
+   "A ___ mano",
+   "De un modo seguro o confiado; con seguridad o con resultado seguro, sin miedo al castigo o al fracaso."
+  ],
+  [
+   "chapado a la antigua",
+   "antigua",
+   "Chapado a la ___",
+   "Que sigue las costumbres y modo de pensar de épocas pasadas."
+  ],
+  [
+   "meterse en el barro",
+   "barro",
+   "Meterse en el ___",
+   "Encargarse de los asuntos más difíciles y controversiales en un proyecto o emprendimiento."
+  ],
+  [
+   "sentar la cabeza",
+   "cabeza",
+   "Sentar la ___",
+   "Volverse una persona más juiciosa o madura."
+  ],
+  [
+   "atacar a la yugular",
+   "yugular",
+   "Atacar a la ___",
+   "Atacar a alguien por donde es más vulnerable."
+  ],
+  [
+   "a mares",
+   "mares",
+   "A ___",
+   "Abundantemente."
+  ],
+  [
+   "como muestra un botón",
+   "boton",
+   "Como muestra un ___",
+   "Indica que solo se ofrece un ejemplo, pero que puede haber muchos más."
+  ],
+  [
+   "echar por tierra",
+   "tierra",
+   "Echar por ___",
+   "Arruinar, desbaratar o frustrar un proyecto."
+  ],
+  [
+   "menos mal",
+   "mal",
+   "Menos ___",
+   "Expresión que denota alivio por no haber ocurrido algo malo que se temía."
+  ],
+  [
+   "hasta pronto",
+   "pronto",
+   "Hasta ___",
+   "Manera de despedirse con intención de verse en un futuro próximo o lejano."
+  ],
+  [
+   "como turco en la neblina",
+   "neblina",
+   "Como turco en la ___",
+   "Extensión de vino turco o moro₇, perdido como borracho en la niebla."
+  ],
+  [
+   "a manos llenas",
+   "llenas",
+   "A manos ___",
+   "Con generosidad y abundancia."
+  ],
+  [
+   "lobo con piel de cordero",
+   "cordero",
+   "Lobo con piel de ___",
+   "Persona malvada y muy astuta que se vale de cualquier ardid para hacerse pasar por \"bondadosa\" y tenderle una trampa a sus víctimas."
+  ],
+  [
+   "hacer su agosto",
+   "agosto",
+   "Hacer su ___",
+   "Obtener réditos o ganancias producto de una oportunidad."
+  ],
+  [
+   "venir al pelo",
+   "pelo",
+   "Venir al ___",
+   "Adecuarse o ser apropiado al asunto del que se habla."
+  ],
+  [
+   "ser una cosa Juan y Manuela",
+   "cosa",
+   "Ser una ___ Juan y Manuela",
+   "Ser algo inútil o inservible."
+  ],
+  [
+   "buscar una aguja en un pajar",
+   "pajar",
+   "Buscar una aguja en un ___",
+   "Buscar algo casi imposible de encontrar."
+  ],
+  [
+   "con larga mano",
+   "larga",
+   "Con ___ mano",
+   "Con abundancia y generosidad."
+  ],
+  [
+   "subir la nota",
+   "nota",
+   "Subir la ___",
+   "Aumentar el nivel de droga en el cuerpo."
+  ],
+  [
+   "al vuelo",
+   "vuelo",
+   "Al ___",
+   "Con extrema rapidez."
+  ],
+  [
+   "ser fuerza",
+   "fuerza",
+   "Ser ___",
+   "Ser necesario o forzoso."
+  ],
+  [
+   "cambiarle el agua a las aceitunas",
+   "agua",
+   "Cambiarle el ___ a las aceitunas",
+   "Orinar."
+  ],
+  [
+   "hacer frente",
+   "frente",
+   "Hacer ___",
+   "Enfrentar, desafiar, resistir."
+  ],
+  [
+   "la Biblia en verso",
+   "verso",
+   "La Biblia en ___",
+   "Se usa para hacer referencia a un texto, listado, explicación, discurso, etc. muy farragoso o incomprensible o para hablar de un encargo muy trabajoso o inútil."
+  ],
+  [
+   "vestirse por los pies",
+   "pies",
+   "Vestirse por los ___",
+   "Ser una persona caracterizada por los valores tradicionales masculinos, como el honor y la dignidad.."
+  ],
+  [
+   "a manos abiertas",
+   "abiertas",
+   "A manos ___",
+   "Con gran generosidad."
+  ],
+  [
+   "dar el brazo a torcer",
+   "torcer",
+   "Dar el brazo a ___",
+   "Ceder frente a una opinión ajena."
+  ],
+  [
+   "estar como una regadera",
+   "regadera",
+   "Estar como una ___",
+   "Comportarse de forma irracional."
+  ],
+  [
+   "dar vuelta la página",
+   "pagina",
+   "Dar vuelta la ___",
+   "Superar las adversidades padecidas por un infortunio acontecido."
+  ],
+  [
+   "tener un as bajo la manga",
+   "manga",
+   "Tener un as bajo la ___",
+   "Tener alguna ventaja o conocimiento oculto para salir airoso de una situación."
+  ],
+  [
+   "sin igual",
+   "igual",
+   "Sin ___",
+   "Que no tiene otro ser en su género que tenga el mismo nivel."
+  ],
+  [
+   "tal cual",
+   "cual",
+   "Tal ___",
+   "Exactamente."
+  ],
+  [
+   "de bruces",
+   "bruces",
+   "De ___",
+   "De modo o en posición tal que la cara o frente, normalmente dirigidas hacia adelante, quedan mirando hacia abajo."
+  ],
+  [
+   "en seguida",
+   "seguida",
+   "En ___",
+   "Grafía alternativa de enseguida."
+  ],
+  [
+   "ancho de banda",
+   "banda",
+   "Ancho de ___",
+   "Rango útil de frecuencias que puede aceptar un sistema, generalmente un amplificador, filtro o receptor, sin atenuar u ocasionar pérdidas significativas en la señal."
+  ],
+  [
+   "bajar un cambio",
+   "cambio",
+   "Bajar un ___",
+   "Tranquilizarse."
+  ],
+  [
+   "en tiempo del rey Perico",
+   "rey",
+   "En tiempo del ___ Perico",
+   "En una época remota."
+  ],
+  [
+   "ser un fiera",
+   "fiera",
+   "Ser un ___",
+   "Ser muy bueno en algo; dedicarse con ahínco a ello."
+  ],
+  [
+   "ser alguien un censo",
+   "censo",
+   "Ser alguien un ___",
+   "Ocasionar gastos y molestias continuos."
+  ],
+  [
+   "llevarse el gato al agua",
+   "gato",
+   "Llevarse el ___ al agua",
+   "Vencer a alguien en un enfrentamiento."
+  ],
+  [
+   "contar los pollos antes de nacer",
+   "pollos",
+   "Contar los ___ antes de nacer",
+   "Caer en triunfalismos excesivos o vivir de ilusiones que aún no se materializan."
+  ],
+  [
+   "en activo",
+   "activo",
+   "En ___",
+   "En funcionamiento; que actualmente trabaja; en servicio."
+  ],
+  [
+   "ver los toros desde la barrera",
+   "toros",
+   "Ver los ___ desde la barrera",
+   "Ofrecer soluciones hipotéticas a un problema ajeno sin tomar parte en el mismo ni correr los riesgos que de ello se deriven."
+  ],
+  [
+   "hacerse el tonto",
+   "tonto",
+   "Hacerse el ___",
+   "Hacerse el desentendido, no darse por aludido."
+  ],
+  [
+   "estar encantado de haberse conocido",
+   "haberse",
+   "Estar encantado de ___ conocido",
+   "Ser muy engreído, tener una alta opinión de uno mismo."
+  ],
+  [
+   "irse a tomar viento",
+   "viento",
+   "Irse a tomar ___",
+   "Fastidiarse, joderse."
+  ],
+  [
+   "echar el ojo",
+   "ojo",
+   "Echar el ___",
+   "Elegir mentalmente una cosa entre otras."
+  ],
+  [
+   "hacerse la víctima",
+   "victima",
+   "Hacerse la ___",
+   "Quejarse por alguna situación en específico, por lo general sin causa o motivo suficientemente justificado. Es mal visto pues se considera una forma de manipulación."
+  ],
+  [
+   "hacer la gamba",
+   "gamba",
+   "Hacer la ___",
+   "Acompañar, estar o ir en compañía de otra u otras personas, para apoyarlas o ayudarlas al logro de algún fin."
+  ],
+  [
+   "ser un barril sin fondo",
+   "barril",
+   "Ser un ___ sin fondo",
+   "Dicho de una persona: consumir algo de manera insaciable."
+  ],
+  [
+   "predicar en el desierto",
+   "desierto",
+   "Predicar en el ___",
+   "Intentar convencer a quien no atiende a razones o es incapaz de entender lo que se le está explicando."
+  ],
+  [
+   "san se acabó",
+   "acabo",
+   "San se ___",
+   "Expresión con que se da término a una discusión."
+  ],
+  [
+   "como anillo al dedo",
+   "dedo",
+   "Como anillo al ___",
+   "Muy bien, en momento oportuno, a la medida, adecuadamente."
+  ],
+  [
+   "a secas",
+   "secas",
+   "A ___",
+   "Solamente, sin otra cosa alguna."
+  ],
+  [
+   "en pocas palabras",
+   "pocas",
+   "En ___ palabras",
+   "Variante de en una palabra."
+  ],
+  [
+   "como cosa rara",
+   "rara",
+   "Como cosa ___",
+   "Forma sarcástica de juzgar o criticar un hecho que se hace un hábito o costumbre."
+  ],
+  [
+   "hablar las paredes",
+   "paredes",
+   "Hablar las ___",
+   "Dicho por el que se recomienda discreción al expresarse por miedo a ser oído."
+  ],
+  [
+   "tener la cabeza hecha un bombo",
+   "bombo",
+   "Tener la cabeza hecha un ___",
+   "Tener mucho dolor de cabeza, especialmente si es por estrés o exceso de información."
+  ],
+  [
+   "leer de corrido",
+   "corrido",
+   "Leer de ___",
+   "Leer sin tropezar con las palabras, sin tartamudear, con fluidez."
+  ],
+  [
+   "parecerse como un huevo a una castaña",
+   "castaña",
+   "Parecerse como un huevo a una ___",
+   "Ser dos cosas muy diferentes."
+  ],
+  [
+   "hablar como una cotorra",
+   "cotorra",
+   "Hablar como una ___",
+   "Hablar mucho y sin sentido."
+  ],
+  [
+   "aunque sea",
+   "sea",
+   "Aunque ___",
+   "Denota un mínimo de expectativa para satisfacer una necesidad o un deseo."
+  ],
+  [
+   "con las manos cruzadas",
+   "cruzadas",
+   "Con las manos ___",
+   "Sin hacer nada."
+  ],
+  [
+   "haber luz al final del túnel",
+   "tunel",
+   "Haber luz al final del ___",
+   "Quedar algo de esperanza."
+  ],
+  [
+   "demasiado tarde",
+   "tarde",
+   "Demasiado ___",
+   "Expresión de resignación o para denotar que una cosa ya no tiene sentido por haber transcurrido el tiempo en que debía ser ejecutada."
+  ],
+  [
+   "ser baja",
+   "baja",
+   "Ser ___",
+   "Dejar de estar en un cuerpo un individuo por habérsele destinado a otro, o por muerte, enfermedad, deserción, etc."
+  ],
+  [
+   "con criterio de escasez",
+   "escasez",
+   "Con criterio de ___",
+   "De manera comedida y racional, evitando despilfarros o gastos superfluos o innecesarios."
+  ],
+  [
+   "mandar al otro mundo",
+   "otro",
+   "Mandar al ___ mundo",
+   "Quitar la vida a un ser vivo."
+  ],
+  [
+   "hablar las piedras",
+   "piedras",
+   "Hablar las ___",
+   "Dicho por el que se recomienda discreción y prudencia al hablar por temor a ser escuchado."
+  ],
+  [
+   "con la lengua afilada",
+   "afilada",
+   "Con la lengua ___",
+   "Con malicia, con saña."
+  ],
+  [
+   "ser una fiera",
+   "fiera",
+   "Ser una ___",
+   "Ser muy bueno en algo; dedicarse con ahínco a ello."
+  ],
+  [
+   "sin pies ni cabeza",
+   "pies",
+   "Sin ___ ni cabeza",
+   "Absurdo, contrario a la razón."
+  ],
+  [
+   "poner el carro delante del caballo",
+   "carro",
+   "Poner el ___ delante del caballo",
+   "Disponer las cosas o ejecutar acciones en el orden inverso al adecuado o en un orden ajeno al de las prioridades."
+  ],
+  [
+   "hablar a coros",
+   "coros",
+   "Hablar a ___",
+   "Hablar alternativamente y sin interrumpirse."
+  ],
+  [
+   "sacar de quicio",
+   "quicio",
+   "Sacar de ___",
+   "Perturbar el buen ánimo o el buen humor de una persona."
+  ],
+  [
+   "no poder verlo ni pintado",
+   "pintado",
+   "No poder verlo ni ___",
+   "No poder tolerar a alguien por considerarlo detestable o aborrecible."
+  ],
+  [
+   "irse por ojo",
+   "ojo",
+   "Irse por ___",
+   "Hundirse una embarcación al entrar su proa en el agua por no poder remontar una ola."
+  ],
+  [
+   "en sus cabales",
+   "cabales",
+   "En sus ___",
+   "Cuerdo."
+  ],
+  [
+   "hablar a chorros",
+   "chorros",
+   "Hablar a ___",
+   "Hablar demasiado y atropelladamente."
+  ],
+  [
+   "ir al grano",
+   "grano",
+   "Ir al ___",
+   "Acabar el discurso y dejar de extenderlo innecesariamente, diciendo lisa y llanamente el mensaje que se quería transmitir."
+  ],
+  [
+   "cuentas del Gran Capitán",
+   "cuentas",
+   "___ del Gran Capitán",
+   "Se usa para calificar una relación exagerada de gastos."
+  ],
+  [
+   "ver el vaso medio lleno",
+   "vaso",
+   "Ver el ___ medio lleno",
+   "Interpretar una situación de la forma más optimista posible."
+  ],
+  [
+   "hacer las paces",
+   "paces",
+   "Hacer las ___",
+   "Reconciliarse."
+  ],
+  [
+   "venderse por un plato de lentejas",
+   "lentejas",
+   "Venderse por un plato de ___",
+   "Dejarse convencer, sobornar o intimidar muy fácilmente."
+  ],
+  [
+   "hecho un trapo",
+   "trapo",
+   "Hecho un ___",
+   "Extremadamente cansado."
+  ],
+  [
+   "como quien oye llover",
+   "llover",
+   "Como quien oye ___",
+   "Sin hacer el menor caso."
+  ],
+  [
+   "hablar fuerte",
+   "fuerte",
+   "Hablar ___",
+   "Hablar con firmeza y superioridad."
+  ],
+  [
+   "dar al diablo",
+   "diablo",
+   "Dar al ___",
+   "Manifestar desprecio o indignación hacia alguien o algo."
+  ],
+  [
+   "si mi abuela tuviera ruedas, sería una bicicleta",
+   "ruedas",
+   "Si mi abuela tuviera ___, sería una bicicleta",
+   "Se usa para criticar a quien lanza hipótesis absurdas o fantasiosas."
+  ],
+  [
+   "a ciencia cierta",
+   "cierta",
+   "A ciencia ___",
+   "Con seguridad completa"
+  ],
+  [
+   "mucho gusto",
+   "gusto",
+   "Mucho ___",
+   "Se usa como saludo de cortesía cuando el hablante es presentado a alguien por primera vez.."
+  ],
+  [
+   "al ciento diez por ciento",
+   "diez",
+   "Al ciento ___ por ciento",
+   "Se dice cuando alguien compite en su mejor forma posible y dando el mayor esfuerzo posible."
+  ],
+  [
+   "ser del mismo paño",
+   "paño",
+   "Ser del mismo ___",
+   "Tener un parecido o similitud en la forma de ser, conducta o aspecto. Se dice tanto de personas como de objetos."
+  ],
+  [
+   "echar un ojo",
+   "ojo",
+   "Echar un ___",
+   "Cuidar de una cosa mirándola de cuando en cuando. Usado frecuentemente para encargar este cuidado."
+  ],
+  [
+   "ajo y agua",
+   "agua",
+   "Ajo y ___",
+   "Indica que a alguien no le queda más remedio que aceptar una situación desagradable tal cual es"
+  ],
+  [
+   "hablar alto",
+   "alto",
+   "Hablar ___",
+   "Explicarse libremente o con enfado fundándose en la razón o autoridad."
+  ],
+  [
+   "pagar el pato",
+   "pato",
+   "Pagar el ___",
+   "Sufrir las consecuencias de una decisión o una acción ajena."
+  ],
+  [
+   "hacer bolsa",
+   "bolsa",
+   "Hacer ___",
+   "Destruir, destrozar."
+  ],
+  [
+   "tratar como perro",
+   "perro",
+   "Tratar como ___",
+   "Maltratar o tratar mal, como si uno fuera un animal en vez de una persona."
+  ],
+  [
+   "otra vez la burra al trigo",
+   "burra",
+   "Otra vez la ___ al trigo",
+   "Expresión de fastidio ante la insistencia de alguien en decir o actuar de cierto modo."
+  ],
+  [
+   "clavar el visto",
+   "visto",
+   "Clavar el ___",
+   "Ignorar, desestimar."
+  ],
+  [
+   "hablar bien criado",
+   "criado",
+   "Hablar bien ___",
+   "Hablar como alguien de alta sociedad."
+  ],
+  [
+   "ver el vaso medio vacío",
+   "vaso",
+   "Ver el ___ medio vacío",
+   "Interpretar una situación de la forma más pesimista posible."
+  ],
+  [
+   "poner de relieve",
+   "relieve",
+   "Poner de ___",
+   "Destacar."
+  ],
+  [
+   "a quo",
+   "quo",
+   "A ___",
+   "A partir del cual, desde el cual"
+  ],
+  [
+   "a diestro y siniestro",
+   "diestro",
+   "A ___ y siniestro",
+   "Sin tino, sin orden; sin discreción ni miramiento."
+  ],
+  [
+   "irse despacio por las piedras",
+   "piedras",
+   "Irse despacio por las ___",
+   "Tomar con calma el camino más seguro."
+  ],
+  [
+   "haberle comido la lengua el gato",
+   "comido",
+   "Haberle ___ la lengua el gato",
+   "Se le dice a alguien que no habla cuando debería hacerlo."
+  ],
+  [
+   "hacer morder el polvo",
+   "morder",
+   "Hacer ___ el polvo",
+   "Derrotar en una pelea, lucha o discusión."
+  ],
+  [
+   "levantar el vuelo",
+   "vuelo",
+   "Levantar el ___",
+   "Irse, marcharse."
+  ],
+  [
+   "mala gente",
+   "gente",
+   "Mala ___",
+   "Persona de malas intenciones."
+  ],
+  [
+   "con mano armada",
+   "armada",
+   "Con mano ___",
+   "Con violencia, tesón o rigor."
+  ],
+  [
+   "meter el pecho",
+   "pecho",
+   "Meter el ___",
+   "Intimidar."
+  ],
+  [
+   "tener mala cabeza",
+   "mala",
+   "Tener ___ cabeza",
+   "Tener poco juicio o tino"
+  ],
+  [
+   "abrir en canal",
+   "canal",
+   "Abrir en ___",
+   "Dicho de un animal: cortarlo y abrirlo de arriba a abajo."
+  ],
+  [
+   "como chino",
+   "chino",
+   "Como ___",
+   "Comparación para indicar que algo es difícil de comprender o indescifrable."
+  ],
+  [
+   "a cuestas",
+   "cuestas",
+   "A ___",
+   "Sobre los hombros o espaldas."
+  ],
+  [
+   "al fresco",
+   "fresco",
+   "Al ___",
+   "Dicho de una técnica u obra pictórica: realizada directamente sobre una delgada capa de estuco sin secar."
+  ],
+  [
+   "poner los puntos sobre las íes",
+   "ies",
+   "Poner los puntos sobre las ___",
+   "Expresar las posturas, opiniones o intenciones propias exhaustivamente y sin dejar lugar a malos entendidos."
+  ],
+  [
+   "poner a caldo",
+   "caldo",
+   "Poner a ___",
+   "Reprender a alguien muy duramente su actitud o comportamiento."
+  ],
+  [
+   "hacer trampa",
+   "trampa",
+   "Hacer ___",
+   "En los juegos o competencias deportivas, valerse de ardides o argucias para ganar aun yendo en contra de las reglas de los mismos."
+  ],
+  [
+   "bajar el tono",
+   "tono",
+   "Bajar el ___",
+   "Cambiar la redacción o el estilo de un discurso para que suene más políticamente correcto, agregando todos los eufemismos que sean necesarios."
+  ],
+  [
+   "caer en desgracia",
+   "caer",
+   "___ en desgracia",
+   "Perder el aprecio, cariño o estimación que se le tenía."
+  ],
+  [
+   "hacer ruido",
+   "ruido",
+   "Hacer ___",
+   "Generar asombro o perplejidad."
+  ],
+  [
+   "cortado con la misma tijera",
+   "tijera",
+   "Cortado con la misma ___",
+   "Parecerse mucho, actuar de modo semejante. (Usualmente de connotación negativa)"
+  ],
+  [
+   "hecho una fiera",
+   "fiera",
+   "Hecho una ___",
+   "Furioso."
+  ],
+  [
+   "no binario",
+   "binario",
+   "No ___",
+   "Dicho de una persona: que no se identifica con alguno de los dos géneros tradicionales."
+  ],
+  [
+   "ser harina de otro costal",
+   "costal",
+   "Ser harina de otro ___",
+   "Dicho de un tema de conversación, que está fuera de contexto de lo que se toca en el momento aun cuando salga a colación."
+  ],
+  [
+   "poner palos en las ruedas",
+   "palos",
+   "Poner ___ en las ruedas",
+   "Obstaculizar el desarrollo normal de un proceso."
+  ],
+  [
+   "por enésima vez",
+   "enesima",
+   "Por ___ vez",
+   "Indica que algo se repitió y que ya se viene repitendo ad nauseam."
+  ],
+  [
+   "hasta los gatos quieren zapatos",
+   "gatos",
+   "Hasta los ___ quieren zapatos",
+   "Se usa para reprender a los que tienen ambiciones excesivas o superiores a su mérito y condición."
+  ],
+  [
+   "con mano pesada",
+   "pesada",
+   "Con mano ___",
+   "Con severidad y rigor."
+  ],
+  [
+   "por defecto",
+   "defecto",
+   "Por ___",
+   "Dicho de una opción, predeterminada."
+  ],
+  [
+   "poner el gorro",
+   "gorro",
+   "Poner el ___",
+   "Cometer adulterio."
+  ],
+  [
+   "echar los perros",
+   "perros",
+   "Echar los ___",
+   "Tener una actitud amenazante contra alguien."
+  ],
+  [
+   "culo veo, culo quiero",
+   "veo",
+   "Culo ___, culo quiero",
+   "Se usa para criticar a los envidiosos que quieren cualquier cosa que vean que tiene otra persona."
+  ],
+  [
+   "de mecha corta",
+   "mecha",
+   "De ___ corta",
+   "Que se enfada muy fácilmente."
+  ],
+  [
+   "dar el pésame",
+   "pesame",
+   "Dar el ___",
+   "Expresar las propias condolencias a las personas cercanas a alguien quien falleció."
+  ],
+  [
+   "sin saber leer ni escribir",
+   "escribir",
+   "Sin saber leer ni ___",
+   "Sin tener la menor idea, sin estar preparado ni capacitado."
+  ],
+  [
+   "al instante",
+   "instante",
+   "Al ___",
+   "Sin la menor dilación; prontamente."
+  ],
+  [
+   "en grueso",
+   "grueso",
+   "En ___",
+   "Por junto, al por mayor, en cantidades grandes."
+  ],
+  [
+   "sacar el quite",
+   "quite",
+   "Sacar el ___",
+   "Evitar o ignorar un problema."
+  ],
+  [
+   "quedarse a espadas",
+   "espadas",
+   "Quedarse a ___",
+   "Quedarse sin nada."
+  ],
+  [
+   "en balde",
+   "balde",
+   "En ___",
+   "En vano."
+  ],
+  [
+   "echarse el equipo al hombro",
+   "hombro",
+   "Echarse el equipo al ___",
+   "En un equipo, hacer la parte que le correspondería los demás."
+  ],
+  [
+   "tener buen ojo",
+   "ojo",
+   "Tener buen ___",
+   "Ser hábil en algo que requiere el uso de la vista, tener la capacidad de hallar rápidamente la solución de ese tipo de problemas."
+  ],
+  [
+   "alzar las manos al cielo",
+   "cielo",
+   "Alzar las manos al ___",
+   "Elevar las manos o los brazos en señal de oración, o para rogar a una divinidad un favor, una gracia o un beneficio."
+  ],
+  [
+   "en paralelo",
+   "paralelo",
+   "En ___",
+   "Dicho de dos o más elementos en un circuito: que comparten los mismos nodos terminales pero están en ramas distintas."
+  ],
+  [
+   "a campo traviesa",
+   "traviesa",
+   "A campo ___",
+   "Dejando el camino y atravesando el campo para evitar rodeo."
+  ],
+  [
+   "llevar la contraria",
+   "llevar",
+   "___ la contraria",
+   "Tener argumentos totalmente opuestos a los de otra persona, no ponerse de acuerdo."
+  ],
+  [
+   "contra las cuerdas",
+   "cuerdas",
+   "Contra las ___",
+   "Siendo claramente dominado por el rival."
+  ],
+  [
+   "a colación",
+   "colacion",
+   "A ___",
+   "Dicho de una prueba: que fue traída en abono de una causa."
+  ],
+  [
+   "atenerse a las consecuencias",
+   "atenerse",
+   "___ a las consecuencias",
+   "Asumir el resultado de una actitud o de un hecho que se comete, especialmente a sabiendas de que no se debía."
+  ],
+  [
+   "ni hablar del peluquín",
+   "peluquin",
+   "Ni hablar del ___",
+   "Expresión por la que se rehúsa a hablar o tratar un asunto."
+  ],
+  [
+   "a diestra y siniestra",
+   "diestra",
+   "A ___ y siniestra",
+   "Sin tino, sin orden; sin discreción ni miramiento."
+  ],
+  [
+   "mirar de hito en hito",
+   "mirar",
+   "___ de hito en hito",
+   "Fijar la vista en un objeto sin distraerla a otra parte."
+  ],
+  [
+   "a gamba",
+   "gamba",
+   "A ___",
+   "A pie."
+  ],
+  [
+   "sin pena ni gloria",
+   "gloria",
+   "Sin pena ni ___",
+   "Sin destacarse, sin haber tenido un desempeño excepcional."
+  ],
+  [
+   "podrá decir misa, pero",
+   "misa",
+   "Podrá decir ___, pero",
+   "Manera de no ceder en su convicción a pesar de los argumentos de otra persona. También denota porfía, terquedad u obstinación."
+  ],
+  [
+   "hablar entre dientes",
+   "dientes",
+   "Hablar entre ___",
+   "Decir las cosas como son, especialmente cuando éstas no se muestran favorables."
+  ],
+  [
+   "no pinchar ni cortar",
+   "pinchar",
+   "No ___ ni cortar",
+   "No poseer la capacidad de influir o de participar en un asunto."
+  ],
+  [
+   "llevar el apunte",
+   "apunte",
+   "Llevar el ___",
+   "Prestar atención, interesarse por lo que alguien tiene para decir."
+  ],
+  [
+   "venirse el mundo encima",
+   "encima",
+   "Venirse el mundo ___",
+   "Dicho de una persona: estar en un colapso inminente debido a que no puede sobrellevar un problema."
+  ],
+  [
+   "en cero coma",
+   "coma",
+   "En cero ___",
+   "En muy poco tiempo, muy rápido."
+  ],
+  [
+   "callarse la boca",
+   "boca",
+   "Callarse la ___",
+   "Pleonasmo o tautología por callar o callarse."
+  ],
+  [
+   "dejar en nebulosa",
+   "nebulosa",
+   "Dejar en ___",
+   "Dejar en el aire, dejar sin aclarar."
+  ],
+  [
+   "echar un pulso",
+   "pulso",
+   "Echar un ___",
+   "Competir en una pulseada."
+  ],
+  [
+   "echar más leña al fuego",
+   "leña",
+   "Echar más ___ al fuego",
+   "Dar motivos para contribuir a que se agrave o empeore una situación que ya de por sí era mala."
+  ],
+  [
+   "andar de Herodes a Pilatos",
+   "andar",
+   "___ de Herodes a Pilatos",
+   "Ir de un sitio a otro tratando de gestionar un asunto importante sin conseguir solucionarlo"
+  ],
+  [
+   "abrir el paraguas",
+   "paraguas",
+   "Abrir el ___",
+   "Prepararse para remediar de antemano las consecuencias de un problema antes de que realmente ocurra."
+  ],
+  [
+   "por cuenta ajena",
+   "ajena",
+   "Por cuenta ___",
+   "Bajo relación de dependencia, supeditado o subordinado a órdenes superiores."
+  ],
+  [
+   "querer decir",
+   "decir",
+   "Querer ___",
+   "Significar o dar a entender."
+  ],
+  [
+   "faltar el respeto",
+   "respeto",
+   "Faltar el ___",
+   "Comportarse irrespetuosamente frente a otra persona, generalmente un mayor o persona de mayor jerarquía."
+  ],
+  [
+   "salvavidas de plomo",
+   "plomo",
+   "Salvavidas de ___",
+   "Intento de ayuda real o simulado que resulta más perjudicial que el mal que pretende resolver."
+  ],
+  [
+   "a cuatro tintas",
+   "tintas",
+   "A cuatro ___",
+   "Se dice de aquello que se imprime, o fue impreso, mediante cuatricromía."
+  ],
+  [
+   "echar el guante",
+   "guante",
+   "Echar el ___",
+   "Atrapar a alguien, echar la garra."
+  ],
+  [
+   "sea como fuere",
+   "fuere",
+   "Sea como ___",
+   "De cualquier modo posible, sin importar cómo."
+  ],
+  [
+   "a man salva",
+   "salva",
+   "A man ___",
+   "Grafía obsoleta de a mansalva."
+  ],
+  [
+   "al margen",
+   "margen",
+   "Al ___",
+   "Indica que algo se encuentra en zonas cercanas al borde, al extremo o en el límite donde termina el referente."
+  ],
+  [
+   "dar guerra",
+   "guerra",
+   "Dar ___",
+   "Molestar o alterar la tranquilidad de alguien de manera persistente."
+  ],
+  [
+   "dar igual",
+   "igual",
+   "Dar ___",
+   "No importar algo a alguien."
+  ],
+  [
+   "dar vuelta",
+   "vuelta",
+   "Dar ___",
+   "En un partido, remontar un mal resultado y pasar a estar ganando cuando se iba perdiendo."
+  ],
+  [
+   "calentar la silla",
+   "silla",
+   "Calentar la ___",
+   "Estar presente en el trabajo o en la escuela pero dedicando el tiempo al ocio en lugar de involucrarse en las actividades normativas."
+  ],
+  [
+   "creerse el ombligo del mundo",
+   "ombligo",
+   "Creerse el ___ del mundo",
+   "Creerse muy importante, ser muy presumido, egocéntrico o jactancioso."
+  ],
+  [
+   "irse a pique",
+   "pique",
+   "Irse a ___",
+   "Hundirse una embarcación."
+  ],
+  [
+   "echar una cana al aire",
+   "cana",
+   "Echar una ___ al aire",
+   "Hacer algo divertido y poco usual o atrevido."
+  ],
+  [
+   "gato con guantes no caza ratones",
+   "ratones",
+   "Gato con guantes no caza ___",
+   "Indica que cuando se va a realizar una labor manual hay que llevar la indumentaria adecuada."
+  ],
+  [
+   "mandar al frente",
+   "frente",
+   "Mandar al ___",
+   "Cargarle a alguien, con acusaciones expresas, la responsabilidad de un incidente."
+  ],
+  [
+   "cuando San Juan baje el dedo",
+   "baje",
+   "Cuando San Juan ___ el dedo",
+   "Nunca."
+  ],
+  [
+   "echar la soga tras el caldero",
+   "caldero",
+   "Echar la soga tras el ___",
+   "Perdida una cosa, echar a perder el resto."
+  ],
+  [
+   "hacerse el zorro",
+   "zorro",
+   "Hacerse el ___",
+   "Simular distracción."
+  ],
+  [
+   "hacerse el pendejo",
+   "pendejo",
+   "Hacerse el ___",
+   "Fingir no tener conocimiento de un asunto para liberarse de las responsabilidades que a uno le incumben."
+  ],
+  [
+   "entrar en faena",
+   "faena",
+   "Entrar en ___",
+   "Comenzar la ejecución o realización de algo y concentrarse en ello."
+  ],
+  [
+   "a vuela pluma",
+   "pluma",
+   "A vuela ___",
+   "Grafía alternativa de a vuelapluma."
+  ],
+  [
+   "mal pensado",
+   "pensado",
+   "Mal ___",
+   "Grafía alternativa de malpensado."
+  ],
+  [
+   "haberle comido la lengua los ratones",
+   "ratones",
+   "Haberle comido la lengua los ___",
+   "Se le dice a alguien que no habla cuando debería hacerlo."
+  ],
+  [
+   "hablar al paladar",
+   "paladar",
+   "Hablar al ___",
+   "Hablar satisfaciendo el gusto de quien está escuchando o ha preguntado."
+  ],
+  [
+   "dejar perder",
+   "perder",
+   "Dejar ___",
+   "Desaprovechar o desperdiciar una oportunidad."
+  ],
+  [
+   "poner una pica en Flandes",
+   "pica",
+   "Poner una ___ en Flandes",
+   "Realizar una tarea inmensamente ardua o costosa."
+  ],
+  [
+   "mandar al otro barrio",
+   "barrio",
+   "Mandar al otro ___",
+   "Quitar la vida a un ser vivo."
+  ],
+  [
+   "perro viejo",
+   "viejo",
+   "Perro ___",
+   "Persona experimentada o astuta a la que resulta difícil engañar."
+  ],
+  [
+   "con franca mano",
+   "franca",
+   "Con ___ mano",
+   "En abundancia."
+  ],
+  [
+   "escupir para arriba",
+   "arriba",
+   "Escupir para ___",
+   "Hablar mal de alguien, o causarle un mal sin ser consciente de que de alguna forma puede volver."
+  ],
+  [
+   "meterse en camisa de once varas",
+   "varas",
+   "Meterse en camisa de once ___",
+   "Poca conveniencia de complicarse la vida innecesariamente."
+  ],
+  [
+   "a punta pala",
+   "pala",
+   "A punta ___",
+   "En gran cantidad, con mucha abundancia"
+  ],
+  [
+   "por ventura",
+   "ventura",
+   "Por ___",
+   "Posiblemente, quizá."
+  ],
+  [
+   "haber tela para cortar",
+   "tela",
+   "Haber ___ para cortar",
+   "Dicho de un asunto: ser tan extenso y complejo como para dar trabajo a todas las personas sin agotar nunca los problemas o desafíos disponibles."
+  ],
+  [
+   "en jarras",
+   "jarras",
+   "En ___",
+   "Postura del cuerpo: Con los brazos encorvados y poniendo las manos en la cintura."
+  ],
+  [
+   "caerse de maduro",
+   "maduro",
+   "Caerse de ___",
+   "Ser evidente, notorio, no necesitar explicación."
+  ],
+  [
+   "bajar el telón",
+   "telon",
+   "Bajar el ___",
+   "Dicho de un evento, que llega a su final."
+  ],
+  [
+   "en rededor",
+   "rededor",
+   "En ___",
+   "Alrededor."
+  ],
+  [
+   "valga la expresión",
+   "valga",
+   "___ la expresión",
+   "Expresión usada por el hablante para excusar una malsonancia o inexactitud de un término que ha dicho, o lo será a continuación."
+  ],
+  [
+   "dar las uvas",
+   "uvas",
+   "Dar las ___",
+   "Tardar demasiado en hacer algo."
+  ],
+  [
+   "hacer aguas",
+   "aguas",
+   "Hacer ___",
+   "Miccionar."
+  ],
+  [
+   "quejarse de vicio",
+   "vicio",
+   "Quejarse de ___",
+   "Quejarse sin motivo."
+  ],
+  [
+   "sacar a colación",
+   "colacion",
+   "Sacar a ___",
+   "Aducir pruebas o razones en favor de una causa."
+  ],
+  [
+   "pues chúpate el dedo grande",
+   "chupate",
+   "Pues ___ el dedo grande",
+   "Se usa como respuesta cuando alguien se queja de tener hambre, especialmente si esa queja es a deshoras. Suele emplearse por las madres hacia sus hijos."
+  ],
+  [
+   "para colmo",
+   "colmo",
+   "Para ___",
+   "Manera de dar a entender la consecución de eventos negativos o desagradables. O simplemente algo que empeora lo que ya venía mal."
+  ],
+  [
+   "hacerse el sueco",
+   "sueco",
+   "Hacerse el ___",
+   "Hacerse el desentendido, no darse por aludido."
+  ],
+  [
+   "obrar por poder",
+   "obrar",
+   "___ por poder",
+   "Ejecutar una acción o procedimiento legal, mediante un documento que lo permite (un poder)."
+  ],
+  [
+   "cambiar las latas",
+   "latas",
+   "Cambiar las ___",
+   "Quitarle la patente a auto robado y colocar en su lugar otra patente de un auto legal acorde con el año del modelo del auto."
+  ],
+  [
+   "en contorno",
+   "contorno",
+   "En ___",
+   "Alrededor."
+  ],
+  [
+   "perder los estribos",
+   "estribos",
+   "Perder los ___",
+   "Perder la cordura o la calma."
+  ],
+  [
+   "hablar gordo",
+   "gordo",
+   "Hablar ___",
+   "Lanzar bravatas con autoritarismo o amenazas."
+  ],
+  [
+   "explicar con manzanas",
+   "manzanas",
+   "Explicar con ___",
+   "Hacer entender a una persona algo, especialmente si es complejo. Mayormente el término se usa por extensión aplicando el método de enseñanza empleado para niños de edad preescolar."
+  ],
+  [
+   "en cueros",
+   "cueros",
+   "En ___",
+   "Con poca o sin vestimenta alguna."
+  ],
+  [
+   "con delirio",
+   "delirio",
+   "Con ___",
+   "Con gran intensidad, mucho, inmensamente."
+  ],
+  [
+   "alzar el vuelo",
+   "vuelo",
+   "Alzar el ___",
+   "Despegar."
+  ],
+  [
+   "haber llovido mucho desde",
+   "llovido",
+   "Haber ___ mucho desde",
+   "Haber pasado mucho tiempo desde ese momento."
+  ],
+  [
+   "tenerla contra alguien",
+   "contra",
+   "Tenerla ___ alguien",
+   "Estar recurrentemente intentando frustrar la vida de otra persona."
+  ],
+  [
+   "ni harto vino",
+   "harto",
+   "Ni ___ vino",
+   "De ninguna manera, absolutamente no."
+  ],
+  [
+   "huir el bulto",
+   "bulto",
+   "Huir el ___",
+   "Rehuir, evitar, eludir o esquivar algo que no se desea, como un riesgo, una dificultad, un trabajo, un compromiso, etc. Escaquearse, escurrirse."
+  ],
+  [
+   "y dale Perico al torno",
+   "torno",
+   "Y dale Perico al ___",
+   "Expresa el fastidio ante la insistencia de un argumento o la falta de novedad por parte de otra persona."
+  ],
+  [
+   "dejar frío",
+   "frio",
+   "Dejar ___",
+   "No provocar pasión ni emoción alguna"
+  ],
+  [
+   "partir la pana",
+   "pana",
+   "Partir la ___",
+   "Ser extremadamente bueno o hábil haciendo algo. Tener mucho éxito."
+  ],
+  [
+   "jurar en falso",
+   "falso",
+   "Jurar en ___",
+   "Asegurar con juramento lo que se sabe que no es verdad."
+  ],
+  [
+   "hacer san Juan",
+   "san",
+   "Hacer ___ Juan",
+   "Marcharse antes de cumplir un contrato o lo acordado."
+  ],
+  [
+   "entre dientes",
+   "dientes",
+   "Entre ___",
+   "Pronunciar de un modo poco audible o confuso, que casi no se entiende o escucha."
+  ],
+  [
+   "buscarle la quinta pata al gato",
+   "quinta",
+   "Buscarle la ___ pata al gato",
+   "Buscar todos los defectos posibles a algo, incluso si no los hay."
+  ],
+  [
+   "abrir camino",
+   "camino",
+   "Abrir ___",
+   "Facilitar el tránsito de una parte a otra."
+  ],
+  [
+   "temblar el pulso",
+   "pulso",
+   "Temblar el ___",
+   "Titubear, dudar o vacilar."
+  ],
+  [
+   "dar gato por liebre",
+   "liebre",
+   "Dar gato por ___",
+   "Estafar a alguien entregándole un producto de menor valor o calidad con apariencia similar al original."
+  ],
+  [
+   "con creces",
+   "creces",
+   "Con ___",
+   "En mayor medida de lo obligado o esperado."
+  ],
+  [
+   "hablar consigo",
+   "consigo",
+   "Hablar ___",
+   "Meditar o discurrir sin llegar a decir lo que se medita o discurre."
+  ],
+  [
+   "estirar la pata",
+   "pata",
+   "Estirar la ___",
+   "Morir."
+  ],
+  [
+   "mal habido",
+   "habido",
+   "Mal ___",
+   "Grafía alternativa de malhabido."
+  ],
+  [
+   "cantar la cartilla",
+   "cartilla",
+   "Cantar la ___",
+   "Reconvenir severamente a una persona y advertirle sobre la conducta correcta."
+  ],
+  [
+   "tratar como trapo viejo",
+   "trapo",
+   "Tratar como ___ viejo",
+   "Tratarlo muy mal."
+  ],
+  [
+   "guardar el bulto",
+   "bulto",
+   "Guardar el ___",
+   "Rehuir, evitar, eludir o esquivar algo que no se desea, como un riesgo, una dificultad, un trabajo, un compromiso, etc. Escaquearse, escurrirse."
+  ],
+  [
+   "ponerse las botas",
+   "botas",
+   "Ponerse las ___",
+   "Disfrutar mucho de algo placentero, especialmente comida y bebida."
+  ],
+  [
+   "hacerse el boludo",
+   "boludo",
+   "Hacerse el ___",
+   "Fingir no tener conocimiento de un asunto para liberarse de las responsabilidades que a uno le incumben."
+  ],
+  [
+   "dar baja",
+   "baja",
+   "Dar ___",
+   "Perder mucho de su estimación."
+  ],
+  [
+   "así nomás",
+   "nomas",
+   "Así ___",
+   "Con simpleza, directamente, instintivamente, sin rodeos y evitando cualquier complejidad metódica."
+  ],
+  [
+   "escupir al cielo",
+   "cielo",
+   "Escupir al ___",
+   "Variante de escupir para arriba."
+  ],
+  [
+   "cuando seas padre comerás huevos",
+   "comeras",
+   "Cuando seas padre ___ huevos",
+   "Se usa para indicar que alguien es demasiado joven o inexperto para una determinada actividad. Lo usan especialmente los padres para negar alguna petición de sus hijos."
+  ],
+  [
+   "mandarla a guardar",
+   "guardar",
+   "Mandarla a ___",
+   "Penetrar sexualmente."
+  ],
+  [
+   "escaparse la tortuga",
+   "tortuga",
+   "Escaparse la ___",
+   "Ignorar, olvidar u omitir algo que es fundamental, lo que conlleva a cometer un error grave."
+  ],
+  [
+   "salvar las apariencias",
+   "salvar",
+   "___ las apariencias",
+   "Mantener una imagen de corrección o respetabilidad, disimulando aquello que se considera socialmente censurable."
+  ],
+  [
+   "al bulto",
+   "bulto",
+   "Al ___",
+   "Atolondradamente."
+  ],
+  [
+   "quedar grande",
+   "grande",
+   "Quedar ___",
+   "Dicho de una prenda de vestir, que resulta ser demasiado holgada para la contextura de una persona."
+  ],
+  [
+   "volver al redil",
+   "redil",
+   "Volver al ___",
+   "Volver a la vida ordenada, volver a la seguridad de un lugar conocido."
+  ],
+  [
+   "pagar los platos rotos",
+   "rotos",
+   "Pagar los platos ___",
+   "Sufrir injustamente las consecuencias de una decisión o acción cometidas por un tercero."
+  ],
+  [
+   "faltar al respeto",
+   "respeto",
+   "Faltar al ___",
+   "Comportarse irrespetuosamente frente a otra persona, generalmente un mayor o persona de mayor jerarquía."
+  ],
+  [
+   "te jodes como Herodes",
+   "jodes",
+   "Te ___ como Herodes",
+   "Se usa para indicar que a alguien no le queda más remedio que fastidiarse o aguantarse con una situación que no es de su agrado."
+  ],
+  [
+   "tirar del hilo",
+   "hilo",
+   "Tirar del ___",
+   "Seguir escarbando en los pormenores de un asunto para obtener más conclusiones relevantes."
+  ],
+  [
+   "irse al pasto",
+   "pasto",
+   "Irse al ___",
+   "Excederse, sobrepasar un límite, sobre todo cuando es para mal."
+  ],
+  [
+   "panza de burra",
+   "burra",
+   "Panza de ___",
+   "Aplicado al cielo cuando presenta un color entre gris y blanquecino, propio de los momentos previos a las nevadas o granizadas."
+  ],
+  [
+   "cavar su propia tumba",
+   "tumba",
+   "Cavar su propia ___",
+   "Comportarse de una manera que es muy probable que resulte en un gran daño para uno mismo."
+  ],
+  [
+   "atarse las manos",
+   "atarse",
+   "___ las manos",
+   "Reprimir la libertad propia de actuación, en un acto concreto o en una palabra o compromiso dado."
+  ],
+  [
+   "hacer burla",
+   "burla",
+   "Hacer ___",
+   "Atacar a una persona de modo tal de herir su dignidad provocando la risa o el ridículo de los demás."
+  ],
+  [
+   "al sereno",
+   "sereno",
+   "Al ___",
+   "Bajo la influencia de la atmósfera durante la noche a la intemperie."
+  ],
+  [
+   "querer guerra",
+   "guerra",
+   "Querer ___",
+   "Tener una actitud conflictiva o provocadora."
+  ],
+  [
+   "ser moneda corriente",
+   "moneda",
+   "Ser ___ corriente",
+   "Dicho de un asunto: ser muy usual o común su ocurrencia."
+  ],
+  [
+   "entrado en carnes",
+   "carnes",
+   "Entrado en ___",
+   "Con sobrepeso, gordo."
+  ],
+  [
+   "ser puro humo",
+   "puro",
+   "Ser ___ humo",
+   "Dicho de una noticia, mensaje o contenido: ser falso."
+  ],
+  [
+   "dársela con queso",
+   "queso",
+   "Dársela con ___",
+   "Engañar a alguien."
+  ],
+  [
+   "lisa y llanamente",
+   "lisa",
+   "___ y llanamente",
+   "Directamente, sin complicaciones."
+  ],
+  [
+   "importar un comino",
+   "comino",
+   "Importar un ___",
+   "Tener poca o ninguna importancia."
+  ],
+  [
+   "porque patata",
+   "patata",
+   "Porque ___",
+   "Sin ningún motivo lógico."
+  ],
+  [
+   "portarse bien",
+   "portarse",
+   "___ bien",
+   "Conducirse de manera decente y recta, respetando los principios de convivencia en sociedad.."
+  ],
+  [
+   "a medias tintas",
+   "tintas",
+   "A medias ___",
+   "Ambiguamente, con recelo."
+  ],
+  [
+   "agarrarse una bala",
+   "bala",
+   "Agarrarse una ___",
+   "Emborracharse."
+  ],
+  [
+   "pinchar en hueso",
+   "hueso",
+   "Pinchar en ___",
+   "No conseguir lo que se esperaba."
+  ],
+  [
+   "a calzón quitado",
+   "calzon",
+   "A ___ quitado",
+   "Sin tapujos ni miramientos."
+  ],
+  [
+   "al divino botón",
+   "divino",
+   "Al ___ botón",
+   "En vano, inútilmente."
+  ],
+  [
+   "tomar lección",
+   "leccion",
+   "Tomar ___",
+   "Ejecutar con el maestro una habilidad o arte que se está aprendiendo, para irse adiestrando en ella."
+  ],
+  [
+   "ponerse las pilas",
+   "pilas",
+   "Ponerse las ___",
+   "Ejecutar o afrontar una tarea con dedicación y diligencia."
+  ],
+  [
+   "dar crédito",
+   "credito",
+   "Dar ___",
+   "Creer."
+  ],
+  [
+   "quedarse para vestir santos",
+   "vestir",
+   "Quedarse para ___ santos",
+   "No lograr casarse una mujer, quedar soltera."
+  ],
+  [
+   "guardar las apariencias",
+   "guardar",
+   "___ las apariencias",
+   "Mantener una imagen de corrección o respetabilidad, disimulando aquello que se considera socialmente censurable."
+  ],
+  [
+   "picar el anzuelo",
+   "anzuelo",
+   "Picar el ___",
+   "Caer en una trampa preparada por otra persona."
+  ],
+  [
+   "bajo cuerda",
+   "cuerda",
+   "Bajo ___",
+   "De manera secreta o solapada, de modo que no se entere nadie."
+  ],
+  [
+   "al reo",
+   "reo",
+   "Al ___",
+   "Consecutivamente, ininterrumpidamente."
+  ],
+  [
+   "al abordaje",
+   "abordaje",
+   "Al ___",
+   "Expresión para atacar un barco o una nave. Se usa con los verbos entrar, saltar, tomar, etc."
+  ],
+  [
+   "dar bola",
+   "bola",
+   "Dar ___",
+   "Variante de dar pelota."
+  ],
+  [
+   "meterse en faena",
+   "faena",
+   "Meterse en ___",
+   "Comenzar la ejecución o realización de algo y concentrarse en ello."
+  ],
+  [
+   "enmendar la plana",
+   "plana",
+   "Enmendar la ___",
+   "Corregir, superar a alguien."
+  ],
+  [
+   "sin querer queriendo",
+   "querer",
+   "Sin ___ queriendo",
+   "Pareciendo sin intención pero verdaderamente aposta, no involuntariamente pero pareciéndolo."
+  ],
+  [
+   "oler mal",
+   "mal",
+   "Oler ___",
+   "Emanar una substancia olores repulsivos, nauseabundos o desagradables."
+  ],
+  [
+   "mandar a freír monos",
+   "freir",
+   "Mandar a ___ monos",
+   "Echar a una persona de un sitio o despedirla de mala forma."
+  ],
+  [
+   "irse al garete",
+   "garete",
+   "Irse al ___",
+   "Dicho de una embarcación: Ir sin gobierno, ser llevado por el viento o por la corriente (debido a la pérdida de las anclas o por otra razón)."
+  ],
+  [
+   "bajar línea",
+   "linea",
+   "Bajar ___",
+   "Emitir órdenes y consignas desde una posición de superioridad o de mayor autoridad que el resto."
+  ],
+  [
+   "al garete",
+   "garete",
+   "Al ___",
+   "Referido a una embarcación, que por haber perdido sus anclas, tener una avería en sus máquinas u otra causa cualquiera, se mueve impulsada por la fuerza del viento, del mar o de la corriente."
+  ],
+  [
+   "pegar la hebra",
+   "hebra",
+   "Pegar la ___",
+   "Entablar conversación sin haberlo premeditado."
+  ],
+  [
+   "defenderse como gato panza arriba",
+   "panza",
+   "Defenderse como gato ___ arriba",
+   "Defenderse con gran intensidad y fiereza ya sea de una agresión física o verbal."
+  ],
+  [
+   "como tas",
+   "tas",
+   "Como ___",
+   "Variante de cómo estás."
+  ],
+  [
+   "quejarse por vicio",
+   "vicio",
+   "Quejarse por ___",
+   "Quejarse sin motivo."
+  ],
+  [
+   "meterse en honduras",
+   "honduras",
+   "Meterse en ___",
+   "Tratar de cosas profundas y dificultosas, sin tener bastante conocimiento de ellas."
+  ],
+  [
+   "tirar manteca al techo",
+   "manteca",
+   "Tirar ___ al techo",
+   "Ser en exceso pródigo o despilfarrador."
+  ],
+  [
+   "jurar en hebreo",
+   "hebreo",
+   "Jurar en ___",
+   "Maldecir o decir palabrotas."
+  ],
+  [
+   "mal educado",
+   "educado",
+   "Mal ___",
+   "Dicho de una persona, carente de cortesía y buenos modales."
+  ],
+  [
+   "el buey diciéndole cornudo al burro",
+   "cornudo",
+   "El buey diciéndole ___ al burro",
+   "Indica que una persona resalta en otra los defectos que la misma tiene o simplemente saca a la luz los mismos errores que comete."
+  ],
+  [
+   "colgar los botines",
+   "botines",
+   "Colgar los ___",
+   "Por extensión, abandonar cualquier actividad."
+  ],
+  [
+   "dejarse estar",
+   "dejarse",
+   "___ estar",
+   "Postergar un asunto hasta que se vuelve demasiado tarde para atenderlo."
+  ],
+  [
+   "dar cima",
+   "cima",
+   "Dar ___",
+   "Concluir felizmente una cosa, llevarla hasta su fin y perfección."
+  ],
+  [
+   "tener tacto",
+   "tacto",
+   "Tener ___",
+   "Saber abordar un asunto delicado o escabroso de modo tal que la contraparte o terceras personas no se vean perjudicados ni ofendidos."
+  ],
+  [
+   "pasar factura",
+   "factura",
+   "Pasar ___",
+   "Traer malas consecuencias."
+  ],
+  [
+   "pisar los talones",
+   "talones",
+   "Pisar los ___",
+   "Seguir muy de cerca a alguien."
+  ],
+  [
+   "mirarse el ombligo",
+   "ombligo",
+   "Mirarse el ___",
+   "Tener en cuenta sólo los propios intereses y criterios"
+  ],
+  [
+   "ser boleta",
+   "boleta",
+   "Ser ___",
+   "Estar muerto, al borde de la muerte o amenazado de ella."
+  ],
+  [
+   "colar un gol",
+   "gol",
+   "Colar un ___",
+   "Aprovechar la distracción de alguien para obtener alguna ventaja de él."
+  ],
+  [
+   "echar flores",
+   "flores",
+   "Echar ___",
+   "Piropear."
+  ],
+  [
+   "poner carácter",
+   "caracter",
+   "Poner ___",
+   "Reprender o corregir con firmeza, en especial a un niño."
+  ],
+  [
+   "oler sangre",
+   "sangre",
+   "Oler ___",
+   "Percibir que uno tiene ventaja sobre el rival."
+  ],
+  [
+   "comer cuentos",
+   "cuentos",
+   "Comer ___",
+   "Creer en mentiras o promesas falsas o vacías."
+  ],
+  [
+   "sin tino",
+   "tino",
+   "Sin ___",
+   "Sin medida, sin moderación. Sin límite."
+  ],
+  [
+   "ir pisando huevos",
+   "pisando",
+   "Ir ___ huevos",
+   "Ir muy despacio."
+  ],
+  [
+   "mandar al tacho",
+   "tacho",
+   "Mandar al ___",
+   "Causar la ruina de alguno."
+  ],
+  [
+   "volverse loco",
+   "loco",
+   "Volverse ___",
+   "Perder el juicio, la razón, la sensatez y la prudencia."
+  ],
+  [
+   "virar por redondo",
+   "redondo",
+   "Virar por ___",
+   "Cambiar el rumbo pasando por la línea de dirección del viento pero derivando, en vez de hacerlo orzando como es en la virada por avante."
+  ],
+  [
+   "llover sobre mojado",
+   "mojado",
+   "Llover sobre ___",
+   "Agregarse problemas sobre una situación ya difícil, o repetirse algo innecesariamente."
+  ],
+  [
+   "darse prisa",
+   "prisa",
+   "Darse ___",
+   "Hacer las cosas con rapidez y celeridad."
+  ],
+  [
+   "dejar plantado",
+   "plantado",
+   "Dejar ___",
+   "Abandonar a alguien, en especial al no acudir a una cita."
+  ],
+  [
+   "dejarse las pestañas",
+   "pestañas",
+   "Dejarse las ___",
+   "Estudiar mucho, estudiar con mucho empeño."
+  ],
+  [
+   "hacerse querer",
+   "querer",
+   "Hacerse ___",
+   "Tener un carácter o una conducta que inspiran afecto."
+  ],
+  [
+   "nacer ayer",
+   "ayer",
+   "Nacer ___",
+   "Ser muy ingenuo."
+  ],
+  [
+   "echar lección",
+   "leccion",
+   "Echar ___",
+   "Señalarla a los discípulos."
+  ],
+  [
+   "tirar piedra",
+   "piedra",
+   "Tirar ___",
+   "Protestar con violencia en sitios públicos, lanzando objetos duros contra personas, vehículos o edificios."
+  ],
+  [
+   "vender humo",
+   "humo",
+   "Vender ___",
+   "Hacer alarde y mostrarse arrogante y petulante frente a los demás."
+  ],
+  [
+   "sapos y culebras",
+   "culebras",
+   "Sapos y ___",
+   "Cualquier insulto, blasfemia, juramento o maldición."
+  ],
+  [
+   "comparar peras con manzanas",
+   "peras",
+   "Comparar ___ con manzanas",
+   "Comparar o asociar cosas cuya comparación no tiene ningún sentido."
+  ],
+  [
+   "caer pesado",
+   "pesado",
+   "Caer ___",
+   "Dicho de la comida: no poder digerirse correctamente."
+  ],
+  [
+   "quemarse las pestañas",
+   "pestañas",
+   "Quemarse las ___",
+   "Estudiar con mucho esfuerzo, dedicación y disciplina."
+  ],
+  [
+   "prestar atención",
+   "atencion",
+   "Prestar ___",
+   "Dirigir los sentidos y facultades mentales hacia un asunto en específico."
+  ],
+  [
+   "poner fichas",
+   "fichas",
+   "Poner ___",
+   "Apostar a que un determinado evento ocurrió u ocurrirá."
+  ],
+  [
+   "pedir peras al olmo",
+   "olmo",
+   "Pedir peras al ___",
+   "Demandar o solicitar cosas a sabiendas de que son imposibles."
+  ],
+  [
+   "parar mientes",
+   "mientes",
+   "Parar ___",
+   "Considerar una cosa, meditar y recapacitar sobre ella con particular cuidado y atención."
+  ],
+  [
+   "contra reembolso",
+   "contra",
+   "___ reembolso",
+   "Dicho de una compra: que se abona al momento de recibir el envío por el transportista."
+  ],
+  [
+   "mirarse al ombligo",
+   "ombligo",
+   "Mirarse al ___",
+   "Entregarse al egocentrismo y olvidarse de la importancia del prójimo."
+  ],
+  [
+   "virar por avante",
+   "avante",
+   "Virar por ___",
+   "Cambiar el rumbo pasando por la línea de dirección del viento pero orzando, en vez de hacerlo derivando como es en la virada por redondo."
+  ],
+  [
+   "hablar recio",
+   "recio",
+   "Hablar ___",
+   "Hablar con superioridad y fuerza."
+  ],
+  [
+   "portarse mal",
+   "portarse",
+   "___ mal",
+   "Infringir o quebrantar las reglas o normas establecidas."
+  ],
+  [
+   "sin paños calientes",
+   "paños",
+   "Sin ___ calientes",
+   "Referido a la forma de decir algo, de manera clara y directa, sin tratar de ocultar o suavizar la verdad."
+  ],
+  [
+   "tirar piedras",
+   "piedras",
+   "Tirar ___",
+   "Estar muy enojado, hasta actuar como demente."
+  ],
+  [
+   "echar raíces",
+   "raices",
+   "Echar ___",
+   "Fijarse, establecerse en un lugar."
+  ],
+  [
+   "menos lobos, Caperucita",
+   "lobos",
+   "Menos ___, Caperucita",
+   "Se usa para criticar al que exagera o presume en exceso."
+  ],
+  [
+   "dar rienda suelta",
+   "rienda",
+   "Dar ___ suelta",
+   "No tener ningún límite ni objeción para hacer algo en particular."
+  ],
+  [
+   "dar manija",
+   "manija",
+   "Dar ___",
+   "Incitar a alguien para que haga algo determinado."
+  ],
+  [
+   "quitar hierro",
+   "hierro",
+   "Quitar ___",
+   "Quitar importancia a algo; hacer que algo parezca menos importante o grave."
+  ],
+  [
+   "echar paja",
+   "paja",
+   "Echar ___",
+   "Acusar, informar o delatar a una persona sobre alguna acción cometida por un tercero que puede ser objeto de sanción."
+  ],
+  [
+   "sentirse tocado",
+   "tocado",
+   "Sentirse ___",
+   "Interpretar un discurso ajeno como un ataque personal directo."
+  ],
+  [
+   "venirse abajo",
+   "abajo",
+   "Venirse ___",
+   "Derrumbarse; venir a tierra."
+  ],
+  [
+   "dar tumbos",
+   "tumbos",
+   "Dar ___",
+   "Experimentar dificultades en alguna tarea."
+  ],
+  [
+   "gastar almacén",
+   "almacen",
+   "Gastar ___",
+   "Traer muchas cosas y todas ellas menudas y de poca estimación."
+  ],
+  [
+   "rendir cuentas",
+   "cuentas",
+   "Rendir ___",
+   "Dar una explicación, dar un reporte de lo que se es responsable."
+  ],
+  [
+   "pata pila",
+   "pila",
+   "Pata ___",
+   "Descalzo."
+  ],
+  [
+   "dejarse querer",
+   "querer",
+   "Dejarse ___",
+   "Aceptar los cariños, afectos o atenciones, pasivamente."
+  ],
+  [
+   "atar corto",
+   "corto",
+   "Atar ___",
+   "Reprimir, controlar a alguien de cerca."
+  ],
+  [
+   "meter fichas",
+   "fichas",
+   "Meter ___",
+   "Intento de seducir a una persona."
+  ],
+  [
+   "poner coto",
+   "coto",
+   "Poner ___",
+   "Terminar o abolir algo dañino o negativo; poner fin a algo."
+  ],
+  [
+   "mover ficha",
+   "ficha",
+   "Mover ___",
+   "Tomar una decisión, amenudo arriesgada, con el fin de llegar a algún acuerdo o negociación con la parte contraria."
+  ],
+  [
+   "doble sostenido",
+   "doble",
+   "___ sostenido",
+   "Dícese de una nota que ha subido dos semitonos su sonido natural."
+  ],
+  [
+   "apagar incendios",
+   "apagar",
+   "___ incendios",
+   "Estar en una situación de extrema urgencia, en donde el escaso tiempo produce apuro e incomodidad."
+  ],
+  [
+   "modestia aparte",
+   "aparte",
+   "Modestia ___",
+   "Se usa a modo de disculpa por alabarse a uno mismo."
+  ],
+  [
+   "sacarla barata",
+   "barata",
+   "Sacarla ___",
+   "Salir airoso tras haber sufrido una adversidad, sobre todo cuando había buenas chances de haber sufrido un daño mucho mayor."
+  ],
+  [
+   "in vitro",
+   "vitro",
+   "In ___",
+   "Se usa para referirse a los experimentos y experiencias hechos sin seres vivos, ni células ni organismos, sino en probetas, tubos de ensayo y similares."
+  ],
+  [
+   "in fraganti",
+   "fraganti",
+   "In ___",
+   "En el instante o proceso mismo de estarse cometiendo un delito o una acción que se considera censurable."
+  ],
+  [
+   "vacas gordas",
+   "gordas",
+   "Vacas ___",
+   "Época de riqueza y abundancia económicas."
+  ],
+  [
+   "ex situ",
+   "situ",
+   "Ex ___",
+   "En distinto sitio; fuera de su posición o lugar original."
+  ],
+  [
+   "sudar tinta",
+   "tinta",
+   "Sudar ___",
+   "Realizar mucho esfuerzo en algún trabajo."
+  ],
+  [
+   "meter púa",
+   "pua",
+   "Meter ___",
+   "Sembrar cizaña, intrigar."
+  ],
+  [
+   "tirar beef",
+   "beef",
+   "Tirar ___",
+   "Producir un discurso con el fin de a injuriar u ofender a alguien."
+  ],
+  [
+   "morder cemento",
+   "cemento",
+   "Morder ___",
+   "Pinchar en hueso."
+  ],
+  [
+   "in situ",
+   "situ",
+   "In ___",
+   "En el (mismo) sitio."
+  ],
+  [
+   "rubio platino",
+   "platino",
+   "Rubio ___",
+   "Se dice del rubio que es muy claro."
+  ],
+  [
+   "vacas flacas",
+   "flacas",
+   "Vacas ___",
+   "Época de pobreza y penurias económicas."
+  ],
+  [
+   "invita Minerva",
+   "invita",
+   "___ Minerva",
+   "Locución latina que suele usarse en castellano con su propia significación de contra la voluntad de Minerva o de las musas."
+  ],
+  [
+   "pipí cucú",
+   "cucu",
+   "Pipí ___",
+   "De muy buena calidad o factura."
+  ]
+ ],
+ "proverb": [
+  [
+   "una golondrina no hace verano",
+   "verano",
+   "Una golondrina no hace ___",
+   "Úsase para señalar que un evento cualquiera no es necesariamente representativo de la tendencia general"
+  ],
+  [
+   "no hay mal que por bien no venga",
+   "venga",
+   "No hay mal que por bien no ___",
+   "Que lo malo que sucede, también trae cosas buenas, o que se compensa con cosas buenas."
+  ],
+  [
+   "en el reino de los ciegos, el tuerto es el rey",
+   "tuerto",
+   "En el reino de los ciegos, el ___ es el rey",
+   "Indica que allá donde abunda la falta de alguna virtud, aquel que posee un poco es sobrevalorado.."
+  ],
+  [
+   "cuando una puerta se cierra, otra se abre",
+   "cierra",
+   "Cuando una puerta se ___, otra se abre",
+   "Que lo malo que sucede, también trae cosas buenas, o que se compensa con cosas buenas."
+  ],
+  [
+   "a caballo regalado, no se le mira el colmillo",
+   "colmillo",
+   "A caballo regalado, no se le mira el ___",
+   "Úsase para reprender a quienes critican o desmerecen algo que han recibido sin mérito o esfuerzo de su parte"
+  ],
+  [
+   "a caballo regalado, no le mires el diente",
+   "regalado",
+   "A caballo ___, no le mires el diente",
+   "Úsase para reprender a quienes critican o desmerecen algo que han recibido sin mérito o esfuerzo de su parte"
+  ],
+  [
+   "cuando una puerta se cierra, cientos se abren",
+   "abren",
+   "Cuando una puerta se cierra, cientos se ___",
+   "Que lo malo que sucede, también trae cosas buenas, o que se compensa con cosas buenas."
+  ],
+  [
+   "perdiendo también se gana",
+   "gana",
+   "Perdiendo también se ___",
+   "Que lo malo que sucede, también trae cosas buenas, o que se compensa con cosas buenas."
+  ],
+  [
+   "la unión hace la fuerza",
+   "union",
+   "La ___ hace la fuerza",
+   "Indica que la gente obtiene más beneficios o mejores resultados al trabajar en grupo que individualmente."
+  ],
+  [
+   "a todo cerdo le llega su San Martín",
+   "cerdo",
+   "A todo ___ le llega su San Martín",
+   "Úsase para afirmar que cada cual recibirá eventualmente su justa recompensa o castigo."
+  ],
+  [
+   "querer es poder",
+   "querer",
+   "___ es poder",
+   "Refrán que afirma que quien quiere algo con mucho empeño, siempre encuentra un modo de conseguirlo o llevarlo a cabo."
+  ],
+  [
+   "el amor es ciego",
+   "ciego",
+   "El amor es ___",
+   "Indica que quien está enamorado no percibe o minimiza las faltas, defectos o contradicciones de la persona amada."
+  ],
+  [
+   "en casa del herrero, cuchillo de palo",
+   "herrero",
+   "En casa del ___, cuchillo de palo",
+   "Indica que ciertas cosas o actitudes faltan precisamente allí donde serían más apropiadas o esperables.."
+  ],
+  [
+   "de tal palo, tal astilla",
+   "astilla",
+   "De tal palo, tal ___",
+   "El hijo o hija de alguien tiene aspectos parecidos a su padre o madre. Se puede usar refiriéndose al físico, comportamiento, forma de actuar, gustos, entre otras."
+  ],
+  [
+   "genio y figura hasta la sepultura",
+   "figura",
+   "Genio y ___ hasta la sepultura",
+   "Refrán que significa que las características de las personas duran toda la vida, que no es fácil cambiar."
+  ],
+  [
+   "Roma no se hizo en un día",
+   "roma",
+   "___ no se hizo en un día",
+   "Aconseja la constancia y perseverancia a la hora de afrontar una tarea costosa."
+  ],
+  [
+   "más sabe el diablo por viejo que por diablo",
+   "viejo",
+   "Más sabe el diablo por ___ que por diablo",
+   "La sabiduría viene con la edad."
+  ],
+  [
+   "haz el bien y no mires a quién",
+   "mires",
+   "Haz el bien y no ___ a quién",
+   "Alude a ser bondadoso con todo el mundo sin prejuicios."
+  ],
+  [
+   "no es más rico quien más tiene, sino quien menos necesita",
+   "rico",
+   "No es más ___ quien más tiene, sino quien menos necesita",
+   "Alude a que el nivel de satisfacción y felicidad no está relacionado con la posesión de bienes, además de que no poseer demasiados también es liberador."
+  ],
+  [
+   "quien se fue a la villa, perdió su silla",
+   "villa",
+   "Quien se fue a la ___, perdió su silla",
+   "Dicho para indicar que cuando alguien se va de su sitio privilegiado un momento (normalmente si está sentado mientras hay otros de pie), lo normal es perderlo."
+  ],
+  [
+   "a buenas horas, mangas verdes",
+   "mangas",
+   "A buenas horas, ___ verdes",
+   "Indica que algo antes esperado ha sucedido cuando ya no era oportuno."
+  ],
+  [
+   "cuatro ojos ven más que dos",
+   "cuatro",
+   "___ ojos ven más que dos",
+   "Afirmación que se dice para señalar la importancia de aceptar ayuda."
+  ],
+  [
+   "aunque la mona se vista de seda, mona se queda",
+   "seda",
+   "Aunque la mona se vista de ___, mona se queda",
+   "Alude a la característica imitadora de los monos, e indica la banalidad de disfrazar la naturaleza de las personas ya que, a la larga, se descubre. Se aplica a los que tras mejorar en su condición humana e incluso…"
+  ],
+  [
+   "la cabra siempre tira al monte",
+   "cabra",
+   "La ___ siempre tira al monte",
+   "Refrán castellano cuyo significado es que es difícil vencer la querencia, que al final siempre se vuelve al sitio donde uno ha nacido o a lo que ha aprendido de pequeño. Es difícil luchar contra la naturaleza de uno:…"
+  ],
+  [
+   "quien mucho abarca, poco aprieta",
+   "abarca",
+   "Quien mucho ___, poco aprieta",
+   "Se emplea para señalar que quien desea obtener demasiado puede terminar con menos de lo que se puede obtener con expectativas realistas. Se aplica en especial al deseo de emprender demasiadas cosas a un tiempo."
+  ],
+  [
+   "más vale llegar a tiempo que rondar un año",
+   "rondar",
+   "Más vale llegar a tiempo que ___ un año",
+   "Alude a que, en ocasiones, que algo llegue a suceder depende más de la suerte que del esfuerzo personal o de la espera del momento oportuno."
+  ],
+  [
+   "a Dios rogando y con el mazo dando",
+   "rogando",
+   "A Dios ___ y con el mazo dando",
+   "La oración debe estar acompañada de las obras."
+  ],
+  [
+   "a río revuelto, ganancia de pescadores",
+   "revuelto",
+   "A río ___, ganancia de pescadores",
+   "Obtener beneficio de una situación caótica o confusa, especialmente si es de forma injusta."
+  ],
+  [
+   "el que primero lo huele, debajo lo tiene",
+   "huele",
+   "El que primero lo ___, debajo lo tiene",
+   "Indica que apresurarse a acusar a alguien puede hacer que el propio acusador se convierta en sospechoso de ser él el responsable de lo sucedido."
+  ],
+  [
+   "amigo de la mujer, enemigo del marido",
+   "enemigo",
+   "Amigo de la mujer, ___ del marido",
+   "Adagio que en lo antiguo pedía al varón desconfiar de los amigos de la mujer."
+  ],
+  [
+   "nunca digas de esta agua no beberé, ni este cura no es mi padre",
+   "bebere",
+   "Nunca digas de esta agua no ___, ni este cura no es mi padre",
+   "No hay que descartar la posibilidad de tener que hacer algo muy desagradable, especialmente en caso de necesidad."
+  ],
+  [
+   "la necesidad tiene cara de perro",
+   "perro",
+   "La necesidad tiene cara de ___",
+   "Significa que cuando aprieta la necesidad no se puede reparar en pequeñeces."
+  ],
+  [
+   "nunca digas de esta agua no beberé",
+   "bebere",
+   "Nunca digas de esta agua no ___",
+   "No hay que descartar la posibilidad de tener que hacer algo muy desagradable, especialmente en caso de necesidad."
+  ],
+  [
+   "más vale malo conocido que bueno por conocer",
+   "conocer",
+   "Más vale malo conocido que bueno por ___",
+   "Es mejor no arriesgar lo que se tiene por algo supuestamente mejor, pero que no se tiene certeza de serlo realmente."
+  ],
+  [
+   "dos que duermen en un colchón se vuelven de la misma condición",
+   "duermen",
+   "Dos que ___ en un colchón se vuelven de la misma condición",
+   "Alude a que las parejas, a lo largo del tiempo, acaban teniendo caracteres parecidos."
+  ],
+  [
+   "hablando del rey de Roma",
+   "hablando",
+   "___ del rey de Roma",
+   "Se refiere a una situación en que se habla de una persona y casualmente esta aparece, o de una cosa y esta se encuentra presente en el sitio."
+  ],
+  [
+   "cuando el gato no está, los ratones bailan",
+   "bailan",
+   "Cuando el gato no está, los ratones ___",
+   "En ausencia de un jefe o superior los subordinados se relajan y hacen cosas que normalmente no harían."
+  ],
+  [
+   "sobre gustos no hay nada escrito",
+   "gustos",
+   "Sobre ___ no hay nada escrito",
+   "En cuestiones subjetivas la gente puede tener opiniones muy variadas, ya que no hay forma de resolverlas objetivamente."
+  ],
+  [
+   "más vale diablo conocido que ángel por conocer",
+   "angel",
+   "Más vale diablo conocido que ___ por conocer",
+   "Es mejor no arriesgar lo que se tiene por algo supuestamente mejor, pero que no se tiene certeza de serlo realmente."
+  ],
+  [
+   "más vale demonio conocido que ángel por conocer",
+   "angel",
+   "Más vale demonio conocido que ___ por conocer",
+   "Es mejor no arriesgar lo que se tiene por algo supuestamente mejor, pero que no se tiene certeza de serlo realmente."
+  ],
+  [
+   "en tiempo de melones, cortos los sermones",
+   "melones",
+   "En tiempo de ___, cortos los sermones",
+   "Alude a que en momentos en los que hay mucho que hacer, no se debe entretener a la gente hablando."
+  ],
+  [
+   "quien a hierro mata, a hierro muere",
+   "mata",
+   "Quien a hierro ___, a hierro muere",
+   "Indica que si alguien castigó con las armas recibirá castigo con las mismas."
+  ],
+  [
+   "perro con dinero, Don Perro",
+   "dinero",
+   "Perro con ___, Don Perro",
+   "Úsase para enfatizar la importancia de la riqueza"
+  ],
+  [
+   "a perro flaco todo son pulgas",
+   "pulgas",
+   "A perro flaco todo son ___",
+   "Se usa para indicar que las desgracias afectan más o tienden a acumularse en aquellos que ya de por sí son desvalidos o vulnerables."
+  ],
+  [
+   "agua pasada no mueve molino",
+   "molino",
+   "Agua pasada no mueve ___",
+   "Refrán que significa que no sirve de nada lamentarse del pasado, que lo hecho, hecho está."
+  ],
+  [
+   "aceituna comida, hueso fuera",
+   "aceituna",
+   "___ comida, hueso fuera",
+   "Alude a que una vez finalizado un tema, debe dejarse de pensar en él, especialmente si ha resultado problemático o doloroso."
+  ],
+  [
+   "qué pequeño es el mundo",
+   "pequeño",
+   "Qué ___ es el mundo",
+   "Manera de expresarse cuando se le presenta alguien conocido de hace mucho tiempo atrás sin sospechar que hay relación en común o bien cuando no se imaginaba que se la encontraría en un lugar específico."
+  ],
+  [
+   "lo mejor es enemigo de lo bueno",
+   "enemigo",
+   "Lo mejor es ___ de lo bueno",
+   "Algunas veces es necesario sacrificar la búsqueda de la perfección para lograr una buena solución de forma más rápida."
+  ],
+  [
+   "si te he visto no me acuerdo",
+   "visto",
+   "Si te he ___ no me acuerdo",
+   "Denota la actitud de personas ingratas o malagradecidas."
+  ],
+  [
+   "la mano que te da de comer no has de morder",
+   "morder",
+   "La mano que te da de comer no has de ___",
+   "Insta a las personas a valorar lo que se hace por ellas y sobre todo a ser agradecido correspondiendo los favores que se reciben."
+  ],
+  [
+   "el hombre es la medida de todas las cosas",
+   "medida",
+   "El hombre es la ___ de todas las cosas",
+   "Lo verdadero lo es en tanto concuerde con lo adecuado o esperable desde las expectativas de la especie humana."
+  ],
+  [
+   "eres esclavo de lo que hablas, y amo de lo que callas",
+   "callas",
+   "Eres esclavo de lo que hablas, y amo de lo que ___",
+   "Hace referencia a que pierdes el control sobre aquello que compartes con los demás."
+  ],
+  [
+   "no hay más cera que la que arde",
+   "cera",
+   "No hay más ___ que la que arde",
+   "Indica que uno debe apañarse o conformarse con los recursos de que dispone, ya que no hay posibilidad de acceder a otros."
+  ],
+  [
+   "la que se viste de verde, o es guapa o se lo cree",
+   "guapa",
+   "La que se viste de verde, o es ___ o se lo cree",
+   "El color verde en el vestido resulta poco favorecedor para algunas teces."
+  ],
+  [
+   "el que tenga miedo a morir que no nazca",
+   "nazca",
+   "El que tenga miedo a morir que no ___",
+   "Se usa para animar a otra persona o a uno mismo antes de hacer algo arriesgado."
+  ],
+  [
+   "el mundo es pequeño",
+   "pequeño",
+   "El mundo es ___",
+   "Alude el hecho de que una persona que se acaba de conocer pudiera tener relación en común con algún amigo o persona conocida de hace mucho tiempo atrás."
+  ],
+  [
+   "el que avisa no es traidor",
+   "avisa",
+   "El que ___ no es traidor",
+   "Se usa para indicar a alguien que se tendrá que atener a las consecuencias si no cumple con algo que se le está diciendo."
+  ],
+  [
+   "no es señor quien señor nace, sino el que lo sabe ser",
+   "nace",
+   "No es señor quien señor ___, sino el que lo sabe ser",
+   "Es su propia conducta la que hace a una persona respetable, y no su nacimiento."
+  ],
+  [
+   "el que no conoce a Dios a cualquier santo le reza",
+   "reza",
+   "El que no conoce a Dios a cualquier santo le ___",
+   "Se usa para burlarse de los que por ignorancia alaban cosas de poco valor cuando hay mejores alternativas disponibles."
+  ],
+  [
+   "lo que se fue al real, para el pavo real",
+   "pavo",
+   "Lo que se fue al real, para el ___ real",
+   "Sugiere que lo que se ha perdido ya no tiene vuelta atrás, y ahora es de otro."
+  ],
+  [
+   "primero hay que empezar por casa",
+   "empezar",
+   "Primero hay que ___ por casa",
+   "Para estar y llevarse bien con los demás, primero tenemos que sentirnos a gusto con nosotros mismos."
+  ],
+  [
+   "quien no llora no mama",
+   "llora",
+   "Quien no ___ no mama",
+   "A veces es necesario pedir e insistir con ahínco para obtener lo que se desea."
+  ],
+  [
+   "el que tiene boca se equivoca",
+   "equivoca",
+   "El que tiene boca se ___",
+   "Indica que cualquiera puede cometer un error; se usa especialmente para disculparse ante alguien."
+  ],
+  [
+   "antes es la obligación que la devoción",
+   "devocion",
+   "Antes es la obligación que la ___",
+   "Hay que dar prioridad a las obligaciones y los deberes y dejar para cuando estos estén cumplidos las aficiones y cosas que nos gustan."
+  ],
+  [
+   "se dice el pecado pero no el pecador",
+   "pecador",
+   "Se dice el pecado pero no el ___",
+   "Se dice cuando se cuenta una falta o mala acción de alguien, pero sin revelar quién es el culpable de la misma."
+  ],
+  [
+   "equipo que gana no se toca",
+   "gana",
+   "Equipo que ___ no se toca",
+   "No hay necesidad de modificar la formación o las estrategias si hasta ahora dieron buenos resultados."
+  ],
+  [
+   "quien se va sin que lo echen vuelve sin que lo llamen",
+   "echen",
+   "Quien se va sin que lo ___ vuelve sin que lo llamen",
+   "Quien abandona voluntariamente un lugar no debe volver pensando en que será bien recibido."
+  ],
+  [
+   "cuando tú vas yo vengo de regreso",
+   "vengo",
+   "Cuando tú vas yo ___ de regreso",
+   "Sentencia que se le aplica a una persona para darle a entender que no puede superar a quien le habla en experiencia o astucia."
+  ],
+  [
+   "quien se fue de la villa, perdió su silla",
+   "villa",
+   "Quien se fue de la ___, perdió su silla",
+   "Dicho para indicar que cuando alguien se va de su sitio privilegiado un momento (normalmente si está sentado mientras hay otros de pie), lo normal es perderlo."
+  ],
+  [
+   "lo bueno, si breve, dos veces bueno",
+   "breve",
+   "Lo bueno, si ___, dos veces bueno",
+   "Para recomendar no detenerse en explicaciones largas."
+  ],
+  [
+   "el chiste se cuenta solo",
+   "chiste",
+   "El ___ se cuenta solo",
+   "Denota que una situación es absurda, irónica o contradictoria al punto de rayar en lo ridículo."
+  ],
+  [
+   "primero se empieza por casa",
+   "empieza",
+   "Primero se ___ por casa",
+   "Variante de primero hay que empezar por casa."
+  ],
+  [
+   "en casa de herrero, cuchillo de palo",
+   "herrero",
+   "En casa de ___, cuchillo de palo",
+   "Indica que ciertas cosas o actitudes faltan precisamente allí donde serían más apropiadas o esperables.."
+  ],
+  [
+   "el que se vuelve azúcar se lo comen las hormigas",
+   "hormigas",
+   "El que se vuelve azúcar se lo comen las ___",
+   "Hace alusión en que si la persona es demasiado ingenua o cándida pudiera ser víctima de manipulaciones o abusos de personas inescrupulosas que se aprovechan de su candor para perjudicarle.^([cita requerida])"
+  ],
+  [
+   "juego de manos, juego de villanos",
+   "villanos",
+   "Juego de manos, juego de ___",
+   "Dicho popular que sanciona por groseros o incultos los juegos de esfuerzo físico, donde la homeóptote refuerza el componente moral."
+  ],
+  [
+   "a buen hambre, no hay pan duro",
+   "hambre",
+   "A buen ___, no hay pan duro",
+   "En la medida que aumente la necesidad o el apremio, la exigencia por la calidad o los detalles disminuye."
+  ],
+  [
+   "el orden de los factores no altera el producto",
+   "altera",
+   "El orden de los factores no ___ el producto",
+   "Da igual el orden en el que se hagan las cosas, mientras se hagan todas."
+  ],
+  [
+   "a quien Dios no le da hijos, el diablo le da sobrinos",
+   "sobrinos",
+   "A quien Dios no le da hijos, el diablo le da ___",
+   "Cualquiera terminará teniendo que lidiar con el mismo tipo de problemas familiares o domésticos, incluso si decide no ser padre."
+  ],
+  [
+   "el que menos corre, vuela",
+   "vuela",
+   "El que menos corre, ___",
+   "Frase proverbial que da entender el disimulo con que obra alguno, afectando descuido o indiferencia al mismo tiempo que solicita las cosas con más eficacia."
+  ],
+  [
+   "a Seguro se lo llevaron preso",
+   "preso",
+   "A Seguro se lo llevaron ___",
+   "Para expresar que no se tiene ninguna certeza sobre el futuro."
+  ],
+  [
+   "el infierno está lleno de buenas intenciones",
+   "lleno",
+   "El infierno está ___ de buenas intenciones",
+   "De nada sirve justificar con \"buenas intenciones\" a los malos resultados."
+  ],
+  [
+   "bailar al son que le toquen",
+   "toquen",
+   "Bailar al son que le ___",
+   "Depender una persona de las decisiones que otra pueda tomar, acatando y respetando las mismas sin protestar."
+  ],
+  [
+   "a quince de marzo, da el sol en la sombra y canta la alondra",
+   "alondra",
+   "A quince de marzo, da el sol en la sombra y canta la ___",
+   "Hace referencia a las fechas de cambio de tiempo, el sol ya sube sobre el horizonte y comienza la primavera con el canto de los pájaros."
+  ],
+  [
+   "a otro perro con ese hueso",
+   "hueso",
+   "A otro perro con ese ___",
+   "Da a entender que no se cree lo que dice otra persona, generalmente cuando no es cierto."
+  ],
+  [
+   "el muerto al hoyo y el vivo al bollo",
+   "bollo",
+   "El muerto al hoyo y el vivo al ___",
+   "Indica que los familiares y allegados de un difunto tienen que seguir preocupándose de sus propios quehaceres y necesidades por muy tristes que estén."
+  ],
+  [
+   "por dinero baila el perro",
+   "baila",
+   "Por dinero ___ el perro",
+   "Por dinero, las personas hacen lo que sea. El refrán alude a la influencia del dinero en la conducta y el accionar de las personas."
+  ],
+  [
+   "loca es la oveja que al lobo se confiesa",
+   "confiesa",
+   "Loca es la oveja que al lobo se ___",
+   "Hay que saber a quién se cuentan las cosas, no vaya a ser que nos acabemos arrepintiendo."
+  ],
+  [
+   "en tiempo de guerra, cualquier hueco es trinchera",
+   "hueco",
+   "En tiempo de guerra, cualquier ___ es trinchera",
+   "Si está difícil conseguir pareja, cualquiera sirve para pasar el momento."
+  ],
+  [
+   "ni en invierno ni en verano, pongas en la piedra el ano",
+   "ano",
+   "Ni en invierno ni en verano, pongas en la piedra el ___",
+   "Advertencia de que los asientos de roca transmiten el frío y el calor."
+  ],
+  [
+   "al freír será el reír, y al pagar será el llorar",
+   "freir",
+   "Al ___ será el reír, y al pagar será el llorar",
+   "Úsase para reprobar a alguien el cometer un acto irresponsable o bien para pronosticar alguna desgracia. En particular, se usa para reprochar a alguien el excederse en algo, como en el gasto de dinero, sin tener en…"
+  ],
+  [
+   "muda el lobo los dientes, mas no las mientes",
+   "muda",
+   "___ el lobo los dientes, mas no las mientes",
+   "Alude a qué una persona malvada aunque intente cambiar de conducta, siempre será la misma persona malvada."
+  ],
+  [
+   "cocodrilo que se duerme es cartera",
+   "cartera",
+   "Cocodrilo que se duerme es ___",
+   "Indica que uno debe estar atento para no ser engañado por cualquier embaucador."
+  ],
+  [
+   "la vida da muchas vueltas",
+   "vueltas",
+   "La vida da muchas ___",
+   "Alude el hecho de que en algún momento dado las circunstancias podrían cambiar y uno puede hacer cosas que jamás se imaginó que haría."
+  ],
+  [
+   "donde tengas la olla no metas la polla",
+   "olla",
+   "Donde tengas la ___ no metas la polla",
+   "Desaconseja las relaciones románticas o sexuales con compañeros de trabajo"
+  ],
+  [
+   "habló de putas la Tacones",
+   "putas",
+   "Habló de ___ la Tacones",
+   "Se usa para criticar a quien acusa a los demás de defectos o errores que él también tiene o comete."
+  ],
+  [
+   "el que mucho abarca, poco aprieta",
+   "abarca",
+   "El que mucho ___, poco aprieta",
+   "Se emplea para señalar que quien desea obtener demasiado puede terminar con menos de lo que se puede obtener con expectativas realistas. Se aplica en especial al deseo de emprender demasiadas cosas a un tiempo."
+  ],
+  [
+   "cuando estés en Roma, haz como los Romanos",
+   "estes",
+   "Cuando ___ en Roma, haz como los Romanos",
+   "Ajústate al entorno."
+  ],
+  [
+   "boda en mayo, ¡qué fallo!",
+   "fallo",
+   "Boda en mayo, ¡qué ___!",
+   "En referencia a una creencia antigua de que casarse en mayo daba mala suerte."
+  ],
+  [
+   "mucho ayuda quien no estorba",
+   "estorba",
+   "Mucho ayuda quien no ___",
+   "Manera de sentenciar a las personas cuya presencia es molesta o que pretenden meter mano en asuntos que no les incumben y estropean todo."
+  ],
+  [
+   "el que se mete a redentor termina crucificado",
+   "redentor",
+   "El que se mete a ___ termina crucificado",
+   "Sentencia dirigida a las personas que se entrometen a resolver líos ajenos o poner paz en asuntos que no son de su incumbencia."
+  ],
+  [
+   "hecha la ley, hecha la trampa",
+   "trampa",
+   "Hecha la ley, hecha la ___",
+   "Toda ley tiene su forma de ser corrompida."
+  ],
+  [
+   "no llores sobre la leche derramada",
+   "llores",
+   "No ___ sobre la leche derramada",
+   "No tiene sentido lamentarse por errores que ya se cometieron y no pueden remediarse."
+  ],
+  [
+   "Dios aprieta, pero no ahoga",
+   "ahoga",
+   "Dios aprieta, pero no ___",
+   "Se usa cuando sucede algo que alivia o hace más llevadera una situación difícil."
+  ],
+  [
+   "no por mucho madrugar amanece más temprano",
+   "amanece",
+   "No por mucho madrugar ___ más temprano",
+   "No conviene precipitarse en el objetivo, sino esperar a que los acontecimientos sigan su curso natural."
+  ],
+  [
+   "echando a perder se aprende",
+   "echando",
+   "___ a perder se aprende",
+   "Alude al hecho de que de los errores que se cometen queda la experiencia."
+  ],
+  [
+   "más vale prevenir que lamentar",
+   "lamentar",
+   "Más vale prevenir que ___",
+   "Es mejor incurrir en pequeños costos que conllevan tomar recaudos para evitar una catástrofe, en lugar de no hacer nada y tener que pagar las consecuencias de un daño mayor que podría haberse evitado."
+  ],
+  [
+   "el ojo del amo engorda al caballo",
+   "engorda",
+   "El ojo del amo ___ al caballo",
+   "Refrán que aconseja vigilar lo que se tiene de valor, en especial de un negocio en lugar de confiar en personas ajenas para ello."
+  ],
+  [
+   "el flojo trabaja dos veces",
+   "flojo",
+   "El ___ trabaja dos veces",
+   "Sentencia que da a entender que el que hace mal las cosas por pereza tiene que repetirlas."
+  ],
+  [
+   "quien de lejanas tierras viene miente como quiere",
+   "lejanas",
+   "Quien de ___ tierras viene miente como quiere",
+   "Aconseja prudencia ante lo que afirma gente que viene de lejos, por lo difícil que es comprobar la veracidad de lo que dicen."
+  ],
+  [
+   "un médico cura, dos dudan y tres muerte segura",
+   "dudan",
+   "Un médico cura, dos ___ y tres muerte segura",
+   "Desaconseja ir demasiado al médico."
+  ],
+  [
+   "la confianza da asco",
+   "asco",
+   "La confianza da ___",
+   "Indica que cuando hay confianza con alguien, nos permitimos hacer ciertas cosas que no haríamos delante de desconocidos. También se usa para criticar a quien abusa de la confianza con alguien."
+  ],
+  [
+   "al freír será el reír",
+   "freir",
+   "Al ___ será el reír",
+   "Úsase para reprobar a alguien el cometer un acto irresponsable o bien para pronosticar alguna desgracia. En particular, se usa para reprochar a alguien el excederse en algo, como en el gasto de dinero, sin tener en…"
+  ],
+  [
+   "café y cigarro, muñeco de barro",
+   "muñeco",
+   "Café y cigarro, ___ de barro",
+   "Se usa para indicar que el consumo de un café y un cigarro promueven la evacuación intestinal."
+  ],
+  [
+   "éramos pocos y parió la abuela",
+   "pario",
+   "Éramos pocos y ___ la abuela",
+   "Empeorar inesperadamente una situación que ya era mala de por sí."
+  ],
+  [
+   "tiran más dos tetas que dos carretas",
+   "carretas",
+   "Tiran más dos tetas que dos ___",
+   "Se usa para indicar que a menudo el atractivo de una mujer pesa más que ninguna otra consideración."
+  ],
+  [
+   "te casaste, la cagaste",
+   "cagaste",
+   "Te casaste, la ___",
+   "Desaconseja el matrimonio."
+  ],
+  [
+   "donde hay confianza, da asco",
+   "asco",
+   "Donde hay confianza, da ___",
+   "Indica que cuando hay confianza con alguien, nos permitimos hacer ciertas cosas que no haríamos delante de desconocidos. También se usa para criticar a quien abusa de la confianza con alguien."
+  ],
+  [
+   "o todos moros o todos cristianos",
+   "moros",
+   "O todos ___ o todos cristianos",
+   "En una situación todos deberían tener lo mismo o en equivalencia, nadie más, ni nadie menos."
+  ],
+  [
+   "sarna con gusto no pica",
+   "sarna",
+   "___ con gusto no pica",
+   "Quien que va tras algo por libre albedrío, no debe desistir por los eventuales estorbos que se presenten."
+  ],
+  [
+   "donde manda capitán, no manda marinero",
+   "marinero",
+   "Donde manda capitán, no manda ___",
+   "Hace alusión al respeto que se ha de tener a las personas mayores o de mayor jerarquía."
+  ],
+  [
+   "pueblo chico, infierno grande",
+   "infierno",
+   "Pueblo chico, ___ grande",
+   "Indica que en los pueblos o en los sitios pequeños donde todos se conocen circulan con más rapidez los cotilleos."
+  ],
+  [
+   "Roma no paga traidores",
+   "roma",
+   "___ no paga traidores",
+   "La deslealtad tendrá sus consecuencias afines."
+  ],
+  [
+   "calabaza, calabaza, cada uno pa' su casa",
+   "cada",
+   "Calabaza, calabaza, ___ uno pa' su casa",
+   "Manera de decirle a los invitados a una fiesta que se marchen porque la misma ya ha finalizado o simplemente una ceremonia llegó a su fin."
+  ],
+  [
+   "de lejanas tierras, grandes mentiras",
+   "lejanas",
+   "De ___ tierras, grandes mentiras",
+   "Aconseja prudencia ante lo que afirma gente que viene de lejos, por lo difícil que es comprobar la veracidad de lo que dicen."
+  ],
+  [
+   "quien calla, otorga",
+   "otorga",
+   "Quien calla, ___",
+   "Enseña que quien no contradice en manera conveniente, da a entender que aprueba."
+  ],
+  [
+   "padre mercader, hijo caballero, nieto pordiosero",
+   "mercader",
+   "Padre ___, hijo caballero, nieto pordiosero",
+   "Dicho que habal que cuando una generación alcanza el éxito, la siguiente suele desperdiciarlo, no pudiendo legarlo."
+  ],
+  [
+   "novia mojada, novia afortunada",
+   "mojada",
+   "Novia ___, novia afortunada",
+   "Se usa para indicar que la lluvia en el día de boda es un buen augurio y también para consolar a las novias a las que les llueve en el día de su boda."
+  ],
+  [
+   "quien siembra vientos, recoge tempestades",
+   "siembra",
+   "Quien ___ vientos, recoge tempestades",
+   "Advierte de las consecuencias desastrosas que puede tener comportarse mal o dar malos consejos."
+  ]
+ ]
+}

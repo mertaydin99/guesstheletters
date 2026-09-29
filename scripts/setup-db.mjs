@@ -1,0 +1,385 @@
+#!/usr/bin/env node
+// Create the tables and load the word lists into MySQL.
+//
+//   npm run db:setup            (reads DATABASE_URL etc. from .env.local)
+//
+// Safe to run again: tables are only created if missing, valid words are added,
+// and the secret-word pool is synced (words dropped from the list are deactivated,
+// not deleted, so old games keep working).
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import mysql from 'mysql2/promise';
+import { connectionOptions } from '../lib/db-config.js';
+import { LENGTHS, isTurkishLetters, letterCount, normalizeWord } from '../lib/turkish.js';
+import { isLettersFor, normalizeFor } from '../lib/lang.js';
+
+const WIKT_LANGS = { de: 'German', fr: 'French', es: 'Spanish', it: 'Italian' };
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CHUNK = 1000;
+
+async function readJson(file) {
+  try {
+    return JSON.parse(await fs.readFile(path.join(root, file), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function clean(list, n) {
+  return [...new Set((list ?? []).map(normalizeWord))].filter(
+    (w) => isTurkishLetters(w) && letterCount(w) === n,
+  );
+}
+
+async function insertChunks(conn, sql, rows) {
+  for (let i = 0; i < rows.length; i += CHUNK) {
+    await conn.query(sql, [rows.slice(i, i + CHUNK)]);
+  }
+}
+
+// Columns added after the first version. Databases created earlier get them here.
+const MIGRATIONS = [
+  ['words', 'meaning_active', 'ALTER TABLE words ADD COLUMN meaning_active TINYINT(1) NOT NULL DEFAULT 0'],
+  ['words', 'clue', 'ALTER TABLE words ADD COLUMN clue TEXT NULL'],
+  ['rooms', 'mode', "ALTER TABLE rooms ADD COLUMN mode VARCHAR(10) NOT NULL DEFAULT 'classic'"],
+  ['games', 'mode', "ALTER TABLE games ADD COLUMN mode VARCHAR(10) NOT NULL DEFAULT 'classic'"],
+  ['rooms', 'phase', "ALTER TABLE rooms ADD COLUMN phase VARCHAR(10) NOT NULL DEFAULT 'play'"],
+  ['game_words', 'author_id', 'ALTER TABLE game_words ADD COLUMN author_id INT UNSIGNED NULL'],
+  ['room_players', 'eliminated', 'ALTER TABLE room_players ADD COLUMN eliminated TINYINT(1) NOT NULL DEFAULT 0'],
+  ['words', 'lang', "ALTER TABLE words ADD COLUMN lang VARCHAR(2) NOT NULL DEFAULT 'tr' AFTER id"],
+  ['games', 'lang', "ALTER TABLE games ADD COLUMN lang VARCHAR(2) NOT NULL DEFAULT 'tr'"],
+  ['rooms', 'lang', "ALTER TABLE rooms ADD COLUMN lang VARCHAR(2) NOT NULL DEFAULT 'tr'"],
+  ['rooms', 'matchmaking', 'ALTER TABLE rooms ADD COLUMN matchmaking TINYINT(1) NOT NULL DEFAULT 0'],
+  ['rooms', 'deadline_at', 'ALTER TABLE rooms ADD COLUMN deadline_at DATETIME NULL'],
+  ['room_players', 'last_seen', 'ALTER TABLE room_players ADD COLUMN last_seen DATETIME NULL'],
+  ['rooms', 'round_id', 'ALTER TABLE rooms ADD COLUMN round_id INT UNSIGNED NULL'],
+  ['games', 'round_id', 'ALTER TABLE games ADD COLUMN round_id INT UNSIGNED NULL'],
+  ['words', 'letters_seed', 'ALTER TABLE words ADD COLUMN letters_seed TINYINT(1) NOT NULL DEFAULT 0'],
+  ['users', 'banned_at', 'ALTER TABLE users ADD COLUMN banned_at DATETIME NULL'],
+  ['users', 'last_seen', 'ALTER TABLE users ADD COLUMN last_seen DATETIME NULL'],
+  ['game_words', 'phrase_id', 'ALTER TABLE game_words ADD COLUMN phrase_id INT UNSIGNED NULL'],
+  ['game_words', 'revealed', 'ALTER TABLE game_words ADD COLUMN revealed VARCHAR(40) NULL'],
+  ['room_words', 'phrase_id', 'ALTER TABLE room_words ADD COLUMN phrase_id INT UNSIGNED NULL'],
+  ['liar_state', 'imposter2_id', 'ALTER TABLE liar_state ADD COLUMN imposter2_id INT UNSIGNED NULL AFTER imposter_id'],
+  ['phrases', 'lang', "ALTER TABLE phrases ADD COLUMN lang VARCHAR(2) NOT NULL DEFAULT 'tr' AFTER kind"],
+];
+
+/**
+ * Deyim / Atasözü (Idiom / Proverb) modes: data/phrases.json (Turkish, built by "npm run words:build"
+ * from the full TDK file) and data/en/phrases.json (English, already built).
+ */
+async function loadPhrases(conn, lang, file, normalize, isLetters) {
+  const phrases = await readJson(file);
+  if (!phrases) {
+    console.log(`No ${file} yet: run "npm run words:build${lang === 'tr' ? '' : ':' + lang}" to fill the ${lang === 'tr' ? 'Deyim and Atasözü' : 'Idiom and Proverb'} modes.`);
+    return;
+  }
+  for (const kind of ['idiom', 'proverb']) {
+    const list = (phrases[kind] ?? [])
+      .map(([phrase, answer, masked, meaning]) => [String(phrase), normalize(answer), String(masked), String(meaning)])
+      .filter(([phrase, answer]) => phrase.length <= 191 && isLetters(answer));
+    // The hidden words are ordinary game words (not in the classic or meaning pools).
+    const answers = [...new Set(list.map(([, a]) => a))];
+    await insertChunks(
+      conn,
+      'INSERT IGNORE INTO words (lang, word, word_length, active, meaning_active) VALUES ?',
+      answers.map((a) => [lang, a, letterCount(a), 0, 0]),
+    );
+    const idOf = new Map();
+    for (let i = 0; i < answers.length; i += CHUNK) {
+      const [rows] = await conn.query('SELECT id, word FROM words WHERE lang = ? AND word IN (?)', [lang, answers.slice(i, i + CHUNK)]);
+      for (const r of rows) idOf.set(r.word, r.id);
+    }
+    await conn.query('UPDATE phrases SET active = 0 WHERE kind = ? AND lang = ?', [kind, lang]);
+    await insertChunks(
+      conn,
+      'INSERT INTO phrases (kind, lang, phrase, word_id, masked, meaning, active) VALUES ? ' +
+        'ON DUPLICATE KEY UPDATE lang = VALUES(lang), word_id = VALUES(word_id), masked = VALUES(masked), meaning = VALUES(meaning), active = 1',
+      list.filter(([, a]) => idOf.has(a)).map(([phrase, a, masked, meaning]) => [kind, lang, phrase, idOf.get(a), masked, meaning, 1]),
+    );
+    console.log(`${lang} ${kind === 'idiom' ? 'idioms' : 'proverbs'}: ${list.length}.`);
+  }
+}
+
+/** Kelime türet boards: common 10-letter words (data/letters-seeds.json, data/en/letters-seeds.json). */
+async function loadSeeds(conn, lang, file, normalize) {
+  const list = await readJson(file);
+  if (!Array.isArray(list)) {
+    console.log(`No ${file} yet: Kelime türet (${lang}) makes boards from an 8-letter word plus 2 letters.`);
+    return;
+  }
+  const words = [...new Set(list.map(normalize))].filter((w) => [...w].length === 10);
+  await conn.query('UPDATE words SET letters_seed = 0 WHERE lang = ?', [lang]);
+  await insertChunks(
+    conn,
+    'INSERT INTO words (lang, word, word_length, active, letters_seed) VALUES ? ON DUPLICATE KEY UPDATE letters_seed = 1',
+    words.map((w) => [lang, w, 10, 0, 1]),
+  );
+  console.log(`Kelime türet (${lang}): ${words.length} 10-letter board words.`);
+}
+
+async function hasIndex(conn, table, index) {
+  const [rows] = await conn.query(
+    'SELECT 1 FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ? LIMIT 1',
+    [table, index],
+  );
+  return rows.length > 0;
+}
+
+/** Words are unique per language now (the same spelling can be a Turkish and an English word). */
+async function migrateWordKey(conn) {
+  if (!(await hasIndex(conn, 'words', 'uq_words_lang_word'))) {
+    await conn.query('ALTER TABLE words ADD UNIQUE KEY uq_words_lang_word (lang, word)');
+    console.log('Added unique key words(lang, word).');
+  }
+  if (await hasIndex(conn, 'words', 'uq_words_word')) {
+    await conn.query('ALTER TABLE words DROP INDEX uq_words_word');
+    console.log('Removed old unique key words(word).');
+  }
+}
+
+async function migrate(conn) {
+  for (const [table, column, ddl] of MIGRATIONS) {
+    const [rows] = await conn.query(
+      'SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
+      [table, column],
+    );
+    if (rows.length === 0) {
+      await conn.query(ddl);
+      console.log(`Added column ${table}.${column}.`);
+    }
+  }
+}
+
+async function main() {
+  const conn = await mysql.createConnection(connectionOptions({ multipleStatements: true }));
+  console.log('Connected.');
+
+  const schema = await fs.readFile(path.join(root, 'sql', 'schema.sql'), 'utf8');
+  await conn.query(schema);
+  await migrate(conn);
+  await migrateWordKey(conn);
+  // The same idiom can exist in two languages ("carpe diem"): phrases are unique per language.
+  if (!(await hasIndex(conn, 'phrases', 'uq_phrases_lang'))) {
+    await conn.query('ALTER TABLE phrases ADD UNIQUE KEY uq_phrases_lang (kind, lang, phrase)');
+    console.log('Added unique key phrases(kind, lang, phrase).');
+  }
+  if (await hasIndex(conn, 'phrases', 'uq_phrases')) {
+    await conn.query('ALTER TABLE phrases DROP INDEX uq_phrases');
+    console.log('Removed old unique key phrases(kind, phrase).');
+  }
+  if (!(await hasIndex(conn, 'rooms', 'idx_rooms_match'))) {
+    await conn.query('ALTER TABLE rooms ADD KEY idx_rooms_match (matchmaking, phase, mode, lang)');
+    console.log('Added index rooms(matchmaking, phase, mode, lang).');
+  }
+  if (!(await hasIndex(conn, 'users', 'idx_users_last_seen'))) {
+    await conn.query('ALTER TABLE users ADD KEY idx_users_last_seen (last_seen)');
+    console.log('Added index users(last_seen).');
+  }
+  if (!(await hasIndex(conn, 'room_players', 'idx_room_players_user'))) {
+    await conn.query('ALTER TABLE room_players ADD KEY idx_room_players_user (user_id)');
+    console.log('Added index room_players(user_id).');
+  }
+  console.log('Tables are ready.');
+
+  const valid = await readJson('data/valid-words.json');
+  const answers = await readJson('data/answer-words.json');
+  if (!valid || !answers) {
+    console.log('\nNo word lists in data/ yet. Run "npm run words:build" first, then run this again.');
+    await conn.end();
+    return;
+  }
+
+  for (const n of LENGTHS) {
+    const validWords = clean(valid[n], n);
+    const answerWords = clean(answers[n], n);
+
+    // Every secret word must also be accepted as a guess.
+    await insertChunks(
+      conn,
+      'INSERT IGNORE INTO valid_words (word, source) VALUES ?',
+      [...new Set([...validWords, ...answerWords])].map((w) => [w, 'tdk-list']),
+    );
+
+    await conn.query(`UPDATE words SET active = 0 WHERE word_length = ? AND lang = 'tr'`, [n]);
+    await insertChunks(
+      conn,
+      'INSERT INTO words (word, word_length, active) VALUES ? ON DUPLICATE KEY UPDATE active = 1',
+      answerWords.map((w) => [w, n, 1]),
+    );
+    console.log(`${n} letters: ${validWords.length} valid words, ${answerWords.length} secret words.`);
+  }
+
+  // Kelime türet (Word builder) also accepts 3, 9 and 10-letter words.
+  for (const [len, list] of Object.entries(valid)) {
+    const n = Number(len);
+    if (LENGTHS.includes(n)) continue;
+    const words = clean(list, n);
+    await insertChunks(conn, 'INSERT IGNORE INTO valid_words (word, source) VALUES ?', words.map((w) => [w, 'tdk-list']));
+    console.log(`${n} letters: ${words.length} valid words (Kelime türet).`);
+  }
+
+  // Kelime anlamı modu: 4-8 letter words with their clue.
+  const meaning = await readJson('data/meaning-words.json');
+  if (meaning) {
+    await conn.query(`UPDATE words SET meaning_active = 0 WHERE lang = 'tr'`);
+    for (const [len, list] of Object.entries(meaning)) {
+      const n = Number(len);
+      const rows = (list ?? [])
+        .map(([w, clue]) => [normalizeWord(w), clue])
+        .filter(([w]) => isTurkishLetters(w) && letterCount(w) === n)
+        .map(([w, clue]) => [w, n, 0, 1, clue ?? null]);
+      // New words join with active = 0 (not in the classic pool); existing words keep their classic flag.
+      await insertChunks(
+        conn,
+        'INSERT INTO words (word, word_length, active, meaning_active, clue) VALUES ? ' +
+          'ON DUPLICATE KEY UPDATE meaning_active = 1, clue = COALESCE(VALUES(clue), clue)',
+        rows,
+      );
+      console.log(`Meaning mode, ${n} letters: ${rows.length} words.`);
+    }
+  } else {
+    console.log('No data/meaning-words.json yet: run "npm run words:build" to fill Kelime anlamı modu.');
+  }
+
+  await loadPhrases(conn, 'tr', 'data/phrases.json', normalizeWord, isTurkishLetters);
+  await loadPhrases(conn, 'en', 'data/en/phrases.json', (w) => String(w).toLowerCase(), (w) => /^[a-z]+$/.test(w));
+  await loadEnglish(conn);
+  await loadSeeds(conn, 'tr', 'data/letters-seeds.json', normalizeWord);
+  await loadSeeds(conn, 'en', 'data/en/letters-seeds.json', (w) => String(w).toLowerCase());
+  for (const lang of Object.keys(WIKT_LANGS)) await loadWiktionaryLanguage(conn, lang);
+
+  for (const lang of ['tr', 'en', ...Object.keys(WIKT_LANGS)]) {
+    const [[{ total }]] = await conn.query('SELECT COUNT(*) AS total FROM words WHERE active = 1 AND lang = ?', [lang]);
+    const [[{ meaningTotal }]] = await conn.query(
+      'SELECT COUNT(*) AS meaningTotal FROM words WHERE meaning_active = 1 AND lang = ?',
+      [lang],
+    );
+    const [[{ phraseTotal }]] = await conn.query('SELECT COUNT(*) AS phraseTotal FROM phrases WHERE active = 1 AND lang = ?', [lang]);
+    const name = { tr: 'Turkish', en: 'English', ...WIKT_LANGS }[lang];
+    console.log(`${name}: ${total} classic secret words, ${meaningTotal} meaning-mode words, ${phraseTotal} idioms and proverbs.`);
+  }
+  console.log('\nDone.');
+  await conn.end();
+}
+
+/**
+ * German, French, Spanish, Italian word lists from data/<lang> (built from that language's Wiktionary
+ * by "npm run words:build:<lang>"): accepted guesses, secret words, meaning clues, idioms, proverbs, boards.
+ */
+async function loadWiktionaryLanguage(conn, lang) {
+  const dir = `data/${lang}`;
+  const valid = await readJson(`${dir}/valid-words.json`);
+  const answers = await readJson(`${dir}/answer-words.json`);
+  if (!valid || !answers) {
+    console.log(`No ${WIKT_LANGS[lang]} word lists yet (${dir}). Run "npm run words:build:${lang}" to add ${WIKT_LANGS[lang]}.`);
+    return;
+  }
+  const norm = (w) => normalizeFor(lang, w);
+  const cleanLang = (list, n) => [...new Set((list ?? []).map(norm))].filter((w) => isLettersFor(lang, w) && letterCount(w) === n);
+
+  let accepted = 0;
+  for (const [len, list] of Object.entries(valid)) {
+    const words = cleanLang(list, Number(len));
+    accepted += words.length;
+    await insertChunks(conn, 'INSERT IGNORE INTO valid_words_intl (lang, word, source) VALUES ?', words.map((w) => [lang, w, 'list']));
+  }
+  console.log(`${WIKT_LANGS[lang]}: ${accepted} accepted guesses (other words are checked with Wiktionary during play).`);
+
+  for (const [len, list] of Object.entries(answers)) {
+    const n = Number(len);
+    const words = cleanLang(list, n);
+    await conn.query('UPDATE words SET active = 0 WHERE word_length = ? AND lang = ?', [n, lang]);
+    await insertChunks(
+      conn,
+      'INSERT INTO words (lang, word, word_length, active) VALUES ? ON DUPLICATE KEY UPDATE active = 1',
+      words.map((w) => [lang, w, n, 1]),
+    );
+    await insertChunks(conn, 'INSERT IGNORE INTO valid_words_intl (lang, word, source) VALUES ?', words.map((w) => [lang, w, 'list']));
+    console.log(`${WIKT_LANGS[lang]} ${n} letters: ${words.length} secret words.`);
+  }
+
+  const meaning = await readJson(`${dir}/meaning-words.json`);
+  if (meaning) {
+    await conn.query('UPDATE words SET meaning_active = 0 WHERE lang = ?', [lang]);
+    for (const [len, list] of Object.entries(meaning)) {
+      const n = Number(len);
+      const rows = (list ?? [])
+        .map(([w, clue]) => [norm(w), clue])
+        .filter(([w, clue]) => clue && isLettersFor(lang, w) && letterCount(w) === n);
+      await insertChunks(
+        conn,
+        'INSERT INTO words (lang, word, word_length, active, meaning_active, clue) VALUES ? ' +
+          'ON DUPLICATE KEY UPDATE meaning_active = 1, clue = VALUES(clue)',
+        rows.map(([w, clue]) => [lang, w, n, 0, 1, clue]),
+      );
+      console.log(`${WIKT_LANGS[lang]} meaning mode, ${n} letters: ${rows.length} words.`);
+    }
+  }
+  await loadPhrases(conn, lang, `${dir}/phrases.json`, norm, (w) => isLettersFor(lang, w));
+  await loadSeeds(conn, lang, `${dir}/letters-seeds.json`, norm);
+}
+
+/** English word lists from data/en (built by "npm run words:build:en"). */
+async function loadEnglish(conn) {
+  const valid = await readJson('data/en/valid-words.json');
+  const answers = await readJson('data/en/answer-words.json');
+  const meaning = await readJson('data/en/meaning-words.json');
+  if (!valid || !answers) {
+    console.log('\nNo English word lists yet (data/en). Run "npm run words:build:en" to add English.');
+    return;
+  }
+  const clean = (list, n) => [...new Set((list ?? []).map((w) => String(w).toLowerCase()))].filter((w) => /^[a-z]+$/.test(w) && w.length === n);
+
+  // Fallback list for guesses (the API is asked first; see lib/validate.js).
+  const all = Object.entries(valid).flatMap(([n, list]) => clean(list, Number(n)));
+  await insertChunks(conn, "INSERT IGNORE INTO valid_words_en (word, source) VALUES ?", all.map((w) => [w, 'list']));
+
+  // Words accepted instantly (no dictionaryapi.dev request): source 'dict'.
+  const dict = await readJson('data/en/dict-words.json');
+  if (dict) {
+    await conn.query("UPDATE valid_words_en SET source = 'list' WHERE source = 'dict'");
+    const words = Object.entries(dict).flatMap(([n, list]) => clean(list, Number(n)));
+    await insertChunks(
+      conn,
+      "INSERT INTO valid_words_en (word, source) VALUES ? ON DUPLICATE KEY UPDATE source = IF(source = 'api', 'api', 'dict')",
+      words.map((w) => [w, 'dict']),
+    );
+    console.log(`English: ${words.length} words accepted instantly, others checked with dictionaryapi.dev.`);
+  }
+
+  for (const [len, list] of Object.entries(answers)) {
+    const n = Number(len);
+    const words = clean(list, n);
+    await conn.query(`UPDATE words SET active = 0 WHERE word_length = ? AND lang = 'en'`, [n]);
+    await insertChunks(
+      conn,
+      'INSERT INTO words (lang, word, word_length, active) VALUES ? ON DUPLICATE KEY UPDATE active = 1',
+      words.map((w) => ['en', w, n, 1]),
+    );
+    console.log(`English ${n} letters: ${words.length} secret words.`);
+  }
+  if (meaning) {
+    await conn.query(`UPDATE words SET meaning_active = 0 WHERE lang = 'en'`);
+    for (const [len, list] of Object.entries(meaning)) {
+      const n = Number(len);
+      const rows = (list ?? []).map(([w, clue]) => [String(w).toLowerCase(), clue]).filter(([w]) => /^[a-z]+$/.test(w) && w.length === n);
+      // Clues are filled in from dictionaryapi.dev the first time each word is played.
+      await insertChunks(
+        conn,
+        'INSERT INTO words (lang, word, word_length, active, meaning_active, clue) VALUES ? ' +
+          'ON DUPLICATE KEY UPDATE meaning_active = 1, clue = COALESCE(VALUES(clue), clue)',
+        rows.map(([w, clue]) => ['en', w, n, 0, 1, clue ?? null]),
+      );
+      console.log(`English meaning mode, ${n} letters: ${rows.length} words.`);
+    }
+  }
+}
+
+main().catch((err) => {
+  console.error(`\nFailed: ${err.message}`);
+  process.exit(1);
+});

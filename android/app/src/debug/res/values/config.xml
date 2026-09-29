@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug build (Run ▶ in Android Studio) only: which server the app opens while testing.
+    Emulator → the game on your computer:        http://10.0.2.2:3000
+    Phone on the same Wi-Fi → your computer:      http://192.168.1.23:3000  (your computer's IP)
+    Your live site:                               https://your-domain.com
+  The release build (Google Play) always uses res/values/config.xml.
+-->
+<resources>
+    <string name="site_url" translatable="false">http://10.0.2.2:3000</string>
+</resources>

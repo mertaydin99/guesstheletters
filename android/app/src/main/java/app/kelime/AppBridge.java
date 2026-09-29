@@ -1,0 +1,49 @@
+package app.kelime;
+
+import android.webkit.JavascriptInterface;
+
+/**
+ * window.KelimeApp on the website (lib/app-bridge.js). Its presence tells the page it runs in
+ * the app. Calls arrive on a background thread, so actions are passed to the main thread.
+ * Only the game's own site is ever loaded in the WebView (MainActivity.isOwnSite).
+ */
+final class AppBridge {
+
+    private final MainActivity activity;
+
+    AppBridge(MainActivity activity) {
+        this.activity = activity;
+    }
+
+    /** Invite links: Android's share sheet (WhatsApp, SMS …). */
+    @JavascriptInterface
+    public void share(String text) {
+        activity.runOnUiThread(() -> activity.share(text));
+    }
+
+    /** Daily reminder: "on", "off" or "denied" (notifications blocked in the phone's settings). */
+    @JavascriptInterface
+    public String reminderStatus() {
+        return Reminders.status(activity);
+    }
+
+    /** Daily reminder settings as JSON: {"enabled":true,"hour":19,"minute":0}. */
+    @JavascriptInterface
+    public String reminderSettings() {
+        return Reminders.settingsJson(activity);
+    }
+
+    /**
+     * Turn the daily reminder on or off at a time, with its texts in the player's language. Turning it
+     * on asks for permission first if needed; the page hears back through window.__kelimeReminderChanged.
+     */
+    @JavascriptInterface
+    public void setReminder(boolean enabled, int hour, int minute, String title, String body) {
+        activity.runOnUiThread(() -> activity.setReminder(enabled, hour, minute, title, body));
+    }
+
+    @JavascriptInterface
+    public void openNotificationSettings() {
+        activity.runOnUiThread(activity::openNotificationSettings);
+    }
+}

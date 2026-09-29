@@ -1,0 +1,1701 @@
+{
+ "source": "MAPS: Multicultural Proverbs and Sayings (Liu, Koto, Baldwin, Gurevych 2023), English split, via https://github.com/UKPLab/maps and https://github.com/yuriak/LLMProverbMT (Apache License 2.0). Explanations were collected by the dataset authors from various online sources.",
+ "proverbs": [
+  [
+   "Great minds think alike",
+   "ellipsis of great minds think alike"
+  ],
+  [
+   "Rome wasn't built in a day",
+   "(idiomatic) it takes a long time to create something complicated or impressive"
+  ],
+  [
+   "a bad tree does not yield good apples",
+   "bad parents do not reproduce good children"
+  ],
+  [
+   "a bad workman always blames his tools",
+   "it is not the tools we use that make us good, but rather how we employ them"
+  ],
+  [
+   "a bird in the hand",
+   "short for a bird in the hand is worth two in the bush"
+  ],
+  [
+   "a buck's a buck",
+   "(chiefly us) every dollar of income counts toward one's financial well-being; money is a strong motivator, even in unpleasant situations"
+  ],
+  [
+   "a burnt child dreads the fire",
+   "a person that has been harmed by something becomes more cautious about it"
+  ],
+  [
+   "a cat in gloves catches no mice",
+   "one cannot obtain what one desires by being cautious; one must be aggressive"
+  ],
+  [
+   "a cat may look at a king",
+   "a purported inferior has certain rights or prerogatives, even in the presence of a purported superior"
+  ],
+  [
+   "a chain is only as strong as its weakest link",
+   "an organization is only as strong or powerful as its weakest person"
+  ],
+  [
+   "a contented mind is a perpetual feast",
+   "contentment is more a matter of attitude than circumstances"
+  ],
+  [
+   "a danger foreseen is half avoided",
+   "it is necessary to foresee danger as it helps you to avoid it"
+  ],
+  [
+   "a fault confessed is half redressed",
+   "by confessing to one's own faults, one will begin to make amends"
+  ],
+  [
+   "a fool and his money are soon parted",
+   "it is easy to get money from foolish people"
+  ],
+  [
+   "a foolish consistency is the hobgoblin of little minds",
+   "consistency may not be the key to success; changes, even minor ones, must be introduced"
+  ],
+  [
+   "a friend in need is a friend indeed",
+   "if a friend helps you when you are in need, they are a true friend"
+  ],
+  [
+   "a golden key can open any door",
+   "sufficient money can accomplish anything"
+  ],
+  [
+   "a good deed is its own reward",
+   "one should not expect a reward for good deeds, but should perform them merely for the satisfaction of doing so"
+  ],
+  [
+   "a journey of a thousand miles begins with a single step",
+   "even the longest and most difficult ventures have a starting point"
+  ],
+  [
+   "a leopard cannot change its spots",
+   "one cannot change one's own nature"
+  ],
+  [
+   "a lie has no legs",
+   "you can't get away with a lie; the truth will always come out"
+  ],
+  [
+   "a little knowledge is a dangerous thing",
+   "a small amount of knowledge can mislead individuals into believing that they are more experienced and expert than what is actually the case"
+  ],
+  [
+   "a man is known by the company he keeps",
+   "people are similar in character to their friends"
+  ],
+  [
+   "a mind is a terrible thing to waste",
+   "one should put one's mental faculties to good use"
+  ],
+  [
+   "a miss is as good as a mile",
+   "a failure remains a failure, regardless of how close to success one has actually come"
+  ],
+  [
+   "a moment on the lips, a lifetime on the hips",
+   "(dieting) indulgence in food and drink gives a brief period of sensory pleasure but tends to increase one's body weight in the long term"
+  ],
+  [
+   "a new broom sweeps clean",
+   "(figurative) new management will often make radical changes"
+  ],
+  [
+   "a new broom sweeps clean, but an old broom knows the corners",
+   "(commonwealth) new management imposes radical changes, but those with prior experience have more knowledge"
+  ],
+  [
+   "a penny saved is a penny earned",
+   "a maxim for thrift that says that money not spent may be spent later, or may earn interest in the meantime"
+  ],
+  [
+   "a picture is worth a thousand words",
+   "a visualisation is a better description than a verbal description"
+  ],
+  [
+   "a problem shared is a problem halved",
+   "a problem discussed by many people makes it easier to be solved"
+  ],
+  [
+   "a promise made is a promise kept",
+   "a promise that one makes should be or can be considered a promise that one will certainly honor"
+  ],
+  [
+   "a revolution is not a dinner party",
+   "in order to achieve something, courtesy, long-held norms, and other such formalities must be dropped"
+  ],
+  [
+   "a smooth sea never made a skilled sailor",
+   "challenging experiences are the most educational and so, ultimately, beneficial"
+  ],
+  [
+   "a sorrow shared is a sorrow halved",
+   "grief can be alleviated by discussing it with someone"
+  ],
+  [
+   "actions speak louder than words",
+   "it is more effective to act directly than to speak of action"
+  ],
+  [
+   "age is just a number",
+   "age is not an important attribute about a person"
+  ],
+  [
+   "all good things come to an end",
+   "nothing good lasts forever"
+  ],
+  [
+   "all publicity is good publicity",
+   "of any press is good press"
+  ],
+  [
+   "all work and no play makes Jack a dull boy",
+   "too much focus on one's career may lead to one being uninteresting company"
+  ],
+  [
+   "all's fair in love and war",
+   "unpleasant behavior is acceptable during love and conflict"
+  ],
+  [
+   "all's well that ends well",
+   "a happy ending makes up for everything that has gone before"
+  ],
+  [
+   "an apple a day keeps the doctor away",
+   "apples are healthy and stave off illnesses"
+  ],
+  [
+   "an eye for an eye makes the whole world blind",
+   "a policy of revenge will lead to counterretaliations rather than peaceful resolutions"
+  ],
+  [
+   "an old dog for a hard road",
+   "it takes an experienced person to execute a difficult undertaking"
+  ],
+  [
+   "an ounce of prevention is better than a pound of cure",
+   "it is better to prevent a disease than to have to cure it"
+  ],
+  [
+   "another day, another dollar",
+   "everything is routine and mundane, and nothing eventful or extraordinary has happened"
+  ],
+  [
+   "any port in a storm",
+   "(idiomatic) one should accept any passable option when time is of the essence in an adverse situation"
+  ],
+  [
+   "appearances are deceptive",
+   "it is not possible to judge a person's character from their outward appearance"
+  ],
+  [
+   "as one door closes, another opens",
+   "of when one door closes, another opens"
+  ],
+  [
+   "as the twig is bent, so is the tree inclined",
+   "a person's formative experiences in youth influence their character during adulthood"
+  ],
+  [
+   "as you make your bed, so you must lie in it",
+   "you shall carry the negative consequences of your not having prepared properly"
+  ],
+  [
+   "bad news travels fast",
+   "bad news circulates quickly because people often spread it everywhere"
+  ],
+  [
+   "beauty is in the eye of the beholder",
+   "different people have different views on what is beautiful; beauty is subjective"
+  ],
+  [
+   "beauty is only skin deep",
+   "what matters is a person's character, rather than his/her appearance"
+  ],
+  [
+   "beggars can't be choosers",
+   "(idiomatic) something is better than nothing: those who can't provide for themselves should accept whatever help is available"
+  ],
+  [
+   "behind every great man there stands a woman",
+   "of behind every successful man there stands a woman (“men's success often depends on the support and work of their wives or female partners”)"
+  ],
+  [
+   "being poor is a mindset",
+   "of poverty is a state of mind"
+  ],
+  [
+   "better an egg today than a hen tomorrow",
+   "it is better to have a sure thing now than a possibility of more later"
+  ],
+  [
+   "better safe than sorry",
+   "it is preferable to be cautious in one's choices and actions than to act recklessly and suffer afterwards"
+  ],
+  [
+   "better the devil you know than the devil you don't know",
+   "something bad and familiar is better than something bad and unknown"
+  ],
+  [
+   "big things come in small packages",
+   "things should not be underestimated because of their small size"
+  ],
+  [
+   "birds of a feather flock together",
+   "(idiomatic) people of similar character, background, racial group or taste tend to congregate or associate with one another"
+  ],
+  [
+   "brevity is the soul of wit",
+   "conciseness of expression is an essential characteristic of astute, perceptive, or witty remarks"
+  ],
+  [
+   "business before pleasure",
+   "discharging one's obligations must take precedence over devoting time to pursuits meant solely for one's own gratification"
+  ],
+  [
+   "buy cheap, buy twice",
+   "buying a cheap but inferior product is a false economy since it will need replacement"
+  ],
+  [
+   "can't live with them, can't live without them",
+   "there is a hopeless, ongoing conflict between annoyance with someone or something and need for that same person or thing"
+  ],
+  [
+   "charity begins at home",
+   "one should help the people closest to oneself before thinking of helping others"
+  ],
+  [
+   "cleanliness is next to godliness",
+   "it is important and morally sound to keep one's body and home clean; those who practice purity and wholeness are close to god"
+  ],
+  [
+   "clogs to clogs in three generations",
+   "(uk) wealth earned in one generation seldom lasts through the third (grandchild's) generation"
+  ],
+  [
+   "clothes don't make the man",
+   "you cannot accurately judge a person solely by appearances"
+  ],
+  [
+   "clothes maketh the man",
+   "a person's appearances count for a lot"
+  ],
+  [
+   "cobbler, keep to your last",
+   "(idiomatic) do not criticise matters outside your field of expertise; mind your own business"
+  ],
+  [
+   "comparison is the thief of joy",
+   "comparing one's own situation with that of others will lead to unhappiness or bitterness"
+  ],
+  [
+   "crime doesn't pay",
+   "if you commit a crime you will most likely be punished for it"
+  ],
+  [
+   "cross my heart and hope to die, stick a needle in my eye",
+   "of cross my heart and hope to die"
+  ],
+  [
+   "curiosity killed the cat",
+   "one should not be curious about things that can be dangerous"
+  ],
+  [
+   "dance with the one that brought you",
+   "(chiefly us and canada) be considerate and loyal to the one who has been supportive, attentive, or helpful to you"
+  ],
+  [
+   "desperate times call for desperate measures",
+   "in adverse circumstances, actions that might have been rejected under other circumstances may become the best choice"
+  ],
+  [
+   "devil is in the details",
+   "(idiomatic) the specific provisions of, or particular steps for implementing, a general plan, policy, or contract may be complicated, controversial, or unworkable"
+  ],
+  [
+   "different strokes for different folks",
+   "different people like different things; there's no accounting for taste"
+  ],
+  [
+   "dogs have masters, cats have staff",
+   "(humorous) a dog will always aim to please and display loyalty to its owner, whereas a cat will always seek to be served and obeyed"
+  ],
+  [
+   "don't change a winning team",
+   "of if it ain't broke, don't fix it"
+  ],
+  [
+   "don't count your chickens before they're hatched",
+   "one should not depend upon a favorable (and typically overoptimistic) outcome to one's plans until it is certain to occur"
+  ],
+  [
+   "don't get mad, get even",
+   "a saying or advice suggesting to someone that instead of getting angry at a perceived injustice, slight or other action against them, they should retaliate"
+  ],
+  [
+   "don't get your meat where you get your bread",
+   "of you don't dip your pen in company ink"
+  ],
+  [
+   "don't put all your eggs in one basket",
+   "do not dedicate all your resources to one project"
+  ],
+  [
+   "don't shoot the messenger",
+   "the bearer of bad news should not be held accountable for it"
+  ],
+  [
+   "early to bed, early to rise, makes a man healthy, wealthy and wise",
+   "a person who goes to bed early and wakes up early will lead a more successful life"
+  ],
+  [
+   "eat to live, not live to eat",
+   "(medicine, imperative) it is best not to be gluttonous; eating shouldn't be one's favorite activity, but one should eat only to supply health"
+  ],
+  [
+   "eat, drink and be merry for tomorrow we die",
+   "life is short, so you should enjoy it while you can"
+  ],
+  [
+   "empty vessels make the most sound",
+   "noisy, opinionated people are often ignorant"
+  ],
+  [
+   "enough is as good as a feast",
+   "just the right amount is as good as more than enough: there is no value in excess"
+  ],
+  [
+   "even a blind squirrel can find a nut once in a while",
+   "being right once doesn't prove anything"
+  ],
+  [
+   "every Jack has his Jill",
+   "everybody will eventually find a romantic partner"
+  ],
+  [
+   "every cloud has a silver lining",
+   "there is something good in any bad situation"
+  ],
+  [
+   "every day is a school day",
+   "you learn something new every day"
+  ],
+  [
+   "every man has a price",
+   "everyone can be bribed or corrupted for a certain price"
+  ],
+  [
+   "every man is the architect of his own fortune",
+   "each person is the chief cause of their success or failure in life"
+  ],
+  [
+   "every rose has its thorn",
+   "every good situation happens with misfortune or adversity"
+  ],
+  [
+   "every silver lining has a cloud",
+   "every good situation has the potential to turn bad"
+  ],
+  [
+   "every stick has two ends",
+   "every situation has two sides"
+  ],
+  [
+   "everything happens for a reason",
+   "used for consolation, possibly self-consolation, after someone has experienced something bad and for encouragement to make the best of the situation"
+  ],
+  [
+   "everything old is new again",
+   "old fashions return to being popular"
+  ],
+  [
+   "experience is the best teacher",
+   "lessons learned from experience are the most lasting"
+  ],
+  [
+   "extraordinary claims require extraordinary evidence",
+   "outlandish and unbelievable claims must be followed by exceptional evidence to be considered acceptable in rational discourse"
+  ],
+  [
+   "eye for an eye, a tooth for a tooth",
+   "(idiomatic) compensation for injury caused by a person, in the form of inflicting of an identical injury on that person"
+  ],
+  [
+   "failure to prepare is preparing to fail",
+   "failing to prepare will cause one to lose or fail"
+  ],
+  [
+   "faint heart never won fair lady",
+   "one must take risks in order to achieve a goal; success requires enterprise"
+  ],
+  [
+   "fair exchange is no robbery",
+   "swapping two things or subjects of equal value is considered an honest deal"
+  ],
+  [
+   "faith will move mountains",
+   "belief in oneself (read sometimes as belief in god) can help one overcome any hurdle in life's path"
+  ],
+  [
+   "fall seven times, stand up eight",
+   "one must not give up one's efforts, even those that are in vain"
+  ],
+  [
+   "familiarity breeds contempt",
+   "the more an individual becomes acquainted with another person, and the more the individual knows about his or her shortcomings, the easier it becomes to dislike that person"
+  ],
+  [
+   "feed a cold, starve a fever",
+   "expressing the common belief that eating more will cure the common cold, and eating less will cure a fever"
+  ],
+  [
+   "fine feathers make fine birds",
+   "(idiomatic) something that appears beautiful or good is by definition beautiful or good"
+  ],
+  [
+   "fine words butter no parsnips",
+   "nothing is achieved by empty words or flattery"
+  ],
+  [
+   "fingers were made before forks",
+   "a lighthearted excuse for using one's hands to pick up food while eating"
+  ],
+  [
+   "fool me once, shame on you; fool me twice, shame on me",
+   "after being tricked once, one should learn from one's mistakes and avoid being tricked in the same way again"
+  ],
+  [
+   "fools rush in where angels fear to tread",
+   "a person who does not plan ahead and think matters through becomes involved in risky or unfavorable situations which prudent people avoid"
+  ],
+  [
+   "forbidden fruit is the sweetest",
+   "forbidden things seem more appealing; people want things more if (or, in some way, because) they can't have them"
+  ],
+  [
+   "forewarned is forearmed",
+   "advance awareness of a situation, especially a risky one, prepares one to deal with it"
+  ],
+  [
+   "fortune favors the bold",
+   "luck is usually on the side of those who take chances and risks"
+  ],
+  [
+   "garbage in, garbage out",
+   "(computing, information technology, translation studies) if input data are not complete, accurate, and timely, then the resulting output is unreliable and of no useful value"
+  ],
+  [
+   "gender is between your ears, not between your legs",
+   "gender only exists as a social construct, and is not confined to one's birth sex"
+  ],
+  [
+   "genius is one percent inspiration, ninety-nine percent perspiration",
+   "a genius depends more on hard work than imagination"
+  ],
+  [
+   "give him enough rope and he'll hang himself",
+   "if one gives someone enough freedom of action, they may destroy themselves by foolish actions"
+  ],
+  [
+   "give them an inch and they'll take an ell",
+   "dated form of give them an inch and they'll take a mile"
+  ],
+  [
+   "good artists copy, great artists steal",
+   "it is better to selectively incorporate elements of other people's work rather than copying them wholesale"
+  ],
+  [
+   "good things come to those who wait",
+   "a patient seeker will be satisfied in due time; patience is a virtue"
+  ],
+  [
+   "good work ain't cheap, cheap work ain't good",
+   "of buy cheap, buy twice"
+  ],
+  [
+   "half a loaf is better than none",
+   "something is better than nothing: some reward, achievement, result, etc"
+  ],
+  [
+   "handsome is as handsome does",
+   "a person's good actions, rather than outward appeal, define his or her handsomeness in the eyes of others"
+  ],
+  [
+   "happy wife, happy life",
+   "if you keep your wife happy, you will avoid trouble"
+  ],
+  [
+   "haste makes waste",
+   "being too hasty leads to wasteful mistakes"
+  ],
+  [
+   "he that mischief hatches, mischief catches",
+   "people who behave wickedly receive their just deserts"
+  ],
+  [
+   "he who denied it supplied it",
+   "of he who smelt it dealt it"
+  ],
+  [
+   "he who digs a pit for others falls in himself",
+   "someone that plans harm or misfortune for others may also inadvertently be the recipient of that same misfortune"
+  ],
+  [
+   "he who hesitates is lost",
+   "a person who spends too much time contemplating what to do may miss a valuable but fleeting opportunity"
+  ],
+  [
+   "he who laughs last laughs best",
+   "success is enjoyed more after having previously endured ridicule"
+  ],
+  [
+   "he who smelt it dealt it",
+   "(colloquial, originally) a person who calls attention to or complains about a flatus is likely trying to pretend it wasn't their own"
+  ],
+  [
+   "he who sups with the devil should have a long spoon",
+   "one must be careful when dealing with bad people"
+  ],
+  [
+   "health is your first wealth",
+   "health is of utmost importance and the most valuable asset that a person can possess"
+  ],
+  [
+   "heaven helps those who help themselves",
+   "a maxim encouraging people to attempt to solve their own problems"
+  ],
+  [
+   "hell hath no fury like a woman scorned",
+   "a woman will make someone suffer if they reject her"
+  ],
+  [
+   "hindsight is 20/20",
+   "(idiomatic) in hindsight things are obvious that were not obvious from the outset; one is able to evaluate past choices more clearly than at the time of the choice"
+  ],
+  [
+   "history is written by the victors",
+   "history is often told according to the interpretation and biases of prevailing historical actors, often those who won in geopolitical disputes or otherwise became dominant forces in society"
+  ],
+  [
+   "history repeats itself",
+   "things that have happened in the past will or tend to happen again in one way or another"
+  ],
+  [
+   "home is where the heart is",
+   "one's true home is where one feels happiest"
+  ],
+  [
+   "honesty is the best policy",
+   "honesty is preferable as a course of action because it tends to work out best in the end"
+  ],
+  [
+   "hunger is the best sauce",
+   "being hungry makes one less concerned about the taste of one's food"
+  ],
+  [
+   "hunger is the best spice",
+   "when one is hungry, anything will taste good"
+  ],
+  [
+   "if all you have is a hammer, everything looks like a nail",
+   "with limited tools, single-minded people apply them inappropriately or indiscriminately"
+  ],
+  [
+   "if at first you don't succeed",
+   "persistence is important in the pursuit of success"
+  ],
+  [
+   "if ifs and buts were candy and nuts, we'd all have a merry Christmas",
+   "of if wishes were horses, beggars would ride"
+  ],
+  [
+   "if it ain't broke, don't fix it",
+   "leave something alone; avoid attempting to correct, fix, or improve what is already sufficient (often with an implication that the attempted improvement is risky and might backfire)"
+  ],
+  [
+   "if the mountain won't come to Muhammad",
+   "if something one wishes to be done cannot be commanded done, one must find another way to achieve one's goal"
+  ],
+  [
+   "if wishes were horses, beggars would ride",
+   "a response to someone wishing for something, conveying that merely wishing for something has no effect or is of no use"
+  ],
+  [
+   "if you aim at nothing, you'll hit it every time",
+   "if you have no ambition, you will have no success"
+  ],
+  [
+   "if you can't beat them, join them",
+   "if your adversaries are stronger than you, it is better to join their side"
+  ],
+  [
+   "if you can't stand the heat, get out of the kitchen",
+   "if you cannot handle the pressure, you should not remain in a position where you have to deal with it"
+  ],
+  [
+   "if you find yourself in a hole, the first thing to do is stop digging",
+   "when finding oneself in a troubling situation, one should first make sure one is not making the situation worse by their own actions before addressing all other causes"
+  ],
+  [
+   "if you fly with the crows, you get shot with the crows",
+   "somebody who spends time with undesirable people will be regarded as one of them"
+  ],
+  [
+   "if you lie down with dogs, you get up with fleas",
+   "spending time with undesirable people will cause one to take on their undesirable traits"
+  ],
+  [
+   "if you mess with the bull, you get the horns",
+   "of when you mess with the bull, you get the horns"
+  ],
+  [
+   "if you pay peanuts, you get monkeys",
+   "(uk, colloquial) offering a low salary will not attract skilled employees"
+  ],
+  [
+   "ignorance is bliss",
+   "a lack of knowledge results in happiness; it is more comfortable to not know certain things"
+  ],
+  [
+   "in for an inch, in for a mile",
+   "(chiefly us) given that one is partly involved in or committed to a project, action, position, etc"
+  ],
+  [
+   "in like a lion, out like a lamb",
+   "of march comes in like a lion and goes out like a lamb"
+  ],
+  [
+   "in the land of the blind, the one-eyed man is king",
+   "even someone with limited abilities or opportunities is dominant over, and considered special by, those who have even fewer abilities and opportunities; the value of any ability depends on its prevalence"
+  ],
+  [
+   "in unity, there is strength",
+   "more can be accomplished by a team with a common goal than by individuals"
+  ],
+  [
+   "in vino veritas",
+   "in wine, there is truth"
+  ],
+  [
+   "in wine, there is truth",
+   "things said under the influence of alcohol reveal true beliefs not expressed when sober"
+  ],
+  [
+   "it ain't over 'til the fat lady sings",
+   "there are more developments yet to come; one should not presume to know the outcome of an event which is still in progress"
+  ],
+  [
+   "it doesn't matter what they say about you as long as they spell your name right",
+   "of any press is good press"
+  ],
+  [
+   "it is better to travel hopefully than to arrive",
+   "the journey or process is more important or more enjoyable than the destination or end result"
+  ],
+  [
+   "it is easier for a camel to go through the eye of a needle than for a rich man to enter into the kingdom of God",
+   "it is unlikely that the wealthy will go to heaven"
+  ],
+  [
+   "it is easy to be wise after the event",
+   "after one has seen the consequences of a decision, it is easy to tell whether or not the decision was favorable, but it is also too late, since the consequences have already occurred"
+  ],
+  [
+   "it never rains but it pours",
+   "unfortunate events occur in quantity"
+  ],
+  [
+   "it takes a heap of living to make a house a home",
+   "(chiefly us) a house is simply a physical structure and does not count as a home until significant events in the inhabitants' lives have occurred there over a substantial period of time, and they have developed an emotional bond to the house and its immediate environs"
+  ],
+  [
+   "it takes a village to raise a child",
+   "an entire community of people must provide for, and interact positively with, children in order for those children to grow up healthily and safely"
+  ],
+  [
+   "it takes all kinds",
+   "ellipsis of it takes all kinds to make a world"
+  ],
+  [
+   "it takes all kinds to make a world",
+   "(idiomatic) diversity is essential: the world would be incomplete if everyone were alike; an expression of surprise at a person or people's eccentricity"
+  ],
+  [
+   "it takes all sorts",
+   "ellipsis of it takes all sorts to make a world"
+  ],
+  [
+   "it takes two to make a quarrel",
+   "(ethics, idiomatic) it takes two or more people to cause a quarrel; one cannot blame an argument entirely on the other side"
+  ],
+  [
+   "it's a man's world",
+   "society is organized in a manner that gives preferential status to males; most positions of authority are occupied by men"
+  ],
+  [
+   "it's all fun and games until someone loses an eye",
+   "rough play results in injury"
+  ],
+  [
+   "it's an ill bird that fouls its own nest",
+   "a condemnation of anyone who damages his or her own interests, reputation, or group"
+  ],
+  [
+   "it's better to ask forgiveness than permission",
+   "it is better to act decisively and apologize for it later than to seek approval to act and risk delay, objections, etc"
+  ],
+  [
+   "it's better to be judged by twelve than to be carried by six",
+   "in a precarious situation, it is wiser to act decisively and be judged by a jury than to be killed through inaction"
+  ],
+  [
+   "it's lonely at the top",
+   "a highly successful person in a particular field will inevitably suffer from a feeling of isolation"
+  ],
+  [
+   "it's not what you know but who you know",
+   "for success, and especially to obtain employment, one's knowledge and skills are less useful and less important than one's network of personal contacts"
+  ],
+  [
+   "it's the hit dog that howls",
+   "(us) if somebody is ranting or complaining about something, they were probably hurt by it"
+  ],
+  [
+   "it's the thought that counts",
+   "when giving someone a present or doing a favour for someone, the kindness behind the act is more important than any other consideration"
+  ],
+  [
+   "judge not, that ye be not judged",
+   "do not criticize others if you are not prepared to be criticized in return"
+  ],
+  [
+   "keep your friends close, and your enemies closer",
+   "one should be on one's toes and alert of one's surroundings if malicious people are around, to ensure that they cannot wreak havoc in one's life"
+  ],
+  [
+   "kids will be kids",
+   "(informal) children cannot be expected to act like adults"
+  ],
+  [
+   "knowledge is power",
+   "scientia potentia est; with knowledge and/or education, one's potential or ability to succeed in the pursuit of one's objectives will certainly increase"
+  ],
+  [
+   "leaves of three, let it be",
+   "don't touch a plant with a cluster of three leaves because it might be poison ivy or poison oak"
+  ],
+  [
+   "less is more",
+   "(paradox, oxymoron) that which is of smaller quantity could be of higher quality"
+  ],
+  [
+   "life is like a box of chocolates",
+   "(simile) life is full of surprises; you never know what will happen next"
+  ],
+  [
+   "like father, like son",
+   "a son will have traits similar to his father upon reaching adulthood"
+  ],
+  [
+   "like mother, like daughter",
+   "(idiomatic) a daughter will have traits similar to her mother upon reaching adulthood"
+  ],
+  [
+   "little pitchers have big ears",
+   "small children often overhear more of what is said than adults realize or desire"
+  ],
+  [
+   "little strokes fell great oaks",
+   "(idiomatic) small but persistent efforts can lead to big results"
+  ],
+  [
+   "live and let live",
+   "(idiomatic) to be tolerant; to enjoy the pleasures and opportunities which life offers and to allow others to do the same"
+  ],
+  [
+   "location, location, location",
+   "the most important consideration in buying real estate is its location"
+  ],
+  [
+   "looks can be deceiving",
+   "a person, place, thing, or situation can be very different from how it seems or appears to be at first glance"
+  ],
+  [
+   "loose lips sink ships",
+   "saying too much or releasing confidential information can have dangerous consequences"
+  ],
+  [
+   "love conquers all",
+   "love is a powerful force that overcomes all obstacles"
+  ],
+  [
+   "love is blind",
+   "a person who is in love can see no faults or imperfections in the person whom they love"
+  ],
+  [
+   "love the sinner, hate the sin",
+   "(chiefly christianity) do not treat people badly because of their faults, but do not go so far as to accept or approve the faults themselves"
+  ],
+  [
+   "lucky at cards, unlucky in love",
+   "someone who enjoys good fortune in games will experience romantic frustration"
+  ],
+  [
+   "mackerel sky and mare's-tails make tall ships carry low sails",
+   "cirrus clouds forebode bad weather"
+  ],
+  [
+   "make it do or do without",
+   "if you don't have a lot of money, extend the life of what you have"
+  ],
+  [
+   "man is a wolf to man",
+   "humans prey upon one another"
+  ],
+  [
+   "man plans and God laughs",
+   "things don't always work out as they were planned"
+  ],
+  [
+   "man proposes, God disposes",
+   "things don't always work out as they were planned"
+  ],
+  [
+   "manners maketh man",
+   "(idiomatic) a person may be judged according to his behaviour towards other people"
+  ],
+  [
+   "many hands make light work",
+   "a large number of people co-operating can perform tasks easily"
+  ],
+  [
+   "marry in haste, repent at leisure",
+   "getting married too soon will lead to a bad marriage"
+  ],
+  [
+   "mess with the bull and you get the horns",
+   "of when you mess with the bull, you get the horns"
+  ],
+  [
+   "might makes right",
+   "whatever the powerful want is morally unquestionable, whether because power preempts moral consideration, the powerful determine right and wrong, or power is self-justifying"
+  ],
+  [
+   "mighty oaks from little acorns grow",
+   "something great can come from a modest beginning"
+  ],
+  [
+   "mind over matter",
+   "willpower alone can overcome a physical problem"
+  ],
+  [
+   "mocking is catching",
+   "be careful of making fun of others, lest others make fun of you"
+  ],
+  [
+   "money can't buy happiness",
+   "money can purchase external things, but true happiness comes from within oneself"
+  ],
+  [
+   "money does not smell",
+   "the value of money is not affected by the business it comes from, even from the most unpleasant one"
+  ],
+  [
+   "money does not stink",
+   "of money does not smell"
+  ],
+  [
+   "money doesn't grow on trees",
+   "wealth cannot be obtained without some effort; hence currency is not always available for a prospective purchase"
+  ],
+  [
+   "money is the root of all evil",
+   "the desire for money is the root cause of all evil"
+  ],
+  [
+   "more haste, less speed",
+   "when one is in a hurry, one often ends up having less success and completes a task more slowly"
+  ],
+  [
+   "murder will out",
+   "a murderer will always be discovered"
+  ],
+  [
+   "ne'er cast a clout til May be out",
+   "(regional) do not change from winter clothes to summer clothes until june, as there is often a sudden cold snap in may"
+  ],
+  [
+   "necessity is the mother of invention",
+   "a person who is in great need of something will find a way to obtain it"
+  ],
+  [
+   "necessity knows no law",
+   "a person who is in great need of something will find a way to obtain it, and violate the law if needed"
+  ],
+  [
+   "needs must when the devil drives",
+   "there is sometimes no choice but to do some specific thing"
+  ],
+  [
+   "neither a borrower nor a lender be",
+   "it is not good to borrow money from anybody, lest you will lose their trust and friendship"
+  ],
+  [
+   "never change a running system",
+   "do not change something while it is working"
+  ],
+  [
+   "never meet your heroes",
+   "it is unwise to seek personal acquaintance with people whom one has regarded with high esteem, as they often fail to fulfill one's expectations, resulting in disappointment"
+  ],
+  [
+   "never put off until tomorrow what you can do today",
+   "do not procrastinate whatever that can be done today until tomorrow"
+  ],
+  [
+   "no bucks, no Buck Rogers",
+   "one must raise money to be able to achieve one's objectives, especially in the exploration of outer space"
+  ],
+  [
+   "no good deed ever goes unpunished",
+   "beneficial actions often go unappreciated or are met with outright hostility"
+  ],
+  [
+   "no guts, no glory",
+   "success will not be achieved without hard work and struggle"
+  ],
+  [
+   "no man is an island",
+   "all people are connected to and dependent on other people"
+  ],
+  [
+   "no news is good news",
+   "a lack of information reported about a situation suggests that nothing bad has happened"
+  ],
+  [
+   "no one is born a master",
+   "cleverness and education can be gained only by effort"
+  ],
+  [
+   "no pain, no gain",
+   "one must be willing to endure some inconvenience or discomfort in order to achieve worthwhile goals"
+  ],
+  [
+   "no rest for the weary",
+   "(humorous) even people who are tired must still work"
+  ],
+  [
+   "no time like the present",
+   "clipping of there's no time like the present"
+  ],
+  [
+   "nothing ventured, nothing gained",
+   "if one takes no risks, one will not gain any benefits"
+  ],
+  [
+   "old habits die hard",
+   "(idiomatic) established habits are difficult to change"
+  ],
+  [
+   "on the Internet nobody knows you're a dog",
+   "(humorous) it is easy to conceal one's identity on the internet"
+  ],
+  [
+   "once a man, twice a child",
+   "a man is born as a child, grows to adulthood, and consequently enters old age, when he deteriorates and reverts to a childish state"
+  ],
+  [
+   "once bitten, twice shy",
+   "one is cautious if one has been hurt in the past"
+  ],
+  [
+   "one bad turn deserves another",
+   "one act of malice should be paid back by another act of malice"
+  ],
+  [
+   "one can run but one can't hide",
+   "there is nothing someone can do to evade something"
+  ],
+  [
+   "one man's meat is another man's poison",
+   "people have differing tastes; what pleases one person may displease another"
+  ],
+  [
+   "one man's trash is another man's treasure",
+   "what is useless to one person is valuable to another"
+  ],
+  [
+   "one nail drives out another",
+   "new people, things, or customs eventually supplant older ones"
+  ],
+  [
+   "one swallow does not a summer make",
+   "one instance of an event (such as the arrival of a single bird) does not necessarily indicate a trend"
+  ],
+  [
+   "opportunity knocks at every man's door",
+   "everybody gets opportunities"
+  ],
+  [
+   "opportunity makes a thief",
+   "less common version of opportunity makes the thief: people are more likely to steal something if presented with a convenient opportunity to do so"
+  ],
+  [
+   "opportunity seldom knocks twice",
+   "opportune times seldom appear again"
+  ],
+  [
+   "opposites attract",
+   "people who are completely different make ideal partners"
+  ],
+  [
+   "patience is a virtue",
+   "it is better to be patient than impatient"
+  ],
+  [
+   "people who live in glass houses shouldn't throw stones",
+   "do not criticize others if you have similar weaknesses yourself"
+  ],
+  [
+   "perfect is the enemy of good",
+   "insistence on perfection often precludes the opportunity for something worthwhile"
+  ],
+  [
+   "physician, heal thyself",
+   "attend to your own defects before presuming to advise others about theirs"
+  ],
+  [
+   "play stupid games, win stupid prizes",
+   "(humorous) if one makes poor decisions one should expect negative consequences"
+  ],
+  [
+   "possession is nine-tenths of the law",
+   "one who has possession of a thing has some right to it; a popular statement of the doctrine of adverse possession"
+  ],
+  [
+   "practice makes perfect",
+   "if one practices an activity enough, one will eventually master it"
+  ],
+  [
+   "pressure makes diamonds",
+   "a situation where the pressure that a person is under makes them demonstrate their potential"
+  ],
+  [
+   "prevention is better than cure",
+   "it is better to prevent the creation of a problem than to have to deal with it afterwards"
+  ],
+  [
+   "pride comes before a fall",
+   "a person who is excessively proud will often suffer a setback or failure"
+  ],
+  [
+   "procrastination is the thief of time",
+   "if you put off doing what you ought to do, you will end up not having enough time to do it properly"
+  ],
+  [
+   "proverbs run in pairs",
+   "every proverb seems to be contradicted by another proverb with an opposed message, such as \"too many cooks spoil the broth\" and \"many hands make light work"
+  ],
+  [
+   "ready, fire, aim",
+   "used as a reminder that prompt action is often better than thoroughly planned action, especially in business"
+  ],
+  [
+   "render unto Caesar the things which are Caesar's",
+   "one must give something (especially taxes) owed to the relevant authority"
+  ],
+  [
+   "revolutions are not made with rosewater",
+   "transformative changes require sacrifice"
+  ],
+  [
+   "rules are made to be broken",
+   "it is acceptable to break rules"
+  ],
+  [
+   "rules are rules",
+   "the rules are certain and cannot be ignored or worked around"
+  ],
+  [
+   "sauce for the goose",
+   "of what's sauce for the goose is sauce for the gander"
+  ],
+  [
+   "scientia potentia est",
+   "knowledge is power; with knowledge or education, one's potential or abilities in life will certainly increase"
+  ],
+  [
+   "seek and ye shall find",
+   "something can be found if it is looked for"
+  ],
+  [
+   "self-praise is no recommendation",
+   "empty boasting reflects poorly on the qualities of the braggart"
+  ],
+  [
+   "shirtsleeves to shirtsleeves in three generations",
+   "of clogs to clogs in three generations"
+  ],
+  [
+   "short reckonings make long friends",
+   "borrowed money should be paid back as soon as possible"
+  ],
+  [
+   "silence is consent",
+   "a lack of response to an action is a tacit approval of that action"
+  ],
+  [
+   "six of one, half a dozen of the other",
+   "(idiomatic) the two alternatives are equivalent or indifferent; it doesn't matter which one we choose"
+  ],
+  [
+   "slow and steady wins the race",
+   "patient work will eventually conquer any problem"
+  ],
+  [
+   "so far so good",
+   "(idiomatic) up to this point, all is ok"
+  ],
+  [
+   "something is better than nothing",
+   "it is better to be contented over something than to have nothing at all"
+  ],
+  [
+   "sow the wind, reap the whirlwind",
+   "every decision has consequences; a person's actions will come back to them; if one starts trouble or takes actions in spite of the discontent they cause, one will incur negative consequences"
+  ],
+  [
+   "spare the rod and spoil the child",
+   "if one does not discipline a child, he or she will never learn obedience and good manners"
+  ],
+  [
+   "speak of the devil and he appears",
+   "(idiomatic)  of speak of the devil"
+  ],
+  [
+   "squeaky wheel gets the grease",
+   "the person who complains or speaks up most loudly receives the redress or attention which he or she seeks"
+  ],
+  [
+   "still waters run deep",
+   "a person with a calm appearance has, or may have, considerable inner emotion, character, or intellect"
+  ],
+  [
+   "success depends on your backbone, not your wishbone",
+   "success is achieved by hard work, not by merely wishing for it"
+  ],
+  [
+   "sufficient unto the day is the evil thereof",
+   "there is no need to worry about the future; the present provides enough to worry about"
+  ],
+  [
+   "take time by the forelock",
+   "to seize an opportunity"
+  ],
+  [
+   "talk is cheap",
+   "(idiomatic) it is easy to make boastful or unrealistic statements which are not backed by actions or evidence"
+  ],
+  [
+   "that's the way it goes",
+   "that is the way things happen"
+  ],
+  [
+   "that's the way the cookie crumbles",
+   "that is the way things happen; that's life"
+  ],
+  [
+   "the apple does not fall far from the tree",
+   "(idiomatic) a child grows up to be similar to its parents, both in behavior and in physical characteristics"
+  ],
+  [
+   "the best laid plans of mice and men often go awry",
+   "no matter how well a project is planned, accidents or misfortune can still happen with it"
+  ],
+  [
+   "the best things in life are free",
+   "the most valuable things in life (e"
+  ],
+  [
+   "the chickens come home to roost",
+   "(idiomatic) a person's past wrongdoings will return to negatively affect them"
+  ],
+  [
+   "the course of true love never did run smooth",
+   "there will always be problems in a romantic relationship"
+  ],
+  [
+   "the cow knows not the worth of its tail till it loses it",
+   "of you never miss the water till the well runs dry"
+  ],
+  [
+   "the darkest hour is just before the dawn",
+   "the worst situation comes before a good one"
+  ],
+  [
+   "the early bird gets the worm",
+   "whoever arrives first has the best chance of success; some opportunities are available only to the first competitors"
+  ],
+  [
+   "the end justifies the means",
+   "morally wrong actions are sometimes necessary to achieve morally right outcomes; actions can be considered morally right or wrong only by virtue of the morality of the outcome"
+  ],
+  [
+   "the enemy of my enemy is my friend",
+   "it is sometimes necessary to cooperate with a person one does not like or agree with, in order to combat a common threat"
+  ],
+  [
+   "the eyes are the window to the soul",
+   "you can tell a lot about a person from their eyes"
+  ],
+  [
+   "the fewer the better fare",
+   "things are better when fewer people are involved"
+  ],
+  [
+   "the first step is always the hardest",
+   "the hardest part of a process is always the beginning; things get easier afterwards"
+  ],
+  [
+   "the fish rots from the head",
+   "bad leaders harm an organization"
+  ],
+  [
+   "the fox may grow grey but never good",
+   "one cannot change one's nature, no matter how much time passes"
+  ],
+  [
+   "the game is not worth the candle",
+   "the process or result is not worth the effort"
+  ],
+  [
+   "the grass is always greener on the other side",
+   "others' circumstances seem more desirable than one's own but in reality often are not"
+  ],
+  [
+   "the hand that rocks the cradle rules the world",
+   "women, particularly mothers, have a decisive influence on the future direction of society because they raise and nurture the next generation"
+  ],
+  [
+   "the heart wants what it wants",
+   "who one falls in love with is not a rational or deliberate decision"
+  ],
+  [
+   "the laborer is worthy of his hire",
+   "people deserve to be rewarded for their efforts"
+  ],
+  [
+   "the mills of the gods grind slowly",
+   "justice may arrive slowly, but it cannot be avoided"
+  ],
+  [
+   "the more you know, the higher you go",
+   "expertise leads to career promotion"
+  ],
+  [
+   "the nut does not fall far from the tree",
+   "of the apple does not fall far from the tree"
+  ],
+  [
+   "the pen is mightier than the sword",
+   "(idiomatic, metonymically) more influence and power can be usurped by writing than by fighting"
+  ],
+  [
+   "the poor we will always have with us",
+   "poverty for some is inevitable"
+  ],
+  [
+   "the real treasure is the friends we made along the way",
+   "the journey is often more important than the destination"
+  ],
+  [
+   "the road to hell is paved with good intentions",
+   "well-intended acts can potentially lead to disasters"
+  ],
+  [
+   "the spirit is willing but the flesh is weak",
+   "as much as one wishes to achieve something, the frailties of the human body often make it impossible"
+  ],
+  [
+   "the voice of the people, the voice of God",
+   "the voice of the people should be heard"
+  ],
+  [
+   "the wheel turns",
+   "time moves forward; circumstances change; life continues"
+  ],
+  [
+   "the wolf may lose his teeth but never his nature",
+   "one cannot change one's nature, no matter how much time passes"
+  ],
+  [
+   "them's the breaks",
+   "(idiomatic) that is the way things happen; that's life"
+  ],
+  [
+   "there are no atheists in foxholes",
+   "in times of extreme stress or fear, even those who do not believe in a benevolent higher power will hope that one exists"
+  ],
+  [
+   "there are none so blind as those who will not see",
+   "understanding cannot be forced on someone who chooses to be ignorant"
+  ],
+  [
+   "there are two sides to every question",
+   "one should not make a judgement until one hears the other side"
+  ],
+  [
+   "there are two sides to every story",
+   "of there are two sides to every question"
+  ],
+  [
+   "there is an exception to every rule",
+   "usually said in a situation when the rule is incorrect and unusable"
+  ],
+  [
+   "there is no such thing as bad press",
+   "of any press is good press"
+  ],
+  [
+   "there is no such thing as bad weather, only bad clothing",
+   "any type of weather can be endured if adequate clothing is worn"
+  ],
+  [
+   "there is nothing new under the sun",
+   "there is nothing truly novel in existence; every new idea has some sort of precedent or echo from the past"
+  ],
+  [
+   "there is strength in numbers",
+   "there is more strength in groups than individuals"
+  ],
+  [
+   "there's a lid for every pot",
+   "somewhere in the world there is a compatible romantic partner for everybody"
+  ],
+  [
+   "there's many a good tune played on an old fiddle",
+   "just because something or someone is old does not mean that it or they are no longer useful or worthwhile"
+  ],
+  [
+   "there's no I in team",
+   "teamwork should focus on the needs of the team, not on the individual"
+  ],
+  [
+   "there's no accounting for taste",
+   "in subjective matters of taste, people have wildly different opinions; disagreements about matters of taste cannot be objectively resolved"
+  ],
+  [
+   "there's no place like home",
+   "one feels most comfortable at home"
+  ],
+  [
+   "there's no point crying over spilt milk",
+   "you shouldn't be upset over something that can't be undone"
+  ],
+  [
+   "there's no time like the present",
+   "now is an appropriate time to take a particular action"
+  ],
+  [
+   "this too shall pass",
+   "nothing, good or bad, lasts forever; all circumstances are temporary"
+  ],
+  [
+   "those that have, get",
+   "people who already have wealth and status are the most likely to acquire additional wealth and status (usually with the implication that the distribution of life's benefits and opportunities is unfair)"
+  ],
+  [
+   "time and tide wait for no man",
+   "opportunities will not wait; action should be undertaken without delay"
+  ],
+  [
+   "time heals all wounds",
+   "negative feelings eventually fade away"
+  ],
+  [
+   "time is a great healer",
+   "of time heals all wounds"
+  ],
+  [
+   "to err is human",
+   "everyone makes mistakes"
+  ],
+  [
+   "to thine own self be true",
+   "be yourself; be true to yourself; do not engage in self-deception"
+  ],
+  [
+   "tomorrow never comes",
+   "a goal or action which is postponed until a future day is often never accomplished; do not procrastinate"
+  ],
+  [
+   "too many cooks spoil the broth",
+   "if too many people participate in a task, especially in a leading role, the task will not be done very well"
+  ],
+  [
+   "too much bed makes a dull head",
+   "too much inactivity makes one less mentally acute"
+  ],
+  [
+   "too much pudding will choke a dog",
+   "one can have too much of a good thing"
+  ],
+  [
+   "too much water drowned the miller",
+   "one may have too much of a good thing"
+  ],
+  [
+   "truth is stranger than fiction",
+   "sometimes actual events are stranger than imagined ones"
+  ],
+  [
+   "turnabout is fair play",
+   "it is allowable to retaliate against an enemy's dirty tricks by using the same ones against them"
+  ],
+  [
+   "two heads are better than one",
+   "some tasks may be accomplished more easily by two (or more) people working together than by one working alone"
+  ],
+  [
+   "two wrongs don't make a right",
+   "(ethics) a wrongful action is not a morally appropriate way to correct or cancel a previous wrongful action"
+  ],
+  [
+   "two's company and three is none",
+   "of two's company, three's a crowd"
+  ],
+  [
+   "uneasy lies the head that wears a crown",
+   "a person of high rank or status has more problems than those of lower rank"
+  ],
+  [
+   "use it or lose it",
+   "skills or knowledge that are seldom applied are likely to be lost with time"
+  ],
+  [
+   "variety is the spice of life",
+   "variety is what makes life interesting"
+  ],
+  [
+   "walls have ears",
+   "there is a risk of being overheard, so be careful about what you say"
+  ],
+  [
+   "well begun is half done",
+   "much depends on the beginning of an endeavor"
+  ],
+  [
+   "what doesn't kill you makes you stronger",
+   "hardship builds moral character"
+  ],
+  [
+   "what has been seen cannot be unseen",
+   "repulsive, disturbing, or horrific sights can never be erased from memory once they have been seen"
+  ],
+  [
+   "what the eye doesn't see, the heart doesn't grieve over",
+   "problems and losses that do not reach the attention cause no worries and no grief"
+  ],
+  [
+   "what you lose on the swings you gain on the roundabouts",
+   "(uk) there are both gains and losses in life; you win some, you lose some"
+  ],
+  [
+   "what you see is what you get",
+   "the image corresponds to the reality"
+  ],
+  [
+   "what's done cannot be undone",
+   "of what's done is done"
+  ],
+  [
+   "what's done is done",
+   "events that have already taken place cannot be changed and actions that have already been committed cannot be undone, so it is best not to dwell on them"
+  ],
+  [
+   "when all you have is a hammer, everything looks like a nail",
+   "of if all you have is a hammer, everything looks like a nail"
+  ],
+  [
+   "when in Rome, do as the Romans do",
+   "(strictly) when in a foreign place, suit behavior or appearance to the local culture"
+  ],
+  [
+   "when it rains, it pours",
+   "unfortunate events occur in streaks or clusters, often in short periods of time"
+  ],
+  [
+   "when life gives you lemons, make lemonade",
+   "you should always make the best out of difficult situations"
+  ],
+  [
+   "when one door closes, another opens",
+   "when one opportunity is lost, another opportunity soon becomes available"
+  ],
+  [
+   "when the cat's away",
+   "ellipsis of when the cat's away, the mice will play"
+  ],
+  [
+   "when the cat's away the mice will play",
+   "in the absence of a controlling entity, subordinates will take advantage of circumstances"
+  ],
+  [
+   "when the going gets tough, the tough get going",
+   "in difficult times, it is the strong-willed who take action"
+  ],
+  [
+   "when you find yourself in a hole, the first thing to do is stop digging",
+   "of if you find yourself in a hole, the first thing to do is stop digging"
+  ],
+  [
+   "where there is a will",
+   "ellipsis of where there is a will there is a way"
+  ],
+  [
+   "where you stand depends on where you sit",
+   "one's position in an organization dictates one's stance on an issue"
+  ],
+  [
+   "wherever you go, there you are",
+   "(colloquial) one cannot run from one's problems indefinitely"
+  ],
+  [
+   "who keeps company with the wolf will learn to howl",
+   "a person tends to take on the characteristics of those with whom he or she associates"
+  ],
+  [
+   "why keep a dog and bark yourself",
+   "(rhetorical question, colloquial) one should not do something that one has hired someone else to do"
+  ],
+  [
+   "words cut deep",
+   "insults and offensive speech hurt more than physical injuries, and are not easily forgotten"
+  ],
+  [
+   "work smarter, not harder",
+   "problems are solved more effectively by intelligence than by hard graft"
+  ],
+  [
+   "yesterday is gone",
+   "it is impossible to change or to relive what has already happened"
+  ],
+  [
+   "you buy cheap, you get cheap",
+   "inexpensive goods and services tend to be inferior to more expensive ones"
+  ],
+  [
+   "you can catch more flies with honey than with vinegar",
+   "it is easier to persuade others with polite requests and a positive attitude rather than with rude demands and negativity"
+  ],
+  [
+   "you can lead a horse to water, but you can't make it drink",
+   "you can show someone how to do something, but you can't make them do it"
+  ],
+  [
+   "you can't be half pregnant",
+   "(idiomatic) said of an either-or situation; there are only two available choices"
+  ],
+  [
+   "you can't fix stupid",
+   "it is often fruitless to help people that are stupid and do stupid things"
+  ],
+  [
+   "you can't go home again",
+   "past times which are fondly remembered are irrecoverably in the past and cannot be relived"
+  ],
+  [
+   "you can't judge a book by its cover",
+   "(idiomatic, figurative) it is not possible to make reliable judgments about things or people by considering external appearances alone"
+  ],
+  [
+   "you can't keep a good man down",
+   "a person who has talent, resolve, or moral strength will eventually succeed despite having been overlooked, injured, or defeated"
+  ],
+  [
+   "you can't make a silk purse of a sow's ear",
+   "it is not possible to produce something refined, admirable, or valuable from something which is unrefined, unpleasant, or of little or no value"
+  ],
+  [
+   "you can't put an old head on young shoulders",
+   "young people inevitably lack the experience and wisdom which come with age"
+  ],
+  [
+   "you can't run with the hare and hunt with the hounds",
+   "you can't have it both ways"
+  ],
+  [
+   "you can't step in the same river twice",
+   "(idiomatic) it is not possible to repeat past experiences, as time changes all things"
+  ],
+  [
+   "you can't take it with you",
+   "it is not possible to take one's material wealth or possessions to whatever world may await one after death"
+  ],
+  [
+   "you can't teach an old dog new tricks",
+   "it is impossible to change people's habits, traits, or mindset"
+  ],
+  [
+   "you can't unring a bell",
+   "some things cannot be undone"
+  ],
+  [
+   "you get what you pay for",
+   "in commercial transactions, the quality of goods and services increases as the prices increase, i"
+  ],
+  [
+   "you make the bed you lie in",
+   "a person's circumstances are normally the result of their own actions"
+  ],
+  [
+   "you miss 100% of the shots you don't take",
+   "to make no attempt to do something guarantees failure, so you should always try"
+  ],
+  [
+   "you only get what you give",
+   "there is a positive correlation between the effort one puts in and the benefits one receives"
+  ],
+  [
+   "you only go around once",
+   "a person has only one lifetime, and should therefore take every opportunity to enjoy a wide variety of experiences and to maximize his or her accomplishments and satisfaction"
+  ],
+  [
+   "you pays your money and you takes your chances",
+   "there is no guarantee that you will get the result you want"
+  ],
+  [
+   "you pays your money and you takes your choice",
+   "each person can make his or her own decisions"
+  ],
+  [
+   "you snooze you lose",
+   "if one is not alert and attentive, one will not be successful"
+  ],
+  [
+   "you win some, you lose some",
+   "everybody experiences some successes and some failures"
+  ],
+  [
+   "you're never too old to learn",
+   "it is possible to learn new things, at any age; follow your desires and dreams"
+  ],
+  [
+   "you've got to be in it to win it",
+   "in order to win, or succeed at something, one must first compete or try"
+  ],
+  [
+   "zeal without knowledge is a runaway horse",
+   "enthusiasm of an inexperienced person will cause harm"
+  ]
+ ]
+}

@@ -1,0 +1,270 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { api, formatSeconds, gameLabel } from '@/lib/client';
+import Game from './Game';
+import OpponentLobby from './OpponentLobby';
+import LiarRoom from './LiarRoom';
+import MatchLobby from './MatchLobby';
+import { wordLangName } from '@/lib/i18n';
+import PlayerName from './PlayerName';
+import Tutorial, { HelpButton, useTutorial } from './Tutorial';
+import { tutorialModeOf } from '@/lib/tutorials';
+import { useLang } from './LangProvider';
+import { nextPollDelay, viewSignature } from '@/lib/poll';
+import { appShare, inApp } from '@/lib/app-bridge';
+
+export default function Room({ code }) {
+  const router = useRouter();
+  const { lang, t } = useLang();
+  const [view, setView] = useState(null);
+  const [error, setError] = useState(null);
+  const [joining, setJoining] = useState(false);
+  const [link, setLink] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [canShare, setCanShare] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+  const [skew, setSkew] = useState(0); // server clock minus browser clock
+  // "How to play" for the room's mode: first time on this device, and from the "?" button.
+  const tutMode = view?.room ? tutorialModeOf(view.room.mode, view.room.length) : null;
+  const [tutOpen, showTut, hideTut] = useTutorial(tutMode);
+  // Checking the server for news: how often depends on the situation (lib/poll.js), and it slows
+  // down while nothing changes. Any action (guess, vote, message) refreshes at once.
+  const viewRef = useRef(null);
+  const timerRef = useRef(null);
+  const signatureRef = useRef('');
+  const unchangedRef = useRef(0);
+  const refreshRef = useRef(null);
+  const routerRef = useRef(router);
+  routerRef.current = router;
+
+  const schedule = useCallback(() => {
+    clearTimeout(timerRef.current);
+    const delay = nextPollDelay(viewRef.current, {
+      unchanged: unchangedRef.current,
+      visible: document.visibilityState === 'visible',
+    });
+    if (delay !== null) timerRef.current = setTimeout(() => refreshRef.current?.(), delay);
+  }, []);
+
+  const refresh = useCallback(async () => {
+    clearTimeout(timerRef.current);
+    try {
+      const v = await api(`/api/rooms/${code}`);
+      if (v.movedTo) {
+        // Joined a fuller lobby with the same settings.
+        routerRef.current.replace(`/room/${v.movedTo}`);
+        return;
+      }
+      const signature = viewSignature(v);
+      unchangedRef.current = signature === signatureRef.current ? unchangedRef.current + 1 : 0;
+      signatureRef.current = signature;
+      viewRef.current = v;
+      setView(v);
+      setSkew(new Date(v.serverNow).getTime() - Date.now());
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
+    schedule();
+  }, [code, schedule]);
+  refreshRef.current = refresh;
+
+  useEffect(() => {
+    setLink(`${window.location.origin}/room/${code}`);
+    setCanShare(inApp() || typeof navigator.share === 'function');
+    refreshRef.current();
+    // Back to the tab: catch up at once. Leaving it: pause (lobbies keep checking in, slowly).
+    const onVisibility = () => (document.visibilityState === 'visible' ? refreshRef.current?.() : schedule());
+    document.addEventListener('visibilitychange', onVisibility);
+    const tick = setInterval(() => setNow(Date.now()), 1000);
+    return () => {
+      clearTimeout(timerRef.current);
+      document.removeEventListener('visibilitychange', onVisibility);
+      clearInterval(tick);
+    };
+    // Runs once per room (not on every render), so it never starts extra checks.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [code]);
+
+  async function join() {
+    setJoining(true);
+    try {
+      await api(`/api/rooms/${code}/join`, { method: 'POST' });
+      await refresh();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setJoining(false);
+    }
+  }
+
+  async function share() {
+    // On phones open the system share sheet: WhatsApp, SMS, ... (in the Android app: its own share sheet)
+    if (appShare(`${t('shareText')} ${link}`)) return;
+    try {
+      await navigator.share({ title: t('heroTitle'), text: t('shareText'), url: link });
+    } catch {
+      // cancelled by the user
+    }
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt(t('copyPrompt'), link);
+    }
+  }
+
+  if (!view) {
+    return error ? (
+      <div className="card narrow-card">
+        <p className="alert">{error}</p>
+        <Link href="/">{t('home')}</Link>
+      </div>
+    ) : (
+      <p className="muted center">{t('loading')}</p>
+    );
+  }
+
+  const { room, players, myGameId, match } = view;
+  const remaining = Math.max(0, (new Date(room.endsAt).getTime() - (now + skew)) / 1000);
+  const open = room.status === 'open' && remaining > 0;
+
+  return (
+    <div className="room">
+      <section className="room-bar card">
+        <div>
+          <h1>{t(room.matchmaking ? 'matchTitle' : 'challenge', { code: room.code })}</h1>
+          <p className="muted">
+            {gameLabel(room, lang)} · {t('roomLanguage', { l: wordLangName(lang, room.lang) })}
+            {!room.matchmaking && <> · {t('createdBy', { name: room.host })}</>}
+          </p>
+        </div>
+        {!room.matchmaking && (
+        <div className="invite">
+          <input readOnly value={link} onFocus={(e) => e.target.select()} aria-label={t('inviteLink')} />
+          <button className="primary" onClick={copy}>
+            {copied ? t('copied') : t('copyLink')}
+          </button>
+          {canShare && (
+            <button onClick={share} type="button">
+              {t('share')}
+            </button>
+          )}
+        </div>
+        )}
+        <div className="room-status">
+          {match ? null : !open ? (
+            <span className="pill">{t('finished')}</span>
+          ) : room.mode !== 'liar' ? (
+            <span className="pill">{t('timeLeft', { t: formatSeconds(remaining) })}</span>
+          ) : null}
+          <HelpButton onClick={showTut} />
+        </div>
+      </section>
+      {tutOpen && <Tutorial mode={tutMode} onClose={hideTut} />}
+
+      {error && <p className="alert">{error}</p>}
+
+      {match ? (
+        <div className="room-body single">
+          <MatchLobby code={code} view={view} now={now} skew={skew} refresh={refresh} />
+        </div>
+      ) : room.mode === 'liar' ? (
+        <div className="room-body">
+          <LiarRoom code={code} view={view} now={now} skew={skew} refresh={refresh} />
+        </div>
+      ) : (
+      <div className="room-body">
+        <div className="room-main">
+          {myGameId ? (
+            <Game
+              gameId={myGameId}
+              inRoom
+              // Standings catch up on the next check; refresh at once only when my game ends.
+              onChange={(state) => state.status === 'finished' && refresh()}
+            />
+          ) : room.mode === 'opponent' && open ? (
+            <OpponentLobby code={code} view={view} refresh={refresh} now={now} skew={skew} />
+          ) : open ? (
+            <div className="card center">
+              <p>
+                {room.mode === 'letters'
+                  ? t('roomIntroLetters', { m: 3 })
+                  : room.wordCount > 1
+                  ? t('roomIntroN', { n: room.wordCount, extra: room.mode === 'meaning' ? t('fromMeaning') : '' })
+                  : t('roomIntro1', { extra: room.mode === 'meaning' ? t('fromMeaning') : '' })}
+                {t('roomTimer', { t: formatSeconds(remaining) })}
+              </p>
+              <button className="primary big" onClick={join} disabled={joining}>
+                {joining ? t('starting') : t('joinAndStart')}
+              </button>
+            </div>
+          ) : (
+            <div className="card center">
+              <p>{t('roomOver')}</p>
+              <Link href="/" className="button primary">
+                {t('newGame')}
+              </Link>
+            </div>
+          )}
+        </div>
+
+        <aside className="card standings">
+          <h2>{t('standings')}</h2>
+          {players.length === 0 ? (
+            <p className="muted">
+              {room.mode === 'opponent' ? t('standingsLater') : t('noOneYet')}
+            </p>
+          ) : (
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>{t('colPlayer')}</th>
+                  <th>{t(room.mode === 'letters' ? 'colWords' : 'colCorrect')}</th>
+                  <th>{t('colTime')}</th>
+                  <th>{t('colPoints')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {players.map((p, i) => (
+                  <tr key={p.username} className={p.isMe ? 'me' : ''}>
+                    <td>{i + 1}</td>
+                    <td>
+                      <PlayerName username={p.username} isMe={p.isMe} />
+                      {p.status === 'playing' && (
+                        <span className="muted small">
+                          {room.mode === 'letters'
+                            ? t('playingNow')
+                            : t('playingProgress', { i: Math.min(p.progress + 1, p.wordCount), n: p.wordCount })}
+                        </span>
+                      )}
+                    </td>
+                    <td>{room.mode === 'letters' ? p.wordsCorrect : `${p.wordsCorrect}/${p.wordCount}`}</td>
+                    <td>{formatSeconds(p.seconds)}</td>
+                    <td>
+                      <strong>{p.score}</strong>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {!open && myGameId && (
+            <Link href="/" className="button primary full">
+              {t('newGame')}
+            </Link>
+          )}
+        </aside>
+      </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,6629 @@
+{
+ "idiom": [
+  [
+   "mi scusi",
+   "scusi",
+   "Mi ___",
+   "Frase introduttiva per richiamare l'attenzione prima di chiedere un'informazione o un aiuto"
+  ],
+  [
+   "per piacere",
+   "piacere",
+   "Per ___",
+   "Forma di cortesia usata per chiedere qualcosa, spesso usato pure con sarcasmo"
+  ],
+  [
+   "dell'uno nell'altro",
+   "nell",
+   "Dell'uno ___'altro",
+   "Attributo araldico che si applica a due figure, generalmente identiche, caricate su campi e che si scambiano gli smalti rispetto ai campi; l'attributo è vincolato alla circostanza che le due figure non aderiscano alla…"
+  ],
+  [
+   "seduto di fronte",
+   "fronte",
+   "Seduto di ___",
+   "Attributo araldico che si applica ad animali seduti ma completamente rivolti verso l'osservatore"
+  ],
+  [
+   "posto che",
+   "posto",
+   "___ che",
+   "Ammesso che, supposto che"
+  ],
+  [
+   "ad incastro",
+   "incastro",
+   "Ad ___",
+   "Espressione utilizzata per indicare le merlature a merli trapezoidali riportate sugli stemmi"
+  ],
+  [
+   "mal tagliata",
+   "tagliata",
+   "Mal ___",
+   "Attributo araldico che si applica alle maniche dei vestiti isolate nello scudo"
+  ],
+  [
+   "fare l'amore",
+   "amore",
+   "Fare l'___",
+   "Avere un rapporto sessuale"
+  ],
+  [
+   "conto alla rovescia",
+   "rovescia",
+   "Conto alla ___",
+   "Conteggio in senso inverso, a voce alta, delle unità di tempo (p.es. secondi) fino a zero"
+  ],
+  [
+   "male ordinate",
+   "ordinate",
+   "Male ___",
+   "Attributo araldico che si applica a tre figure disposte 1 e 2, cioè due affiancate e la terza posta al centro sopra di esse"
+  ],
+  [
+   "senza ombra di dubbio",
+   "ombra",
+   "Senza ___ di dubbio",
+   "In modo inequivocabile, di cui non si può dubitare."
+  ],
+  [
+   "di nuovo",
+   "nuovo",
+   "Di ___",
+   "Un’ altra volta"
+  ],
+  [
+   "a caso",
+   "caso",
+   "A ___",
+   "Senza criterio"
+  ],
+  [
+   "far di conto",
+   "conto",
+   "Far di ___",
+   "Svolgere operazioni matematiche semplici"
+  ],
+  [
+   "colpo di grazia",
+   "grazia",
+   "Colpo di ___",
+   "Colpo esiziale inferto per accorciare gli ultimi momenti di un individuo o di un animale ferito a morte"
+  ],
+  [
+   "a piombo",
+   "piombo",
+   "A ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare alla luce",
+   "luce",
+   "Dare alla ___",
+   "Mettere al mondo"
+  ],
+  [
+   "senza precedenti",
+   "senza",
+   "___ precedenti",
+   "Mai accaduto prima"
+  ],
+  [
+   "del medesimo",
+   "medesimo",
+   "Del ___",
+   "Attributo araldico che si applica a un campo o a una figura smaltati con lo stesso smalto del campo o della figura descritti subito prima"
+  ],
+  [
+   "di persona",
+   "persona",
+   "Di ___",
+   "Senza mediatori"
+  ],
+  [
+   "in prima persona",
+   "persona",
+   "In prima ___",
+   "In un modo che coinvolge uno o più individui e che generalmente esclude o limita fortemente il coinvolgimento da parte di qualcun altro"
+  ],
+  [
+   "punto di vista",
+   "vista",
+   "Punto di ___",
+   "Posizione da cui si osserva un oggetto"
+  ],
+  [
+   "in pieno",
+   "pieno",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in ritardo",
+   "ritardo",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a battuta",
+   "battuta",
+   "A ___",
+   "Espressione con cui è indicato, in un brano musicale, il ritorno al tempo originario dopo qualche disgressione ritmica (es. ad libitum oppure a piacere)"
+  ],
+  [
+   "in anticipo",
+   "anticipo",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "usa e getta",
+   "getta",
+   "Usa e ___",
+   "Detto di qualcosa che può essere utilizzato una sola volta prima di essere buttato"
+  ],
+  [
+   "fare le pulizie",
+   "pulizie",
+   "Fare le ___",
+   "Togliere lo sporco da un ambiente"
+  ],
+  [
+   "su due piedi",
+   "piedi",
+   "Su due ___",
+   "Senza tergivazione"
+  ],
+  [
+   "in fin dei conti",
+   "conti",
+   "In fin dei ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "avere in orrore",
+   "orrore",
+   "Avere in ___",
+   "Odiare, provare disgusto"
+  ],
+  [
+   "sul serio",
+   "serio",
+   "Sul ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a cometa",
+   "cometa",
+   "A ___",
+   "Attributo araldico che si applica a pali che muovono dal capo ed hanno la forma di raggi ondeggianti assottigliati verso la punta; è il contrario, per questa pezza, di fiammeggiante"
+  ],
+  [
+   "pugno di ferro",
+   "ferro",
+   "Pugno di ___",
+   "Modo di fare autoritario ed intransigente, severo"
+  ],
+  [
+   "in tronco",
+   "tronco",
+   "In ___",
+   "In modo inaspettato"
+  ],
+  [
+   "a vanvera",
+   "vanvera",
+   "A ___",
+   "Senza pensare"
+  ],
+  [
+   "uno sull'altro",
+   "sull",
+   "Uno ___'altro",
+   "Attributo araldico che si applica a più figure, in molti casi lunghe, poste in fascia e ordinate in palo"
+  ],
+  [
+   "dare addosso",
+   "addosso",
+   "Dare ___",
+   "Criticare violentemente"
+  ],
+  [
+   "tutto sommato",
+   "sommato",
+   "Tutto ___",
+   "Tutto considerato"
+  ],
+  [
+   "fare tap",
+   "tap",
+   "Fare ___",
+   "Toccare rapidamente su uno schermo touch screen per attivare un comando"
+  ],
+  [
+   "non a caso",
+   "caso",
+   "Non a ___",
+   "Con un fine"
+  ],
+  [
+   "per questo",
+   "questo",
+   "Per ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "per parte di",
+   "parte",
+   "Per ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in modo che",
+   "modo",
+   "In ___ che",
+   "Affinché"
+  ],
+  [
+   "per via di",
+   "via",
+   "Per ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "se non altro",
+   "altro",
+   "Se non ___",
+   "Almeno"
+  ],
+  [
+   "sempre che",
+   "sempre",
+   "___ che",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a meno che",
+   "meno",
+   "A ___ che",
+   "Se non"
+  ],
+  [
+   "di faccia a",
+   "faccia",
+   "Di ___ a",
+   "Alla presenza di"
+  ],
+  [
+   "visto che",
+   "visto",
+   "___ che",
+   "Considerando che... poiché"
+  ],
+  [
+   "dire di no",
+   "dire",
+   "___ di no",
+   "Dichiarare falso quanto asserito da altri"
+  ],
+  [
+   "di fuori",
+   "fuori",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "per colpa di",
+   "colpa",
+   "Per ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "grazie a",
+   "grazie",
+   "___ a",
+   "Con l'ausilio di"
+  ],
+  [
+   "fuori di sé",
+   "fuori",
+   "___ di sé",
+   "Che non è in grado di riflettere e di contenersi per una forte arrabbiatura"
+  ],
+  [
+   "va e vieni",
+   "vieni",
+   "Va e ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare il la",
+   "dare",
+   "___ il la",
+   "Avviare nella corretta modulazione il suono di uno strumento musicale o di una voce"
+  ],
+  [
+   "per conto di",
+   "conto",
+   "Per ___ di",
+   "In rappresentanza di"
+  ],
+  [
+   "per mezzo di",
+   "mezzo",
+   "Per ___ di",
+   "Con l'appoggio di"
+  ],
+  [
+   "a causa di",
+   "causa",
+   "A ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "avere a che dire",
+   "dire",
+   "Avere a che ___",
+   "Venire a diverbio"
+  ],
+  [
+   "per causa di",
+   "causa",
+   "Per ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "basta che",
+   "basta",
+   "___ che",
+   "È sufficiente che"
+  ],
+  [
+   "di successo",
+   "successo",
+   "Di ___",
+   "Che ottengono l'assenso e il favore del pubblico"
+  ],
+  [
+   "in faccia a",
+   "faccia",
+   "In ___ a",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "per davvero",
+   "davvero",
+   "Per ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "avere a che vedere",
+   "vedere",
+   "Avere a che ___",
+   "Avere una correlazione"
+  ],
+  [
+   "di sicuro",
+   "sicuro",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a seconda di",
+   "seconda",
+   "A ___ di",
+   "In relazione a"
+  ],
+  [
+   "da solo",
+   "solo",
+   "Da ___",
+   "Senza il soccorso o senza essere al cospetto di altri"
+  ],
+  [
+   "fare la vita",
+   "vita",
+   "Fare la ___",
+   "Praticare la prostituzione"
+  ],
+  [
+   "per altro",
+   "altro",
+   "Per ___",
+   "Del resto"
+  ],
+  [
+   "a parte",
+   "parte",
+   "A ___",
+   "Distinto"
+  ],
+  [
+   "alla volta di",
+   "volta",
+   "Alla ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a tutto andare",
+   "andare",
+   "A tutto ___",
+   "Il più forte possibile"
+  ],
+  [
+   "fare il bello e il brutto tempo",
+   "brutto",
+   "Fare il bello e il ___ tempo",
+   "Decidere da solo"
+  ],
+  [
+   "per quanto",
+   "quanto",
+   "Per ___",
+   "Tanto"
+  ],
+  [
+   "a danno di",
+   "danno",
+   "A ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "per cui",
+   "cui",
+   "Per ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a opera di",
+   "opera",
+   "A ___ di",
+   "Con la partecipazione di"
+  ],
+  [
+   "in modo da",
+   "modo",
+   "In ___ da",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in tempo",
+   "tempo",
+   "In ___",
+   "Con puntualità"
+  ],
+  [
+   "per lo meno",
+   "meno",
+   "Per lo ___",
+   "Come minimo"
+  ],
+  [
+   "non andare per il sottile",
+   "sottile",
+   "Non andare per il ___",
+   "Comportarsi in modo privo di tatto"
+  ],
+  [
+   "per effetto di",
+   "effetto",
+   "Per ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in fuori",
+   "fuori",
+   "In ___",
+   "Che viene in avanti"
+  ],
+  [
+   "fare del bene",
+   "bene",
+   "Fare del ___",
+   "Aiutare i bisognosi"
+  ],
+  [
+   "in parte",
+   "parte",
+   "In ___",
+   "Non del tutto"
+  ],
+  [
+   "a faccia in su",
+   "faccia",
+   "A ___ in su",
+   "Sdraiato sulla schiena"
+  ],
+  [
+   "essere a posto",
+   "posto",
+   "Essere a ___",
+   "(di individuo) avere un aspetto dignitoso"
+  ],
+  [
+   "fare bene",
+   "bene",
+   "Fare ___",
+   "Essere vantaggioso"
+  ],
+  [
+   "per merito di",
+   "merito",
+   "Per ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "se mai",
+   "mai",
+   "Se ___",
+   "Nel caso che ha poche probabilità di accadere"
+  ],
+  [
+   "fare la notte",
+   "notte",
+   "Fare la ___",
+   "Essere al lavoro dalla sera alla mattina"
+  ],
+  [
+   "fare il buono e il cattivo tempo",
+   "cattivo",
+   "Fare il buono e il ___ tempo",
+   "Decidere da solo"
+  ],
+  [
+   "alla faccia di",
+   "faccia",
+   "Alla ___ di",
+   "Per risentimento verso qualcuno"
+  ],
+  [
+   "anche se",
+   "anche",
+   "___ se",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "non guardare in faccia a nessuno",
+   "guardare",
+   "Non ___ in faccia a nessuno",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in un secondo tempo",
+   "secondo",
+   "In un ___ tempo",
+   "In un periodo susseguente"
+  ],
+  [
+   "una volta",
+   "volta",
+   "Una ___",
+   "Un tempo"
+  ],
+  [
+   "ogni volta che",
+   "volta",
+   "Ogni ___ che",
+   "Tutte le volte che"
+  ],
+  [
+   "fare la mano",
+   "mano",
+   "Fare la ___",
+   "Assuefarsi ad utilizzare qualcosa"
+  ],
+  [
+   "al di sopra",
+   "sopra",
+   "Al di ___",
+   "Più in su"
+  ],
+  [
+   "a titolo di",
+   "titolo",
+   "A ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare il morto",
+   "morto",
+   "Fare il ___",
+   "Stare a galla sul dorso rimanendo immobile con le braccia larghe"
+  ],
+  [
+   "in presenza di",
+   "presenza",
+   "In ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare in modo",
+   "modo",
+   "Fare in ___",
+   "Impegnarsi per risolvere qualche problema"
+  ],
+  [
+   "insieme a",
+   "insieme",
+   "___ a",
+   "Unitamente a"
+  ],
+  [
+   "sopra il tutto del tutto",
+   "sopra",
+   "___ il tutto del tutto",
+   "Sul tutto del tutto"
+  ],
+  [
+   "di piedi",
+   "piedi",
+   "Di ___",
+   "(di tuffo) fatto in modo in modo da entrare in acqua con le gambe"
+  ],
+  [
+   "fare il proprio tempo",
+   "tempo",
+   "Fare il proprio ___",
+   "Essere obsoleto"
+  ],
+  [
+   "per caso",
+   "caso",
+   "Per ___",
+   "Per un fatto imprevisto"
+  ],
+  [
+   "a ragione",
+   "ragione",
+   "A ___",
+   "In modo corretto"
+  ],
+  [
+   "per forza",
+   "forza",
+   "Per ___",
+   "Perchè si è coartati"
+  ],
+  [
+   "come si deve",
+   "deve",
+   "Come si ___",
+   "(di persona) che si comporta secondo le regole convenzionali della società"
+  ],
+  [
+   "tutte le volte che",
+   "volte",
+   "Tutte le ___ che",
+   "Ogni volta che"
+  ],
+  [
+   "di fortuna",
+   "fortuna",
+   "Di ___",
+   "Di vela, pennone, albero, timone ecc., di riserva, surrogatorio della strumentazione danneggiata o smarrita durante una tempesta"
+  ],
+  [
+   "fare il punto",
+   "punto",
+   "Fare il ___",
+   "Trovare le coordinate geografiche di un natante in un preciso istante"
+  ],
+  [
+   "per nulla",
+   "nulla",
+   "Per ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in lungo e in largo",
+   "largo",
+   "In lungo e in ___",
+   "In ogni parte"
+  ],
+  [
+   "fare a meno",
+   "meno",
+   "Fare a ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare la festa",
+   "festa",
+   "Fare la ___",
+   "Ammazzare qualcuno"
+  ],
+  [
+   "di prima sera",
+   "sera",
+   "Di prima ___",
+   "Al tramonto"
+  ],
+  [
+   "far parlare di sé",
+   "parlare",
+   "Far ___ di sé",
+   "Provocare i giudizi delle persone"
+  ],
+  [
+   "sopra il tutto",
+   "sopra",
+   "___ il tutto",
+   "Sul tutto"
+  ],
+  [
+   "passare per la testa",
+   "testa",
+   "Passare per la ___",
+   "Apparire nella mente senza averci pensato"
+  ],
+  [
+   "in caso",
+   "caso",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "di nascosto da",
+   "nascosto",
+   "Di ___ da",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare il bravo",
+   "bravo",
+   "Fare il ___",
+   "Essere ubbidiente"
+  ],
+  [
+   "di tutto rispetto",
+   "rispetto",
+   "Di tutto ___",
+   "Molto pregiato"
+  ],
+  [
+   "fare il verso",
+   "verso",
+   "Fare il ___",
+   "Mettere in ridicolo qualcuno"
+  ],
+  [
+   "a distanza di tempo",
+   "distanza",
+   "A ___ di tempo",
+   "Dopo un determinato lasso di tempo, di solito alquanto lungo"
+  ],
+  [
+   "tentare il tutto per tutto",
+   "tentare",
+   "___ il tutto per tutto",
+   "Valersi dell’ultima chance"
+  ],
+  [
+   "fare il diavolo a quattro",
+   "quattro",
+   "Fare il diavolo a ___",
+   "Impegnarsi incessantemente per conseguire qualcosa"
+  ],
+  [
+   "a pane e acqua",
+   "pane",
+   "A ___ e acqua",
+   "Con poco cibo come castigo"
+  ],
+  [
+   "in faccia",
+   "faccia",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "di solito",
+   "solito",
+   "Di ___",
+   "Usualmente"
+  ],
+  [
+   "in merito a",
+   "merito",
+   "In ___ a",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in qualità di",
+   "qualita",
+   "In ___ di",
+   "In veste di"
+  ],
+  [
+   "a terra",
+   "terra",
+   "A ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare la bocca",
+   "bocca",
+   "Fare la ___",
+   "Assuefarsi a un sapore"
+  ],
+  [
+   "di colpo",
+   "colpo",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a casa del diavolo",
+   "diavolo",
+   "A casa del ___",
+   "In un posto molto lontano"
+  ],
+  [
+   "in persona",
+   "persona",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "non guardare in faccia nessuno",
+   "guardare",
+   "Non ___ in faccia nessuno",
+   "Non fare distinzioni"
+  ],
+  [
+   "sul punto di",
+   "punto",
+   "Sul ___ di",
+   "Nel momento di"
+  ],
+  [
+   "fare la vittima",
+   "vittima",
+   "Fare la ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "per la cronaca",
+   "cronaca",
+   "Per la ___",
+   "Formula che introduce un'informazione smorzandone la rilevanza"
+  ],
+  [
+   "di sorpresa",
+   "sorpresa",
+   "Di ___",
+   "Operando senza avvertimento"
+  ],
+  [
+   "fare la fame",
+   "fame",
+   "Fare la ___",
+   "Essere estremamente poveri"
+  ],
+  [
+   "in funzione di",
+   "funzione",
+   "In ___ di",
+   "In correlazione con"
+  ],
+  [
+   "andare di corpo",
+   "corpo",
+   "Andare di ___",
+   "Espellere le feci"
+  ],
+  [
+   "a non domino",
+   "domino",
+   "A non ___",
+   "Da chi non è proprietario"
+  ],
+  [
+   "a portata di mano",
+   "portata",
+   "A ___ di mano",
+   "Tanto contiguo da poterlo agguantare stendendo soltanto la mano"
+  ],
+  [
+   "fare una faccia così",
+   "faccia",
+   "Fare una ___ così",
+   "Dare botte con ferocia"
+  ],
+  [
+   "andare bene",
+   "bene",
+   "Andare ___",
+   "(di azienda) essere molto produttiva"
+  ],
+  [
+   "per quanto mi riguarda",
+   "riguarda",
+   "Per quanto mi ___",
+   "A mio modo di vedere"
+  ],
+  [
+   "fare la guardia",
+   "guardia",
+   "Fare la ___",
+   "Tenere d'occhio qualcuno accuratamente"
+  ],
+  [
+   "fare il pieno",
+   "pieno",
+   "Fare il ___",
+   "Colmare del tutto di benzina il serbatoio di veicolo a motore"
+  ],
+  [
+   "mettere la testa a posto",
+   "testa",
+   "Mettere la ___ a posto",
+   "Diventare affidabile"
+  ],
+  [
+   "con i piedi per terra",
+   "piedi",
+   "Con i ___ per terra",
+   "Che bada al sodo"
+  ],
+  [
+   "tranne che",
+   "tranne",
+   "___ che",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "per un pelo",
+   "pelo",
+   "Per un ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "per poco",
+   "poco",
+   "Per ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in passato",
+   "passato",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare prima",
+   "prima",
+   "Fare ___",
+   "Agire più rapidamente di quanto prefissato"
+  ],
+  [
+   "fare la testa come un pallone",
+   "pallone",
+   "Fare la testa come un ___",
+   "Intontire qualcuno con discorsi che non finiscono mai"
+  ],
+  [
+   "fare la pelle",
+   "pelle",
+   "Fare la ___",
+   "Ammazzare una persona"
+  ],
+  [
+   "andare a letto",
+   "letto",
+   "Andare a ___",
+   "Coricarsi per addormentarsi"
+  ],
+  [
+   "in veste di",
+   "veste",
+   "In ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare opera di",
+   "opera",
+   "Fare ___ di",
+   "Agire per uno scopo ben preciso"
+  ],
+  [
+   "fare al bisogno",
+   "bisogno",
+   "Fare al ___",
+   "Essere conforme a quanto serve"
+  ],
+  [
+   "di buona famiglia",
+   "buona",
+   "Di ___ famiglia",
+   "Di ottimo status sociale"
+  ],
+  [
+   "di classe",
+   "classe",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "andare a trovare",
+   "trovare",
+   "Andare a ___",
+   "Andare a fare quattro chiacchiere da qualcuno"
+  ],
+  [
+   "prendere per il collo",
+   "collo",
+   "Prendere per il ___",
+   "Non permettere possibilità di scelta, in modo particolare pretendendo obblighi pesanti"
+  ],
+  [
+   "a occhio e croce",
+   "croce",
+   "A occhio e ___",
+   "Cosa fatta in modo non preciso"
+  ],
+  [
+   "dare la vita",
+   "vita",
+   "Dare la ___",
+   "Immolare se stessi per gli altri"
+  ],
+  [
+   "fare la mossa",
+   "mossa",
+   "Fare la ___",
+   "Fare finta di far qualcosa per fare bella figura"
+  ],
+  [
+   "fare finta di niente",
+   "finta",
+   "Fare ___ di niente",
+   "Fingere di non vedere"
+  ],
+  [
+   "dare di volta il cervello",
+   "cervello",
+   "Dare di volta il ___",
+   "Dire o fare cose insensate"
+  ],
+  [
+   "fare le cose a metà",
+   "meta",
+   "Fare le cose a ___",
+   "Fare qualcosa in modo superficiale e lacunoso"
+  ],
+  [
+   "politicamente corretto",
+   "corretto",
+   "Politicamente ___",
+   "(riferito al linguaggio) giusto dal punto di vista politico, che tiene conto delle libertà di gruppi sociali meno forti"
+  ],
+  [
+   "per fortuna",
+   "fortuna",
+   "Per ___",
+   "Per un insperato risultato positivo"
+  ],
+  [
+   "a prima vista",
+   "vista",
+   "A prima ___",
+   "All’istante"
+  ],
+  [
+   "fare la corte",
+   "corte",
+   "Fare la ___",
+   "Rivolgere complimenti a qualcuno per sedurlo"
+  ],
+  [
+   "di seguito",
+   "seguito",
+   "Di ___",
+   "Senza sosta"
+  ],
+  [
+   "di nascosto",
+   "nascosto",
+   "Di ___",
+   "In modo da non farsi notare"
+  ],
+  [
+   "fare in fretta",
+   "fretta",
+   "Fare in ___",
+   "Fare presto"
+  ],
+  [
+   "fare la fila",
+   "fila",
+   "Fare la ___",
+   "Attendere il proprio turno"
+  ],
+  [
+   "a lungo",
+   "lungo",
+   "A ___",
+   "Per tanto tempo"
+  ],
+  [
+   "fare a pezzi",
+   "pezzi",
+   "Fare a ___",
+   "Sgominare totalmente"
+  ],
+  [
+   "fare la prima mossa",
+   "mossa",
+   "Fare la prima ___",
+   "Mettere in atto una prima azione utile a fissare l'inizio di una relazione"
+  ],
+  [
+   "a dispetto di",
+   "dispetto",
+   "A ___ di",
+   "Nonostante la determinazione di qualcuno"
+  ],
+  [
+   "andare come un treno",
+   "treno",
+   "Andare come un ___",
+   "Muoversi in fretta"
+  ],
+  [
+   "avere il diavolo in corpo",
+   "corpo",
+   "Avere il diavolo in ___",
+   "Essere molto alterato"
+  ],
+  [
+   "a pancia in su",
+   "pancia",
+   "A ___ in su",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "passare da parte a parte",
+   "passare",
+   "___ da parte a parte",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "essere un cavallo di razza",
+   "razza",
+   "Essere un cavallo di ___",
+   "Eccellere in un determinato ambito"
+  ],
+  [
+   "insieme con",
+   "insieme",
+   "___ con",
+   "Unitamente a"
+  ],
+  [
+   "in virtù di",
+   "virtu",
+   "In ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "essere in grado",
+   "grado",
+   "Essere in ___",
+   "Avere l'abilità di operare"
+  ],
+  [
+   "fare a cambio",
+   "cambio",
+   "Fare a ___",
+   "Permutare una cosa per un'altra"
+  ],
+  [
+   "in piedi",
+   "piedi",
+   "In ___",
+   "In posizione verticale"
+  ],
+  [
+   "non sapere dove battere la testa",
+   "battere",
+   "Non sapere dove ___ la testa",
+   "Non sapere dove recarsi o a chi interpellarsi"
+  ],
+  [
+   "a tutti gli effetti",
+   "effetti",
+   "A tutti gli ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in ogni caso",
+   "caso",
+   "In ogni ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "andare in giro",
+   "giro",
+   "Andare in ___",
+   "Andare a zonzo senza meta"
+  ],
+  [
+   "in balia di",
+   "balia",
+   "In ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "oltre a",
+   "oltre",
+   "___ a",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "riguardo a",
+   "riguardo",
+   "___ a",
+   "Per ciò che concerne"
+  ],
+  [
+   "passare di mano in mano",
+   "passare",
+   "___ di mano in mano",
+   "(di oggetto)essere impiegato da più individui, uno dopo l'altro"
+  ],
+  [
+   "parlare bene",
+   "bene",
+   "Parlare ___",
+   "Pronunciarsi in modo favorevole su qualcosa o qualcuno"
+  ],
+  [
+   "fare del proprio meglio",
+   "meglio",
+   "Fare del proprio ___",
+   "Darsi da fare al massimo per conseguire qualcosa"
+  ],
+  [
+   "fare al caso",
+   "caso",
+   "Fare al ___",
+   "Essere conforme a quanto serve"
+  ],
+  [
+   "fare proprio",
+   "proprio",
+   "Fare ___",
+   "Abbracciare convintamente una proposta"
+  ],
+  [
+   "dare il via",
+   "via",
+   "Dare il ___",
+   "Dare inizio ad una gara"
+  ],
+  [
+   "fare il proprio corso",
+   "corso",
+   "Fare il proprio ___",
+   "Seguire un ordine prestabilito"
+  ],
+  [
+   "a fondo",
+   "fondo",
+   "A ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare la spia",
+   "spia",
+   "Fare la ___",
+   "Dire a tutti"
+  ],
+  [
+   "andare per il sottile",
+   "sottile",
+   "Andare per il ___",
+   "Operare con accuratezza o sensibilità"
+  ],
+  [
+   "in buono stato",
+   "buono",
+   "In ___ stato",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a paragone di",
+   "paragone",
+   "A ___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "di fianco",
+   "fianco",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "di continuo",
+   "continuo",
+   "Di ___",
+   "Senza sosta"
+  ],
+  [
+   "portare a casa la pelle",
+   "pelle",
+   "Portare a casa la ___",
+   "Riaversi dopo aver evitato un grave pericolo"
+  ],
+  [
+   "anima e corpo",
+   "corpo",
+   "Anima e ___",
+   "Del tutto"
+  ],
+  [
+   "portare a casa",
+   "casa",
+   "Portare a ___",
+   "Ottenere lavorando"
+  ],
+  [
+   "fare a metà",
+   "meta",
+   "Fare a ___",
+   "Dividere in due parti uguali"
+  ],
+  [
+   "fare due più due",
+   "piu",
+   "Fare due ___ due",
+   "Mettere in relazione fatti accertati e ragguagli per trovare una chiara conclusione"
+  ],
+  [
+   "fare il vuoto",
+   "vuoto",
+   "Fare il ___",
+   "Tenere lontano gli altri a causa del proprio modo di fare"
+  ],
+  [
+   "fare fuori",
+   "fuori",
+   "Fare ___",
+   "Uccidere un individuo"
+  ],
+  [
+   "dare di testa",
+   "testa",
+   "Dare di ___",
+   "(di morti) manifestarsi in sogno per imbeccare i numeri da giocare al lotto"
+  ],
+  [
+   "al largo di",
+   "largo",
+   "Al ___ di",
+   "Davanti a"
+  ],
+  [
+   "fare la posta",
+   "posta",
+   "Fare la ___",
+   "Controllare qualcosa a qualcuno attendendo la circostanza favorevole per conseguire quanto prefissato"
+  ],
+  [
+   "fare la mano morta",
+   "morta",
+   "Fare la mano ___",
+   "Accarezzare libidinosamente e furtivamente qualcuno, particolarmente una donna"
+  ],
+  [
+   "rispetto a",
+   "rispetto",
+   "___ a",
+   "In relazione a"
+  ],
+  [
+   "di valore",
+   "valore",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare il militare",
+   "militare",
+   "Fare il ___",
+   "Essere sotto le armi"
+  ],
+  [
+   "fare parte",
+   "parte",
+   "Fare ___",
+   "Essere iscritto a qualche associazione"
+  ],
+  [
+   "avere da dire",
+   "dire",
+   "Avere da ___",
+   "Non essere contento di qualcosa"
+  ],
+  [
+   "fare la morale",
+   "morale",
+   "Fare la ___",
+   "Biasimare la condotta di qualcuno"
+  ],
+  [
+   "a lungo andare",
+   "lungo",
+   "A ___ andare",
+   "Con il trascorrere del tempo"
+  ],
+  [
+   "dare del tu",
+   "dare",
+   "___ del tu",
+   "Interpellare qualcuno in seconda persona singolare per familiarità"
+  ],
+  [
+   "mettere a parte",
+   "parte",
+   "Mettere a ___",
+   "Rendere esotto"
+  ],
+  [
+   "dare a vedere",
+   "vedere",
+   "Dare a ___",
+   "Far pensare agli altri qualcosa di differente dal vero"
+  ],
+  [
+   "essere in rosso",
+   "rosso",
+   "Essere in ___",
+   "Essere con le uscite maggiori delle entrate"
+  ],
+  [
+   "di buona voglia",
+   "voglia",
+   "Di buona ___",
+   "Con diletto"
+  ],
+  [
+   "a tutto gas",
+   "gas",
+   "A tutto ___",
+   "Con impressionante velocità"
+  ],
+  [
+   "in fretta",
+   "fretta",
+   "In ___",
+   "Molto velocemente"
+  ],
+  [
+   "fare da mangiare",
+   "mangiare",
+   "Fare da ___",
+   "Cuocere i cibi"
+  ],
+  [
+   "a pezzi",
+   "pezzi",
+   "A ___",
+   "Che è molto spossato"
+  ],
+  [
+   "far conto di",
+   "conto",
+   "Far ___ di",
+   "Conta che ci sia"
+  ],
+  [
+   "neanche per idea",
+   "idea",
+   "Neanche per ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "di presenza",
+   "presenza",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "andare a fondo",
+   "fondo",
+   "Andare a ___",
+   "(di imbarcazione) sprofondare nel mare"
+  ],
+  [
+   "fare a gara",
+   "gara",
+   "Fare a ___",
+   "Rivaleggiare con qualcuno per conseguire qualcosa"
+  ],
+  [
+   "dare il nome",
+   "nome",
+   "Dare il ___",
+   "Dichiarare ufficialmente di essere il padre"
+  ],
+  [
+   "chiudere la porta in faccia",
+   "porta",
+   "Chiudere la ___ in faccia",
+   "Rinunciare a soccorrere qualcuno, mandandolo via malamente"
+  ],
+  [
+   "avere in mano",
+   "mano",
+   "Avere in ___",
+   "Avere un'informazione"
+  ],
+  [
+   "mettere a posto",
+   "posto",
+   "Mettere a ___",
+   "Rimettere in ordine"
+  ],
+  [
+   "fare giorno",
+   "giorno",
+   "Fare ___",
+   "Albeggiare"
+  ],
+  [
+   "fare la coda",
+   "coda",
+   "Fare la ___",
+   "Aspettare ordinatamente in fila"
+  ],
+  [
+   "al momento",
+   "momento",
+   "Al ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in fondo",
+   "fondo",
+   "In ___",
+   "Ammissione, sinceramente; nel cuore; in realtà; effettivamente"
+  ],
+  [
+   "prendere la parola",
+   "parola",
+   "Prendere la ___",
+   "Partecipare pubblicamente ad un confronto dialettico"
+  ],
+  [
+   "fare il primo passo",
+   "passo",
+   "Fare il primo ___",
+   "Dare inizio a qualcosa"
+  ],
+  [
+   "di maniera",
+   "maniera",
+   "Di ___",
+   "Che si basa sulla scimmiottatura e sulla reiterazione di regole predefinite"
+  ],
+  [
+   "non avere fiato in corpo",
+   "fiato",
+   "Non avere ___ in corpo",
+   "Provare una sensazione fisica di mancanza di vigore"
+  ],
+  [
+   "salvo che",
+   "salvo",
+   "___ che",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a rotta di collo",
+   "rotta",
+   "A ___ di collo",
+   "Con grande velocità, precipitosamente"
+  ],
+  [
+   "in aggiunta a",
+   "aggiunta",
+   "In ___ a",
+   "Insieme a"
+  ],
+  [
+   "fare i fatti",
+   "fatti",
+   "Fare i ___",
+   "Operare bene"
+  ],
+  [
+   "fare il deserto",
+   "deserto",
+   "Fare il ___",
+   "Fare il vuoto"
+  ],
+  [
+   "di bocca buona",
+   "bocca",
+   "Di ___ buona",
+   "(di persona) che mangia qualunque cosa, senza distinzione"
+  ],
+  [
+   "uscire di mente",
+   "mente",
+   "Uscire di ___",
+   "(di qualcosa) essersi scordato"
+  ],
+  [
+   "fare il quadro",
+   "quadro",
+   "Fare il ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare la ruota",
+   "ruota",
+   "Fare la ___",
+   "Avere un comportamento presuntuoso e altezzoso"
+  ],
+  [
+   "mettere a ferro e fuoco",
+   "ferro",
+   "Mettere a ___ e fuoco",
+   "Predare portando scompiglio e rovina"
+  ],
+  [
+   "fare male",
+   "male",
+   "Fare ___",
+   "Percepire un dolore fisico o morale"
+  ],
+  [
+   "in procinto di",
+   "procinto",
+   "In ___ di",
+   "Azione, o fatto, imminente"
+  ],
+  [
+   "mettere a fuoco e fiamme",
+   "fiamme",
+   "Mettere a fuoco e ___",
+   "Saccheggiare una città conquistata"
+  ],
+  [
+   "fare la spesa",
+   "spesa",
+   "Fare la ___",
+   "Comperare cibo da consumare nella propria abitazione"
+  ],
+  [
+   "passare per le armi",
+   "armi",
+   "Passare per le ___",
+   "Eseguire una condanna a morte durante la guerra"
+  ],
+  [
+   "fare fuoco e fiamme",
+   "fiamme",
+   "Fare fuoco e ___",
+   "Inquietarsi e gridare in particolar modo esprimendo sdegno"
+  ],
+  [
+   "passare la mano",
+   "mano",
+   "Passare la ___",
+   "Particolarmente nel poker scegliere di saltare il giro di carte"
+  ],
+  [
+   "di moda",
+   "moda",
+   "Di ___",
+   "Che è consono al senso estetico di oggi"
+  ],
+  [
+   "dare del lei",
+   "dare",
+   "___ del lei",
+   "Interpellare qualcuno in terza persona singolare per riguardo o poca familiarità"
+  ],
+  [
+   "prendere a cuore",
+   "cuore",
+   "Prendere a ___",
+   "Occuparsi di un problema altrui"
+  ],
+  [
+   "fare il gesto",
+   "gesto",
+   "Fare il ___",
+   "Fare finta di far qualcosa per fare bella figura"
+  ],
+  [
+   "con un pugno di mosche",
+   "mosche",
+   "Con un pugno di ___",
+   "Senza aver conseguito quello che si voleva"
+  ],
+  [
+   "fare la fine del topo",
+   "topo",
+   "Fare la fine del ___",
+   "Rimanere bloccato e morire"
+  ],
+  [
+   "avere in corpo",
+   "corpo",
+   "Avere in ___",
+   "Avvertire grandemente su di sé"
+  ],
+  [
+   "andare in porto",
+   "porto",
+   "Andare in ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "andare a buon fine",
+   "buon",
+   "Andare a ___ fine",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a faccia vista",
+   "vista",
+   "A faccia ___",
+   "(di parete) senza rivestimento"
+  ],
+  [
+   "perdere di vista",
+   "vista",
+   "Perdere di ___",
+   "Sfuggire allo sguardo"
+  ],
+  [
+   "prendere in giro",
+   "giro",
+   "Prendere in ___",
+   "Fare oggetto di satira"
+  ],
+  [
+   "andare di moda",
+   "moda",
+   "Andare di ___",
+   "Essere soprattutto benvisto e fatto circolare in uno specifico periodo"
+  ],
+  [
+   "mettere la testa a partito",
+   "partito",
+   "Mettere la testa a ___",
+   "Divenire affidabile"
+  ],
+  [
+   "di buon grado",
+   "grado",
+   "Di buon ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare la tara",
+   "tara",
+   "Fare la ___",
+   "Ridurre le dichiarazioni di qualcuno togliendo ciò che pare incredibile"
+  ],
+  [
+   "per quanto riguarda",
+   "riguarda",
+   "Per quanto ___",
+   "Per ciò che ha relazione con"
+  ],
+  [
+   "in salute",
+   "salute",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare il mestiere",
+   "mestiere",
+   "Fare il ___",
+   "Praticare la prostituzione"
+  ],
+  [
+   "a fiori",
+   "fiori",
+   "A ___",
+   "Fioronato"
+  ],
+  [
+   "in guardia",
+   "guardia",
+   "In ___",
+   "Comando impartito ai duellanti perché si apprestino al combattimento"
+  ],
+  [
+   "fare gli onori di casa",
+   "onori",
+   "Fare gli ___ di casa",
+   "Ricevere in modo appropriato qualche persona famosa"
+  ],
+  [
+   "fare le scarpe",
+   "scarpe",
+   "Fare le ___",
+   "Agire in modo sleale o ingannevole nei confronti di qualcuno di cui si fa credere di essere amico al fine di ottenere un vantaggio, particolarmente nel mondo del lavoro"
+  ],
+  [
+   "essere stanchi di",
+   "stanchi",
+   "Essere ___ di",
+   "Essere annoiati o infastiditi da qualcosa"
+  ],
+  [
+   "a breve",
+   "breve",
+   "A ___",
+   "In un periodo appena successivo a questo"
+  ],
+  [
+   "entrare in testa",
+   "testa",
+   "Entrare in ___",
+   "Essere ricordato"
+  ],
+  [
+   "da poco",
+   "poco",
+   "Da ___",
+   "Che è di scarso valore"
+  ],
+  [
+   "eccetto che",
+   "eccetto",
+   "___ che",
+   "Tranne"
+  ],
+  [
+   "fare la commedia",
+   "commedia",
+   "Fare la ___",
+   "Far credere ciò che non è vero"
+  ],
+  [
+   "da vicino",
+   "vicino",
+   "Da ___",
+   "Da breve distanza"
+  ],
+  [
+   "fare a pugni",
+   "pugni",
+   "Fare a ___",
+   "Prendersi a cazzotti"
+  ],
+  [
+   "ammesso che",
+   "ammesso",
+   "___ che",
+   "Supposto che"
+  ],
+  [
+   "stare in piedi",
+   "piedi",
+   "Stare in ___",
+   "(di argomentazione) essere logica"
+  ],
+  [
+   "fare a botte",
+   "botte",
+   "Fare a ___",
+   "Darsele a vicenda"
+  ],
+  [
+   "fare il nido",
+   "nido",
+   "Fare il ___",
+   "Est risiedere per sempre in un luogo"
+  ],
+  [
+   "a momenti",
+   "momenti",
+   "A ___",
+   "In poco tempo"
+  ],
+  [
+   "prendere a pesci in faccia",
+   "pesci",
+   "Prendere a ___ in faccia",
+   "Comportarsi male con qualcuno"
+  ],
+  [
+   "concesso che",
+   "concesso",
+   "___ che",
+   "Supposto che"
+  ],
+  [
+   "parlare a braccio",
+   "braccio",
+   "Parlare a ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "per un tozzo di pane",
+   "tozzo",
+   "Per un ___ di pane",
+   "Per poco denaro"
+  ],
+  [
+   "in un baleno",
+   "baleno",
+   "In un ___",
+   "In un attimo, in pochissimo tempo"
+  ],
+  [
+   "d'ora in poi",
+   "poi",
+   "D'ora in ___",
+   "A partire da ora"
+  ],
+  [
+   "andare a genio",
+   "genio",
+   "Andare a ___",
+   "Dilettare molto"
+  ],
+  [
+   "andare al diavolo",
+   "diavolo",
+   "Andare al ___",
+   "Offesa ingiuriosa pronunciata contro chi ci assilla"
+  ],
+  [
+   "fare le carte",
+   "carte",
+   "Fare le ___",
+   "Vaticinare il futuro con la cartomanzia"
+  ],
+  [
+   "mettere a punto",
+   "punto",
+   "Mettere a ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a spina di pesce",
+   "spina",
+   "A ___ di pesce",
+   "Con una collocazione che fa venire in mente una lisca di pesce:"
+  ],
+  [
+   "a vuoto",
+   "vuoto",
+   "A ___",
+   "Che non è utile"
+  ],
+  [
+   "guardare per il sottile",
+   "sottile",
+   "Guardare per il ___",
+   "Essere estremamente preciso e perfezionista"
+  ],
+  [
+   "con le spalle al muro",
+   "muro",
+   "Con le spalle al ___",
+   "Senza alcuna scelta"
+  ],
+  [
+   "di qualità",
+   "qualita",
+   "Di ___",
+   "Più che idoneo"
+  ],
+  [
+   "non capire un'acca",
+   "acca",
+   "Non capire un'___",
+   "Non capire niente"
+  ],
+  [
+   "a termine",
+   "termine",
+   "A ___",
+   "Che ha un periodo predefinito"
+  ],
+  [
+   "passare la voce",
+   "voce",
+   "Passare la ___",
+   "Far conoscere parlandone un fatto accaduto"
+  ],
+  [
+   "nella qualità di",
+   "qualita",
+   "Nella ___ di",
+   "In veste di"
+  ],
+  [
+   "dare una mano",
+   "mano",
+   "Dare una ___",
+   "Soccorrere qualcuno"
+  ],
+  [
+   "fare capo",
+   "capo",
+   "Fare ___",
+   "Avere come responsabile"
+  ],
+  [
+   "a ogni buon conto",
+   "conto",
+   "A ogni buon ___",
+   "In ogni caso"
+  ],
+  [
+   "fare la nanna",
+   "nanna",
+   "Fare la ___",
+   "Essere in uno stato di sonno"
+  ],
+  [
+   "prendere il volo",
+   "volo",
+   "Prendere il ___",
+   "(di uccello, aereo) staccarsi da terra"
+  ],
+  [
+   "andare di lusso",
+   "lusso",
+   "Andare di ___",
+   "Avere un risultato superiore alle previsioni"
+  ],
+  [
+   "a senso unico",
+   "unico",
+   "A senso ___",
+   "(di via) che permette la circolazione in un a sola direzione"
+  ],
+  [
+   "in basso",
+   "basso",
+   "In ___",
+   "Ch è collocato sotto"
+  ],
+  [
+   "in uso",
+   "uso",
+   "In ___",
+   "Che è utilizzato tuttora"
+  ],
+  [
+   "mangiare con gli occhi",
+   "occhi",
+   "Mangiare con gli ___",
+   "Guardare con bramosia o cupidigia"
+  ],
+  [
+   "fare presto",
+   "presto",
+   "Fare ___",
+   "Arrivare o finire, prima di quanto prefissato"
+  ],
+  [
+   "fare i conti",
+   "conti",
+   "Fare i ___",
+   "Scontrarsi per dirimere discutere faccende non ancora definite"
+  ],
+  [
+   "dare a credere",
+   "credere",
+   "Dare a ___",
+   "Far ritenere vera una menzogna"
+  ],
+  [
+   "in breve",
+   "breve",
+   "In ___",
+   "Con pochi vocaboli"
+  ],
+  [
+   "fare il passo più lungo della gamba",
+   "gamba",
+   "Fare il passo più lungo della ___",
+   "Andare oltre le proprie capacità"
+  ],
+  [
+   "a tutta birra",
+   "birra",
+   "A tutta ___",
+   "Con impressionante velocità"
+  ],
+  [
+   "sul far del giorno",
+   "giorno",
+   "Sul far del ___",
+   "Alla prima luce del mattino"
+  ],
+  [
+   "prendere a torte in faccia",
+   "torte",
+   "Prendere a ___ in faccia",
+   "Comportarsi male con qualcuno"
+  ],
+  [
+   "avere un diavolo per capello",
+   "capello",
+   "Avere un diavolo per ___",
+   "Avere parecchie questioni da risolvere"
+  ],
+  [
+   "mettere da parte",
+   "parte",
+   "Mettere da ___",
+   "Non preoccuparsi"
+  ],
+  [
+   "mettere a sacco",
+   "sacco",
+   "Mettere a ___",
+   "Devastare una città conquistata"
+  ],
+  [
+   "bere con gli occhi",
+   "occhi",
+   "Bere con gli ___",
+   "Scrutare bramosamente"
+  ],
+  [
+   "dare tempo al tempo",
+   "dare",
+   "___ tempo al tempo",
+   "Attendere che le questioni in essere si mettano a posto"
+  ],
+  [
+   "fare il mazzo",
+   "mazzo",
+   "Fare il ___",
+   "Sgridare bruscamente"
+  ],
+  [
+   "fare la voce grossa",
+   "grossa",
+   "Fare la voce ___",
+   "Rimproverare con severità e alzando la voce"
+  ],
+  [
+   "dare a bere",
+   "bere",
+   "Dare a ___",
+   "Fare ritenere assodata una menzogna"
+  ],
+  [
+   "fare il tifo",
+   "tifo",
+   "Fare il ___",
+   "Sostenere con intenso ardore una squadra o uno sportivo"
+  ],
+  [
+   "partire con il piede giusto",
+   "piede",
+   "Partire con il ___ giusto",
+   "Iniziare un'opera in modo confacente"
+  ],
+  [
+   "pelle e ossa",
+   "ossa",
+   "Pelle e ___",
+   "Che è molto magro"
+  ],
+  [
+   "fare fuoco e fulmini",
+   "fulmini",
+   "Fare fuoco e ___",
+   "Inquietarsi e gridare in particolar modo esprimendo sdegno"
+  ],
+  [
+   "dare del voi",
+   "dare",
+   "___ del voi",
+   "Interpellare qualcuno in seconda persona plurale per riguardo o poca familiarità"
+  ],
+  [
+   "neanche per sogno",
+   "sogno",
+   "Neanche per ___",
+   "No nel modo più assoluto"
+  ],
+  [
+   "dare un occhio",
+   "occhio",
+   "Dare un ___",
+   "Verificare in modo veloce"
+  ],
+  [
+   "alla buona",
+   "buona",
+   "Alla ___",
+   "Informalmente"
+  ],
+  [
+   "dare la birra",
+   "birra",
+   "Dare la ___",
+   "In una competizione di rapidità, battere chiaramente"
+  ],
+  [
+   "in pratica",
+   "pratica",
+   "In ___",
+   "Nella concreta realtà"
+  ],
+  [
+   "fare la cresta",
+   "cresta",
+   "Fare la ___",
+   "Dire, comprando per qualcuno, di aver pagato più di quanto effettuato, per lucrare sulla differenza"
+  ],
+  [
+   "fare la pappa",
+   "pappa",
+   "Fare la ___",
+   "Mangiare"
+  ],
+  [
+   "fare il pesce in barile",
+   "barile",
+   "Fare il pesce in ___",
+   "Farsi vedere disinteressati per non fare una scelta netta"
+  ],
+  [
+   "entrare in gioco",
+   "gioco",
+   "Entrare in ___",
+   "(di qualcosa) avere importanza in una circostanza"
+  ],
+  [
+   "mettere il piede in fallo",
+   "piede",
+   "Mettere il ___ in fallo",
+   "Fare uno sbaglio"
+  ],
+  [
+   "a testa alta",
+   "alta",
+   "A testa ___",
+   "Con dignità"
+  ],
+  [
+   "a malapena",
+   "malapena",
+   "A ___",
+   "Con fatica"
+  ],
+  [
+   "mettere a fuoco",
+   "fuoco",
+   "Mettere a ___",
+   "Mettere a punto una macchina fotografica in modo da conseguire un'immagine chiara"
+  ],
+  [
+   "andare in fumo",
+   "fumo",
+   "Andare in ___",
+   "Andare in disfacimento"
+  ],
+  [
+   "a vicenda",
+   "vicenda",
+   "A ___",
+   "Uno dopo l'altro"
+  ],
+  [
+   "guardare a vista",
+   "vista",
+   "Guardare a ___",
+   "Sorvegliare intensamente"
+  ],
+  [
+   "a titolo di cronaca",
+   "cronaca",
+   "A titolo di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "del resto",
+   "resto",
+   "Del ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare la muffa",
+   "muffa",
+   "Fare la ___",
+   "Fare lavori ripetitivi"
+  ],
+  [
+   "prendere di petto",
+   "petto",
+   "Prendere di ___",
+   "Trattare subito con risolutezza"
+  ],
+  [
+   "sul piede di guerra",
+   "piede",
+   "Sul ___ di guerra",
+   "Pronto a guerreggiare"
+  ],
+  [
+   "fare le feste",
+   "feste",
+   "Fare le ___",
+   "(di cane) muovere la coda per contentezza"
+  ],
+  [
+   "fare le spese",
+   "spese",
+   "Fare le ___",
+   "Subire le ripercussioni di qualcosa fatto in precedenza"
+  ],
+  [
+   "fare di ogni erba un fascio",
+   "fascio",
+   "Fare di ogni erba un ___",
+   "Mettere tutto assieme"
+  ],
+  [
+   "dare per buono",
+   "buono",
+   "Dare per ___",
+   "Approvare, particolarmente con acquiescenza, come accettabile"
+  ],
+  [
+   "fare sul serio",
+   "serio",
+   "Fare sul ___",
+   "Prendersi un impegno con fervore"
+  ],
+  [
+   "dare un'occhiata",
+   "occhiata",
+   "Dare un'___",
+   "(di sguardo) fermarsi di sfuggita"
+  ],
+  [
+   "dare la destra",
+   "destra",
+   "Dare la ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "alla fine",
+   "fine",
+   "Alla ___",
+   "Dopo parecchio tempo"
+  ],
+  [
+   "stare in guardia",
+   "guardia",
+   "Stare in ___",
+   "Avere un comportamento difensivo"
+  ],
+  [
+   "rimanere con un pugno di mosche",
+   "mosche",
+   "Rimanere con un pugno di ___",
+   "Rimanere senza alcunché"
+  ],
+  [
+   "mettersi il cuore in pace",
+   "pace",
+   "Mettersi il cuore in ___",
+   "Smettere di sperare"
+  ],
+  [
+   "essere in vena",
+   "vena",
+   "Essere in ___",
+   "Essere molto favorevole a fare qualcosa"
+  ],
+  [
+   "a tratti",
+   "tratti",
+   "A ___",
+   "Ogni tanto"
+  ],
+  [
+   "tenere il piede in due scarpe",
+   "piede",
+   "Tenere il ___ in due scarpe",
+   "Destreggiarsi tra due circostanze tentando di approfittare da tutte e due"
+  ],
+  [
+   "di gran lunga",
+   "lunga",
+   "Di gran ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "mani in alto",
+   "alto",
+   "Mani in ___",
+   "Ordine di sollevare le mani e arrendersi, gridato puntando un' arma"
+  ],
+  [
+   "con calma",
+   "calma",
+   "Con ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "parlare la stessa lingua",
+   "lingua",
+   "Parlare la stessa ___",
+   "Andare d'accordo al non plus ultra"
+  ],
+  [
+   "fuori posto",
+   "posto",
+   "Fuori ___",
+   "Avulso dal gruppo in cui si è"
+  ],
+  [
+   "d'ora in avanti",
+   "avanti",
+   "D'ora in ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in atto",
+   "atto",
+   "In ___",
+   "Che sta evolvendosi"
+  ],
+  [
+   "andare in bestia",
+   "bestia",
+   "Andare in ___",
+   "Infuriarsi violentemente"
+  ],
+  [
+   "alla mano",
+   "mano",
+   "Alla ___",
+   "(di qualcosa) che è a disposizione immediata di chi deve utilizzarla"
+  ],
+  [
+   "dare di matto",
+   "matto",
+   "Dare di ___",
+   "Esternare una furia priva di controllo"
+  ],
+  [
+   "fare il bis",
+   "bis",
+   "Fare il ___",
+   "Cantare, su invito degli spettatori, una canzone un'altra volta"
+  ],
+  [
+   "dare il cambio",
+   "cambio",
+   "Dare il ___",
+   "Sostituire qualcuno in un lavoro, in un incarico"
+  ],
+  [
+   "entrare in campo",
+   "campo",
+   "Entrare in ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "andare a ruota",
+   "ruota",
+   "Andare a ___",
+   "Conseguire un successo di poco inferiore a quello di un altro"
+  ],
+  [
+   "mettere la mano sul fuoco",
+   "fuoco",
+   "Mettere la mano sul ___",
+   "Dire con fermezza"
+  ],
+  [
+   "fare il broncio",
+   "broncio",
+   "Fare il ___",
+   "Essere incazzato"
+  ],
+  [
+   "mettere in piedi",
+   "piedi",
+   "Mettere in ___",
+   "Mettere a punto qualcosa"
+  ],
+  [
+   "più avanti",
+   "avanti",
+   "Più ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare la calza",
+   "calza",
+   "Fare la ___",
+   "Occuparsi solamente di lavori domestici di solito ritenute prettamente femminili"
+  ],
+  [
+   "in crisi",
+   "crisi",
+   "In ___",
+   "In difficoltà"
+  ],
+  [
+   "fare festa",
+   "festa",
+   "Fare ___",
+   "Ricevere qualcuno esprimendo allegria e benevolenza"
+  ],
+  [
+   "fare la cornice",
+   "cornice",
+   "Fare la ___",
+   "Inserire dettagli superflui"
+  ],
+  [
+   "rompere la testa",
+   "testa",
+   "Rompere la ___",
+   "Malmenare duramente"
+  ],
+  [
+   "perdere la lingua",
+   "lingua",
+   "Perdere la ___",
+   "Non essere in grado di pronunciare una parola"
+  ],
+  [
+   "acqua in bocca",
+   "bocca",
+   "Acqua in ___",
+   "Interiezione o incitamento a stare zitto su un determinato argomento"
+  ],
+  [
+   "passare per il buco della serratura",
+   "buco",
+   "Passare per il ___ della serratura",
+   "Passare a fatica una verifica"
+  ],
+  [
+   "andare a monte",
+   "monte",
+   "Andare a ___",
+   "(di piano)non avere successo"
+  ],
+  [
+   "avere le mani in pasta",
+   "pasta",
+   "Avere le mani in ___",
+   "Essere chiamato in causa in qualcosa"
+  ],
+  [
+   "in primo luogo",
+   "luogo",
+   "In primo ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "darsi da fare",
+   "darsi",
+   "___ da fare",
+   "Impegnarsi per conseguire qualcosa"
+  ],
+  [
+   "tutto d’un pezzo",
+   "pezzo",
+   "Tutto d’un ___",
+   "(di persona) eccessivamente inflessibile"
+  ],
+  [
+   "fare la faccia feroce",
+   "feroce",
+   "Fare la faccia ___",
+   "Mostrare cipiglio"
+  ],
+  [
+   "prendere il toro per le corna",
+   "corna",
+   "Prendere il toro per le ___",
+   "Fronteggiare decisamente una questione"
+  ],
+  [
+   "fare conto",
+   "conto",
+   "Fare ___",
+   "Fare affidamento"
+  ],
+  [
+   "a torto",
+   "torto",
+   "A ___",
+   "In modo o per motivo non giusto"
+  ],
+  [
+   "fare la ronda",
+   "ronda",
+   "Fare la ___",
+   "Fare un giro di ispezione effettuato da due o più soldati capitanati da un caporale o da un sottufficiale, con funzione di controllo"
+  ],
+  [
+   "passare il segno",
+   "segno",
+   "Passare il ___",
+   "Rendere eccessivo"
+  ],
+  [
+   "in bocca al lupo",
+   "lupo",
+   "In bocca al ___",
+   "Buona fortuna. Ammette un'eventuale risposta. Esempi comuni sono:"
+  ],
+  [
+   "per gradi",
+   "gradi",
+   "Per ___",
+   "In modo crescente"
+  ],
+  [
+   "passare a miglior vita",
+   "miglior",
+   "Passare a ___ vita",
+   "Passare dalla vita alla morte"
+  ],
+  [
+   "qualche volta",
+   "volta",
+   "Qualche ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare di stomaco",
+   "stomaco",
+   "Dare di ___",
+   "Emettere rapidamente cibo dalla bocca"
+  ],
+  [
+   "fare fortuna",
+   "fortuna",
+   "Fare ___",
+   "Farsi ricco"
+  ],
+  [
+   "mettere in campo",
+   "campo",
+   "Mettere in ___",
+   "Spiegare in ordine di battaglia o allineare i giocatori in una competizione sportiva"
+  ],
+  [
+   "sul far della sera",
+   "sera",
+   "Sul far della ___",
+   "Quando cala il sole"
+  ],
+  [
+   "mettersi a posto",
+   "posto",
+   "Mettersi a ___",
+   "Ottenere una condizione economica, professionale o sentimentale discreta"
+  ],
+  [
+   "di sasso",
+   "sasso",
+   "Di ___",
+   "Sbalordito per la meraviglia"
+  ],
+  [
+   "a stato solido",
+   "solido",
+   "A stato ___",
+   "Di dispositivo o circuito elettronico il cui funzionamento deriva dallo sfruttamento delle proprietà elettriche, meccaniche, ottiche e magnetiche dei semiconduttori"
+  ],
+  [
+   "fare atto di presenza",
+   "atto",
+   "Fare ___ di presenza",
+   "Partecipare ad un raduno temporaneamente, per poco tempo o senza esserne coinvolto"
+  ],
+  [
+   "in riposo",
+   "riposo",
+   "In ___",
+   "Coricato"
+  ],
+  [
+   "fare i bagagli",
+   "bagagli",
+   "Fare i ___",
+   "Andare via"
+  ],
+  [
+   "a buon mercato",
+   "mercato",
+   "A buon ___",
+   "Che ha un prezzo basso"
+  ],
+  [
+   "a fatica",
+   "fatica",
+   "A ___",
+   "Con sforzo"
+  ],
+  [
+   "atteso che",
+   "atteso",
+   "___ che",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a ruota",
+   "ruota",
+   "A ___",
+   "A pochissima distanza"
+  ],
+  [
+   "fare sesso",
+   "sesso",
+   "Fare ___",
+   "Fare l'amore"
+  ],
+  [
+   "fare le valigie",
+   "valigie",
+   "Fare le ___",
+   "Partire"
+  ],
+  [
+   "andare in rovina",
+   "rovina",
+   "Andare in ___",
+   "(di qualcuno) affrontare tracollo finanziario"
+  ],
+  [
+   "con cognizione di causa",
+   "causa",
+   "Con cognizione di ___",
+   "Con accurata analisi di tutti i componenti"
+  ],
+  [
+   "partire con il piede sbagliato",
+   "piede",
+   "Partire con il ___ sbagliato",
+   "Iniziare un'opera in modo non confacente"
+  ],
+  [
+   "a bella posta",
+   "posta",
+   "A bella ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "entrare in ballo",
+   "ballo",
+   "Entrare in ___",
+   "(di qualcosa) avere importanza in una circostanza"
+  ],
+  [
+   "fare le ore piccole",
+   "piccole",
+   "Fare le ore ___",
+   "Stare desti fino a tarda notte"
+  ],
+  [
+   "da cavallo",
+   "cavallo",
+   "Da ___",
+   "Di medicinale preso in grande quantità"
+  ],
+  [
+   "a fronte l'un dell'altro",
+   "dell",
+   "A fronte l'un ___'altro",
+   "Affrontato"
+  ],
+  [
+   "passare di moda",
+   "moda",
+   "Passare di ___",
+   "Non seguire i canoni estetici del momento"
+  ],
+  [
+   "di poche parole",
+   "poche",
+   "Di ___ parole",
+   "(di persona) che è taciturno"
+  ],
+  [
+   "fare pace",
+   "pace",
+   "Fare ___",
+   "Mettersi d' accordo"
+  ],
+  [
+   "mettere in scena",
+   "scena",
+   "Mettere in ___",
+   "Allestire una rappresentazione teatrale"
+  ],
+  [
+   "mandare a quel paese",
+   "paese",
+   "Mandare a quel ___",
+   "Liberarsi di qualcuno in modo spiccio, senza rispetto"
+  ],
+  [
+   "di riflesso",
+   "riflesso",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "più tardi",
+   "tardi",
+   "Più ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare da pensare",
+   "pensare",
+   "Dare da ___",
+   "Far ragionare"
+  ],
+  [
+   "fare il trenino",
+   "trenino",
+   "Fare il ___",
+   "Disporsi in fila con le braccia sui fianchi o sulle spalle di chi ci precede percorrendo al ritmo della musica la pista da ballo a mo' di serpente"
+  ],
+  [
+   "mangiare il pane a tradimento",
+   "pane",
+   "Mangiare il ___ a tradimento",
+   "Vivere alle spalle di qualcuno"
+  ],
+  [
+   "venire su",
+   "venire",
+   "___ su",
+   "Spingersi in alto dove si trova o sta andando qualcuno"
+  ],
+  [
+   "dare la carica",
+   "carica",
+   "Dare la ___",
+   "Infondere forza a chi è spossato"
+  ],
+  [
+   "prendere il largo",
+   "largo",
+   "Prendere il ___",
+   "(di natante) andare lontano dal litorale"
+  ],
+  [
+   "andare sotto",
+   "sotto",
+   "Andare ___",
+   "(di individuo) gettarsi sott’acqua"
+  ],
+  [
+   "mettere al mondo",
+   "mondo",
+   "Mettere al ___",
+   "Far nascere"
+  ],
+  [
+   "fare una croce sopra",
+   "croce",
+   "Fare una ___ sopra",
+   "Abbandonare del tutto"
+  ],
+  [
+   "ogni tanto",
+   "tanto",
+   "Ogni ___",
+   "Ad intervalli di tempo non regolari"
+  ],
+  [
+   "essere sulla buona strada",
+   "strada",
+   "Essere sulla buona ___",
+   "Comportarsi correttamente"
+  ],
+  [
+   "fare luce",
+   "luce",
+   "Fare ___",
+   "Rendere spendente"
+  ],
+  [
+   "dare il buon esempio",
+   "esempio",
+   "Dare il buon ___",
+   "Comportarsi come si deve ed essere guida per gli altri"
+  ],
+  [
+   "prendere a calci",
+   "calci",
+   "Prendere a ___",
+   "Comportarsi male con qualcuno, in modo particolare indirizzandoglisi con ingiurie"
+  ],
+  [
+   "mettere su casa",
+   "casa",
+   "Mettere su ___",
+   "Andare ad abitare fuori dalla famiglia da cui si proviene"
+  ],
+  [
+   "a tutta velocità",
+   "velocita",
+   "A tutta ___",
+   "Molto velocemente"
+  ],
+  [
+   "a pelo",
+   "pelo",
+   "A ___",
+   "Privo di sella"
+  ],
+  [
+   "l’un l’altro",
+   "altro",
+   "L’un l’___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "abbassare la testa",
+   "testa",
+   "Abbassare la ___",
+   "Obbedire ad una volontà superiore"
+  ],
+  [
+   "avere la pelle dura",
+   "pelle",
+   "Avere la ___ dura",
+   "Essere incrollabile di fronte alle difficoltà"
+  ],
+  [
+   "in potenza",
+   "potenza",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "mettere in guardia",
+   "guardia",
+   "Mettere in ___",
+   "Avvisare di un circostanza sfavorevole"
+  ],
+  [
+   "andare avanti",
+   "avanti",
+   "Andare ___",
+   "Entrare nello spazio nemico per occuparlo"
+  ],
+  [
+   "parlare come un libro stampato",
+   "stampato",
+   "Parlare come un libro ___",
+   "Parlare con un lessico molto accurato"
+  ],
+  [
+   "mandare a mente",
+   "mente",
+   "Mandare a ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare la corda",
+   "corda",
+   "Dare la ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare chiaro",
+   "chiaro",
+   "Fare ___",
+   "Albeggiare"
+  ],
+  [
+   "sotto una campana di vetro",
+   "campana",
+   "Sotto una ___ di vetro",
+   "In modo troppo tutelato"
+  ],
+  [
+   "di scatto",
+   "scatto",
+   "Di ___",
+   "A bruciapelo"
+  ],
+  [
+   "fare mattina",
+   "mattina",
+   "Fare ___",
+   "Rimanere desti fino all’alba"
+  ],
+  [
+   "fare buon sangue",
+   "sangue",
+   "Fare buon ___",
+   "Rendere più vigoroso"
+  ],
+  [
+   "vedere le stelle",
+   "stelle",
+   "Vedere le ___",
+   "Avere un dolore lancinante"
+  ],
+  [
+   "in sospeso",
+   "sospeso",
+   "In ___",
+   "In corso di definizione"
+  ],
+  [
+   "trattare a pesci in faccia",
+   "pesci",
+   "Trattare a ___ in faccia",
+   "Comportarsi malissimo con qualcuno"
+  ],
+  [
+   "fare colpo",
+   "colpo",
+   "Fare ___",
+   "Provocare una piacevole stupore"
+  ],
+  [
+   "dare un calcio",
+   "calcio",
+   "Dare un ___",
+   "Lasciarsi sfuggire per inettitudine"
+  ],
+  [
+   "avere la battuta pronta",
+   "battuta",
+   "Avere la ___ pronta",
+   "Essere in grado di replicare immediatamente e con vigore, o in modo divertente"
+  ],
+  [
+   "andare a rotoli",
+   "rotoli",
+   "Andare a ___",
+   "Andare in sfacelo"
+  ],
+  [
+   "a conti fatti",
+   "conti",
+   "A ___ fatti",
+   "Considerando tutti i fatti accaduti"
+  ],
+  [
+   "di botto",
+   "botto",
+   "Di ___",
+   "In modo inaspettato"
+  ],
+  [
+   "andare in cenere",
+   "cenere",
+   "Andare in ___",
+   "(di edificio) essere demolito dalle fiamme"
+  ],
+  [
+   "avere una spina nel cuore",
+   "spina",
+   "Avere una ___ nel cuore",
+   "Avere un dispiacere"
+  ],
+  [
+   "fare presa",
+   "presa",
+   "Fare ___",
+   "Indurire e stare incollato"
+  ],
+  [
+   "venire fuori",
+   "fuori",
+   "Venire ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in rovina",
+   "rovina",
+   "In ___",
+   "Fatiscente"
+  ],
+  [
+   "mettersi a letto",
+   "letto",
+   "Mettersi a ___",
+   "Coricarsi particolarmente perché si ha la febbre"
+  ],
+  [
+   "andare a picco",
+   "picco",
+   "Andare a ___",
+   "Andare a fondo"
+  ],
+  [
+   "in alto mare",
+   "mare",
+   "In alto ___",
+   "Distante dalla dalla soluzione di una questione"
+  ],
+  [
+   "passare in razza",
+   "razza",
+   "Passare in ___",
+   "Impiegare un cane o un cavallo per la procreazione quando ha finito di gareggiare"
+  ],
+  [
+   "mettere in dubbio",
+   "dubbio",
+   "Mettere in ___",
+   "Esaminare con una condotta diffidente"
+  ],
+  [
+   "fare le corna",
+   "corna",
+   "Fare le ___",
+   "Fare all'amore con un partner diverso da quello abituale"
+  ],
+  [
+   "testa di turco",
+   "turco",
+   "Testa di ___",
+   "(nelle fiere) pupazzo utilizzato come bersaglio"
+  ],
+  [
+   "lavare il capo",
+   "capo",
+   "Lavare il ___",
+   "Biasimare duramente"
+  ],
+  [
+   "mandare a fondo",
+   "fondo",
+   "Mandare a ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare il callo",
+   "callo",
+   "Fare il ___",
+   "Assuefarsi a qualcosa, in particolar modo dannoso"
+  ],
+  [
+   "mettere la corda al collo",
+   "corda",
+   "Mettere la ___ al collo",
+   "Stabilire patti insopportabili"
+  ],
+  [
+   "in ultima analisi",
+   "analisi",
+   "In ultima ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "menare per il naso",
+   "naso",
+   "Menare per il ___",
+   "Convincere qualcuno a credere qualcosa di ingannevole"
+  ],
+  [
+   "fuori mano",
+   "mano",
+   "Fuori ___",
+   "Lontano"
+  ],
+  [
+   "fare a cazzotti",
+   "cazzotti",
+   "Fare a ___",
+   "(di colori, abiti) non essere adatto"
+  ],
+  [
+   "parlare al muro",
+   "muro",
+   "Parlare al ___",
+   "Dare suggerimenti a chi li vuole mettere in pratica"
+  ],
+  [
+   "prendere con le molle",
+   "molle",
+   "Prendere con le ___",
+   "Maneggiare con debita precauzione"
+  ],
+  [
+   "poco fa",
+   "poco",
+   "___ fa",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare nero",
+   "nero",
+   "Fare ___",
+   "Percuotere qualcuno in modo selvaggio"
+  ],
+  [
+   "a tutto spiano",
+   "spiano",
+   "A tutto ___",
+   "Il più forte possibile"
+  ],
+  [
+   "andare a bottega",
+   "bottega",
+   "Andare a ___",
+   "(di giovane) andare ad imparare un lavoro presso un artigiano"
+  ],
+  [
+   "fare notizia",
+   "notizia",
+   "Fare ___",
+   "Provocare impressione"
+  ],
+  [
+   "pancia a terra",
+   "terra",
+   "Pancia a ___",
+   "Molto celermente"
+  ],
+  [
+   "in origine",
+   "origine",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare fronte",
+   "fronte",
+   "Fare ___",
+   "Affrontare una situazione disagevole"
+  ],
+  [
+   "al presente",
+   "presente",
+   "Al ___",
+   "In questo istante"
+  ],
+  [
+   "passare alla storia",
+   "storia",
+   "Passare alla ___",
+   "Di avvenimento o individuo la cui notorietà continuerà per tanto tempo"
+  ],
+  [
+   "mettere il becco",
+   "becco",
+   "Mettere il ___",
+   "Immischiatsi in azioni o discorsi di altri"
+  ],
+  [
+   "tenere il piede in due staffe",
+   "staffe",
+   "Tenere il piede in due ___",
+   "Destreggiarsi tra due circostanze tentando di approfittare da tutte e due"
+  ],
+  [
+   "dare le spalle",
+   "spalle",
+   "Dare le ___",
+   "Mostrare la schiena a qualcuno"
+  ],
+  [
+   "venire via",
+   "via",
+   "Venire ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a campana",
+   "campana",
+   "A ___",
+   "(di gonna o pantalone) che si amplia verso il basso"
+  ],
+  [
+   "passare la misura",
+   "misura",
+   "Passare la ___",
+   "Rendere eccessivo"
+  ],
+  [
+   "a occhi chiusi",
+   "chiusi",
+   "A occhi ___",
+   "Senza alcuna tergiversazione"
+  ],
+  [
+   "mettere alla porta",
+   "porta",
+   "Mettere alla ___",
+   "Allontanare con risolutezza"
+  ],
+  [
+   "fare commercio del proprio corpo",
+   "corpo",
+   "Fare commercio del proprio ___",
+   "Prostituirsi"
+  ],
+  [
+   "passare in esame",
+   "esame",
+   "Passare in ___",
+   "Vagliare con cura"
+  ],
+  [
+   "non avere peli sulla lingua",
+   "peli",
+   "Non avere ___ sulla lingua",
+   "Aprir bocca con una franchezza che sfiora la spietatezza"
+  ],
+  [
+   "entrare in carica",
+   "carica",
+   "Entrare in ___",
+   "Iniziare ad esercitare le proprie funzioni"
+  ],
+  [
+   "parlare al vento",
+   "vento",
+   "Parlare al ___",
+   "Parlare inutilmente"
+  ],
+  [
+   "andare a parare",
+   "parare",
+   "Andare a ___",
+   "Andare verso una direzione"
+  ],
+  [
+   "entrare in argomento",
+   "entrare",
+   "___ in argomento",
+   "Portare all'attenzione di qualcosa nel corso di una discussione"
+  ],
+  [
+   "mettere in mostra",
+   "mostra",
+   "Mettere in ___",
+   "Far vedere in una fiera"
+  ],
+  [
+   "tenere a distanza",
+   "distanza",
+   "Tenere a ___",
+   "Precludere a qualcuno la possibilità di iniziare una relazione personale o cordiale"
+  ],
+  [
+   "passare sopra il cadavere",
+   "cadavere",
+   "Passare sopra il ___",
+   "Essere pronto a fare qualunque cosa di esecrabile"
+  ],
+  [
+   "in sostanza",
+   "sostanza",
+   "In ___",
+   "In conclusione"
+  ],
+  [
+   "di conserva",
+   "conserva",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "avere in animo",
+   "animo",
+   "Avere in ___",
+   "Proporsi decisamente"
+  ],
+  [
+   "fare la bella statuina",
+   "statuina",
+   "Fare la bella ___",
+   "Stare muto in un ambiente in cui non ci si trova"
+  ],
+  [
+   "contento come una Pasqua",
+   "contento",
+   "___ come una Pasqua",
+   "Molto soddisfatto"
+  ],
+  [
+   "in coro",
+   "coro",
+   "In ___",
+   "Con canto o voce in accordo"
+  ],
+  [
+   "dare in custodia",
+   "custodia",
+   "Dare in ___",
+   "Incaricare qualcuno di prendersi cura di un familiare o di un oggetto di valore"
+  ],
+  [
+   "mettere in atto",
+   "atto",
+   "Mettere in ___",
+   "Mettere in esecuzione"
+  ],
+  [
+   "fare cambio",
+   "cambio",
+   "Fare ___",
+   "Scambiare un oggetto con un altro"
+  ],
+  [
+   "di cattivo gusto",
+   "gusto",
+   "Di cattivo ___",
+   "Non elegante"
+  ],
+  [
+   "fare buon viso a cattivo gioco",
+   "viso",
+   "Fare buon ___ a cattivo gioco",
+   "Mostrare indifferenza di fronte ad un insuccesso"
+  ],
+  [
+   "andare in collera",
+   "collera",
+   "Andare in ___",
+   "Adirarsi violentemente"
+  ],
+  [
+   "al massimo",
+   "massimo",
+   "Al ___",
+   "Nel caso meno opportuno"
+  ],
+  [
+   "fare gli occhi dolci",
+   "dolci",
+   "Fare gli occhi ___",
+   "Volgere gli occhi verso qualcuno per farlo innamorare"
+  ],
+  [
+   "tra l'incudine e il martello",
+   "incudine",
+   "Tra l'___ e il martello",
+   "Tra due forze egualmente avverse e quindi senza via d'uscita"
+  ],
+  [
+   "in attivo",
+   "attivo",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare presente",
+   "presente",
+   "Fare ___",
+   "Determinare con precisione"
+  ],
+  [
+   "fare lezione",
+   "lezione",
+   "Fare ___",
+   "Rendere comprensibile in teoria o in pratica un insegnamento"
+  ],
+  [
+   "voler bene",
+   "bene",
+   "Voler ___",
+   "Provare affetto per"
+  ],
+  [
+   "prendere il velo",
+   "velo",
+   "Prendere il ___",
+   "(di religiosa) pronunciare i voti ed entrare in una congregazione"
+  ],
+  [
+   "vivere nel mondo dei sogni",
+   "sogni",
+   "Vivere nel mondo dei ___",
+   "Non avere il senso della realtà"
+  ],
+  [
+   "scaldare il posto",
+   "scaldare",
+   "___ il posto",
+   "Essere al lavoro o scuola, senza essere coinvolto e senza alcuna curiosità"
+  ],
+  [
+   "mettere a nudo",
+   "nudo",
+   "Mettere a ___",
+   "Rivelare senza remore o inganni"
+  ],
+  [
+   "di rado",
+   "rado",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "al verde",
+   "verde",
+   "Al ___",
+   "Privo di denaro"
+  ],
+  [
+   "mettere su",
+   "mettere",
+   "___ su",
+   "Preparare quanto è utile per il successo di qualcosa"
+  ],
+  [
+   "fare le lastre",
+   "lastre",
+   "Fare le ___",
+   "Fotografare una parte interna del corpo"
+  ],
+  [
+   "dare il cattivo esempio",
+   "cattivo",
+   "Dare il ___ esempio",
+   "Agire scorrettamente male in modo da incitare anche gli altri a fare la stessa cosa"
+  ],
+  [
+   "fare finta",
+   "finta",
+   "Fare ___",
+   "Far credere ciò che non é vero"
+  ],
+  [
+   "andare in briciole",
+   "briciole",
+   "Andare in ___",
+   "Spezzarsi in piccolissimi frammenti"
+  ],
+  [
+   "mettere su famiglia",
+   "famiglia",
+   "Mettere su ___",
+   "Unirsi in matrimonio"
+  ],
+  [
+   "dare vita",
+   "vita",
+   "Dare ___",
+   "Generare qualcosa di totalmente nuovo"
+  ],
+  [
+   "a viso aperto",
+   "viso",
+   "A ___ aperto",
+   "Con forza d’animo"
+  ],
+  [
+   "passare a fil di spada",
+   "fil",
+   "Passare a ___ di spada",
+   "Ammazzare con la spada"
+  ],
+  [
+   "a piene mani",
+   "piene",
+   "A ___ mani",
+   "Con dovizia"
+  ],
+  [
+   "fino al collo",
+   "collo",
+   "Fino al ___",
+   "Del tutto, con attinenza a circostanze piene di pericoli"
+  ],
+  [
+   "a dir poco",
+   "dir",
+   "A ___ poco",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "di rilievo",
+   "rilievo",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare carriera",
+   "carriera",
+   "Fare ___",
+   "Progredire di grado nella propria occupazione"
+  ],
+  [
+   "venire a patti",
+   "patti",
+   "Venire a ___",
+   "Fare un compromesso"
+  ],
+  [
+   "mandare a memoria",
+   "memoria",
+   "Mandare a ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "avere le ali ai piedi",
+   "ali",
+   "Avere le ___ ai piedi",
+   "Procedere in modo molto veloce"
+  ],
+  [
+   "di traverso",
+   "traverso",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "prendere un granchio",
+   "granchio",
+   "Prendere un ___",
+   "Ingannarsi nel vagliare o nell'esprimere giudizio"
+  ],
+  [
+   "dare in pasto",
+   "pasto",
+   "Dare in ___",
+   "Diffondere un comunicato per appagare il desiderio di sapere di chi legge"
+  ],
+  [
+   "mettere le mani addosso",
+   "addosso",
+   "Mettere le mani ___",
+   "Colpire con violenza"
+  ],
+  [
+   "a titolo personale",
+   "titolo",
+   "A ___ personale",
+   "Corrispondentemente ad un ben identificato individuo"
+  ],
+  [
+   "a pieno titolo",
+   "titolo",
+   "A pieno ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "avere voce in capitolo",
+   "capitolo",
+   "Avere voce in ___",
+   "Avere la possibilità da parte di un soggetto, di poter esprimere la propria opinione o esigenza in un ambito o di poterlo influenzare."
+  ],
+  [
+   "a occhio nudo",
+   "nudo",
+   "A occhio ___",
+   "Privo di occhiali o di binocolo"
+  ],
+  [
+   "avere un piede nella fossa",
+   "fossa",
+   "Avere un piede nella ___",
+   "Esser in procinto di morire"
+  ],
+  [
+   "fare uso",
+   "uso",
+   "Fare ___",
+   "Servirsi di qualcosa, in modo particolare per scopi ben definiti"
+  ],
+  [
+   "a stento",
+   "stento",
+   "A ___",
+   "Con sforzo"
+  ],
+  [
+   "mettere in condizione",
+   "mettere",
+   "___ in condizione",
+   "Concedere un'occasione"
+  ],
+  [
+   "passare in rivista",
+   "rivista",
+   "Passare in ___",
+   "Vagliare con cura"
+  ],
+  [
+   "fare le fusa",
+   "fusa",
+   "Fare le ___",
+   "Rumoreggiare di un gatto prodotto dalla respirazione, in circostanze particolari, evidenziando in questo modo il suo star bene"
+  ],
+  [
+   "avere in serbo",
+   "serbo",
+   "Avere in ___",
+   "Porre da parte"
+  ],
+  [
+   "fare un buco nell'acqua",
+   "nell",
+   "Fare un buco ___'acqua",
+   "Non conseguire ciò a cui si aspirava"
+  ],
+  [
+   "né carne né pesce",
+   "pesce",
+   "Né carne né ___",
+   "(di oggetto o persona) che non ha una precisa identità"
+  ],
+  [
+   "a fuoco lento",
+   "lento",
+   "A fuoco ___",
+   "Con la fiamma bassa"
+  ],
+  [
+   "dire peste e corna",
+   "corna",
+   "Dire peste e ___",
+   "Parlare di qualcuno con astio e diffamazione"
+  ],
+  [
+   "fare fede",
+   "fede",
+   "Fare ___",
+   "Rappresentare il punto di riferimento essenziale"
+  ],
+  [
+   "in cantiere",
+   "cantiere",
+   "In ___",
+   "Che non è stato a tutt'oggi finito"
+  ],
+  [
+   "andare in malora",
+   "malora",
+   "Andare in ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare buio",
+   "buio",
+   "Fare ___",
+   "Fare notte"
+  ],
+  [
+   "a fiocchi",
+   "fiocchi",
+   "A ___",
+   "Sfioccato"
+  ],
+  [
+   "mandare al diavolo",
+   "diavolo",
+   "Mandare al ___",
+   "Liberarsi di qualcuno in modo spiccio, senza rispetto"
+  ],
+  [
+   "fare castelli in aria",
+   "castelli",
+   "Fare ___ in aria",
+   "Immaginare qualcosa di irrealizzabile"
+  ],
+  [
+   "reggere il sacco",
+   "sacco",
+   "Reggere il ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "mettere nel sacco",
+   "sacco",
+   "Mettere nel ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "tutt’a un tratto",
+   "tratto",
+   "Tutt’a un ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "mettere in croce",
+   "croce",
+   "Mettere in ___",
+   "Affliggere spiritualmente"
+  ],
+  [
+   "mordere la strada",
+   "strada",
+   "Mordere la ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare lo struzzo",
+   "struzzo",
+   "Fare lo ___",
+   "Fingere di non vedere questioni spinose per non tentare di risolverle"
+  ],
+  [
+   "rendere onore al vero",
+   "onore",
+   "Rendere ___ al vero",
+   "Affermare il vero senza timore"
+  ],
+  [
+   "fare vento",
+   "vento",
+   "Fare ___",
+   "Spostare l'aria davanti alla faccia di qualcuno per refrigerarlo o rendergli più facile la respirazione"
+  ],
+  [
+   "piegare il capo",
+   "capo",
+   "Piegare il ___",
+   "Ottemperare passivamente ad un comando"
+  ],
+  [
+   "a quattro zampe",
+   "zampe",
+   "A quattro ___",
+   "Con le ginocchia e le mani stese a terra"
+  ],
+  [
+   "in un batter d'occhio",
+   "batter",
+   "In un ___ d'occhio",
+   "Molto velocemente"
+  ],
+  [
+   "dare modo",
+   "modo",
+   "Dare ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "perdere la bussola",
+   "bussola",
+   "Perdere la ___",
+   "Essere infuriato da non contenersi"
+  ],
+  [
+   "al minimo",
+   "minimo",
+   "Al ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "abbassare la guardia",
+   "guardia",
+   "Abbassare la ___",
+   "Scoprirsi ai colpi dell' avversario"
+  ],
+  [
+   "prendere moglie",
+   "moglie",
+   "Prendere ___",
+   "Unirsi in matrimonio"
+  ],
+  [
+   "mettere a frutto",
+   "frutto",
+   "Mettere a ___",
+   "Far rendere"
+  ],
+  [
+   "andare oltre",
+   "oltre",
+   "Andare ___",
+   "Avere una prospettiva più ampia di quello solita"
+  ],
+  [
+   "tirare in ballo",
+   "ballo",
+   "Tirare in ___",
+   "Coinvolgere qualcuno in qualcosa"
+  ],
+  [
+   "rientrare in gioco",
+   "gioco",
+   "Rientrare in ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a scatti",
+   "scatti",
+   "A ___",
+   "Con movimenti improvvisi"
+  ],
+  [
+   "tra l'altro",
+   "altro",
+   "Tra l'___",
+   "Inoltre, oltretutto"
+  ],
+  [
+   "timorato di Dio",
+   "timorato",
+   "___ di Dio",
+   "Che venera Dio e ha paura di ingiuriarlo e pertanto si sottomette al suo volere"
+  ],
+  [
+   "guardare di sfuggita",
+   "sfuggita",
+   "Guardare di ___",
+   "Guardare in modo da passare inosservato"
+  ],
+  [
+   "mettere in piazza",
+   "piazza",
+   "Mettere in ___",
+   "Far conoscere a tutti"
+  ],
+  [
+   "a ufo",
+   "ufo",
+   "A ___",
+   "Senza pagare"
+  ],
+  [
+   "a vista d’occhio",
+   "occhio",
+   "A vista d’___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "rompere il ghiaccio",
+   "ghiaccio",
+   "Rompere il ___",
+   "Iniziare una relazione sociale tra persone od organizzazioni, rompendo la timidezza iniziale"
+  ],
+  [
+   "vedere come fumo negli occhi",
+   "fumo",
+   "Vedere come ___ negli occhi",
+   "Avere un 'insopportabile ostilità"
+  ],
+  [
+   "all'acqua di rose",
+   "rose",
+   "All'acqua di ___",
+   "In modo poco approfondito"
+  ],
+  [
+   "fare mostra",
+   "mostra",
+   "Fare ___",
+   "Esporre bene"
+  ],
+  [
+   "venire meno",
+   "meno",
+   "Venire ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "andare a zonzo",
+   "zonzo",
+   "Andare a ___",
+   "Andare in giro senza una meta precisa"
+  ],
+  [
+   "dare gli otto giorni",
+   "otto",
+   "Dare gli ___ giorni",
+   "Interrompere il rapporto di lavoro"
+  ],
+  [
+   "aprire gli occhi",
+   "occhi",
+   "Aprire gli ___",
+   "Smettere di dormire"
+  ],
+  [
+   "battere le mani",
+   "mani",
+   "Battere le ___",
+   "Sbattere una mano sopra l'altra in segno di approvazione"
+  ],
+  [
+   "di vecchio stampo",
+   "stampo",
+   "Di vecchio ___",
+   "Vincolato al tempo andato"
+  ],
+  [
+   "mettere il laccio al collo",
+   "laccio",
+   "Mettere il ___ al collo",
+   "Stabilire patti insopportabili"
+  ],
+  [
+   "da infarto",
+   "infarto",
+   "Da ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare atto",
+   "atto",
+   "Fare ___",
+   "Abbozzare un'azione"
+  ],
+  [
+   "andare all’altro mondo",
+   "all",
+   "Andare ___’altro mondo",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "niente affatto",
+   "affatto",
+   "Niente ___",
+   "No nel modo più categorico"
+  ],
+  [
+   "in armonia",
+   "armonia",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "passare un brutto quarto d’ora",
+   "quarto",
+   "Passare un brutto ___ d’ora",
+   "Dover fronteggiare una circostanza molto difficile"
+  ],
+  [
+   "andare in tilt",
+   "tilt",
+   "Andare in ___",
+   "Andare in confusione"
+  ],
+  [
+   "buttare a mare",
+   "mare",
+   "Buttare a ___",
+   "Sbarazzarsi di qualcosa o qualcuno"
+  ],
+  [
+   "passare al nemico",
+   "nemico",
+   "Passare al ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "di stucco",
+   "stucco",
+   "Di ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare amicizia",
+   "amicizia",
+   "Fare ___",
+   "Riuscire a farsi amico"
+  ],
+  [
+   "chiudere gli occhi",
+   "occhi",
+   "Chiudere gli ___",
+   "Cessare di vivere tranquillamente"
+  ],
+  [
+   "mettere al muro",
+   "muro",
+   "Mettere al ___",
+   "Ammazzare tramite fucilazione"
+  ],
+  [
+   "andare addosso",
+   "addosso",
+   "Andare ___",
+   "Attaccare con violenza"
+  ],
+  [
+   "in eccesso",
+   "eccesso",
+   "In ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare gola",
+   "gola",
+   "Fare ___",
+   "Rendere goloso"
+  ],
+  [
+   "portare via",
+   "via",
+   "Portare ___",
+   "Allontanare da un locale"
+  ],
+  [
+   "fare uno squillo",
+   "squillo",
+   "Fare uno ___",
+   "Parlare con il telefono"
+  ],
+  [
+   "eccetto se",
+   "eccetto",
+   "___ se",
+   "Tranne"
+  ],
+  [
+   "a ruota libera",
+   "ruota",
+   "A ___ libera",
+   "Senza utilizzare i freni"
+  ],
+  [
+   "divorare con gli occhi",
+   "occhi",
+   "Divorare con gli ___",
+   "Guardare con concentrazione e desiderio"
+  ],
+  [
+   "passare sul corpo",
+   "corpo",
+   "Passare sul ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare i botti",
+   "botti",
+   "Fare i ___",
+   "Effettuare un azione insigne"
+  ],
+  [
+   "in aggiunta",
+   "aggiunta",
+   "In ___",
+   "In modo maggiore riguardo ad una previsione"
+  ],
+  [
+   "fare causa comune",
+   "comune",
+   "Fare causa ___",
+   "Accordarsi per ottenere un risultato"
+  ],
+  [
+   "a pari merito",
+   "pari",
+   "A ___ merito",
+   "Con identico punteggio"
+  ],
+  [
+   "mettere in commercio",
+   "mettere",
+   "___ in commercio",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "mandare in fumo",
+   "fumo",
+   "Mandare in ___",
+   "Non riuscire in un proposito"
+  ],
+  [
+   "avere le mani legate",
+   "legate",
+   "Avere le mani ___",
+   "Essere impedito nel fare qualcosa"
+  ],
+  [
+   "fare mente locale",
+   "locale",
+   "Fare mente ___",
+   "Focalizzare l'attenzione per tentare di tenere a mente o di di rimettere in ordine le idee concernenti un tema ben definito"
+  ],
+  [
+   "di vaglia",
+   "vaglia",
+   "Di ___",
+   "(di individuo) di specifica esperienza e abilità"
+  ],
+  [
+   "per l’appunto",
+   "appunto",
+   "Per l’___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare comodo",
+   "comodo",
+   "Fare ___",
+   "Essere vantaggioso"
+  ],
+  [
+   "a tau",
+   "tau",
+   "A ___",
+   "Ramponato: detto di una pezza in cui uno dei lati presenta delle piccole figure a forma di T rivolte verso l'alto"
+  ],
+  [
+   "fare le veci",
+   "veci",
+   "Fare le ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "passare di cottura",
+   "cottura",
+   "Passare di ___",
+   "Cuocere per un tempo eccessivo"
+  ],
+  [
+   "allo stato libero",
+   "libero",
+   "Allo stato ___",
+   "Di atomo, gruppo atomico o particella subatomica che esiste in forma non unita con altre strutture microscopiche"
+  ],
+  [
+   "tagliare la corda",
+   "corda",
+   "Tagliare la ___",
+   "Andare via anzitempo, in modo particolare per evitare un'incombenza spiacevole"
+  ],
+  [
+   "tirare un sospiro di sollievo",
+   "sospiro",
+   "Tirare un ___ di sollievo",
+   "Essere sollevati da un pericolo scampato"
+  ],
+  [
+   "per quanto concerne",
+   "concerne",
+   "Per quanto ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "entrare in confidenza",
+   "entrare",
+   "___ in confidenza",
+   "Divenire amico strettissimo di qualcuno"
+  ],
+  [
+   "fare di necessità virtù",
+   "virtu",
+   "Fare di necessità ___",
+   "Abituarsi ad una circostanza sfavorevole conseguendo in ogni caso un vantaggio"
+  ],
+  [
+   "fare epoca",
+   "epoca",
+   "Fare ___",
+   "Avere una tale fama da divenire simbolo di un preciso momento storico"
+  ],
+  [
+   "mettere in disordine",
+   "mettere",
+   "___ in disordine",
+   "Scompigliare qualcosa"
+  ],
+  [
+   "stare dietro",
+   "dietro",
+   "Stare ___",
+   "Rivolgere cortesie a qualcuno per ottenerne benefici amorosi"
+  ],
+  [
+   "fare bella figura",
+   "figura",
+   "Fare bella ___",
+   "Farsi giudicare favorevolmente"
+  ],
+  [
+   "accusare il colpo",
+   "colpo",
+   "Accusare il ___",
+   "Soffrire degli effetti di una botta"
+  ],
+  [
+   "a insaputa",
+   "insaputa",
+   "A ___",
+   "In maniera nascosta"
+  ],
+  [
+   "spaccare il minuto",
+   "minuto",
+   "Spaccare il ___",
+   "Essere molto tempestivo"
+  ],
+  [
+   "mandare in onda",
+   "onda",
+   "Mandare in ___",
+   "Diffondere per radio o per televisione"
+  ],
+  [
+   "prendere marito",
+   "marito",
+   "Prendere ___",
+   "Unirsi in matrimonio"
+  ],
+  [
+   "fare buon viso a cattiva sorte",
+   "sorte",
+   "Fare buon viso a cattiva ___",
+   "Mostrare indifferenza di fronte ad un insuccesso"
+  ],
+  [
+   "in un batter d' ali",
+   "batter",
+   "In un ___ d' ali",
+   "In un attimo"
+  ],
+  [
+   "in sbarra",
+   "sbarra",
+   "In ___",
+   "Messo obliquamente da sinistra a destra"
+  ],
+  [
+   "oltre modo",
+   "modo",
+   "Oltre ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "in bolletta",
+   "bolletta",
+   "In ___",
+   "Privo di denaro"
+  ],
+  [
+   "dare a intendere",
+   "dare",
+   "___ a intendere",
+   "Far ritenere vera una menzogna"
+  ],
+  [
+   "voltare le spalle alla fortuna",
+   "spalle",
+   "Voltare le ___ alla fortuna",
+   "Non essere in grado di trarre profitto da una circostanza propizia"
+  ],
+  [
+   "fare l'occhio",
+   "occhio",
+   "Fare l'___",
+   "Diventare esperto nel giudicare con avvedutezza"
+  ],
+  [
+   "mettere al corrente",
+   "corrente",
+   "Mettere al ___",
+   "Dare informazioni"
+  ],
+  [
+   "tenere a freno",
+   "freno",
+   "Tenere a ___",
+   "Proporsi di tenere dentro di sé il proprio pensiero"
+  ],
+  [
+   "darla a bere",
+   "bere",
+   "Darla a ___",
+   "Far reputare come veritiera una menzogna"
+  ],
+  [
+   "fare dello spirito",
+   "spirito",
+   "Fare dello ___",
+   "Punzecchiare qualcuno su una questione"
+  ],
+  [
+   "nudo e crudo",
+   "crudo",
+   "Nudo e ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "di pregio",
+   "pregio",
+   "Di ___",
+   "Di specifica rilevanza"
+  ],
+  [
+   "guardare di traverso",
+   "traverso",
+   "Guardare di ___",
+   "Guardare con animosità"
+  ],
+  [
+   "lasciar fare",
+   "lasciar",
+   "___ fare",
+   "Non interessarsi del comportamento altrui"
+  ],
+  [
+   "passare la stecca",
+   "stecca",
+   "Passare la ___",
+   "Finire il servizio militare"
+  ],
+  [
+   "dare ragione",
+   "ragione",
+   "Dare ___",
+   "Accettare come veritieri i discorsi di qualcuno"
+  ],
+  [
+   "parlare chiaro",
+   "chiaro",
+   "Parlare ___",
+   "Parlare in modo intuibile"
+  ],
+  [
+   "dare dei punti",
+   "punti",
+   "Dare dei ___",
+   "Essere più competente di altri in uno specifico settore"
+  ],
+  [
+   "dare nel segno",
+   "segno",
+   "Dare nel ___",
+   "Colpire un bersaglio"
+  ],
+  [
+   "fuori luogo",
+   "luogo",
+   "Fuori ___",
+   "Di affermazione o comportamento inadatti a determinati contesti"
+  ],
+  [
+   "andare alla deriva",
+   "deriva",
+   "Andare alla ___",
+   "(di natante) essere essere in balia della corrente marina"
+  ],
+  [
+   "passare in cavalleria",
+   "passare",
+   "___ in cavalleria",
+   "(di qualcosa di stabilito) essere scordato"
+  ],
+  [
+   "passare in giudicato",
+   "passare",
+   "___ in giudicato",
+   "Acquisire efficacia finale"
+  ],
+  [
+   "perdere i sensi",
+   "sensi",
+   "Perdere i ___",
+   "Perdere momentaneamente conoscenza per stanchezza"
+  ],
+  [
+   "non battere chiodo",
+   "chiodo",
+   "Non battere ___",
+   "Non raggiungere i risultati sperati"
+  ],
+  [
+   "fare figura",
+   "figura",
+   "Fare ___",
+   "Avere un look talmente piacevole da suscitare stupore"
+  ],
+  [
+   "andare a farsi benedire",
+   "benedire",
+   "Andare a farsi ___",
+   "Offendere ingiuriosamente chi ci assilla"
+  ],
+  [
+   "andare nel pallone",
+   "pallone",
+   "Andare nel ___",
+   "Sentirsi a disagio"
+  ],
+  [
+   "a muso duro",
+   "muso",
+   "A ___ duro",
+   "Con fermezza"
+  ],
+  [
+   "non battere ciglio",
+   "ciglio",
+   "Non battere ___",
+   "Rimanere imperturbabile"
+  ],
+  [
+   "fare cassetta",
+   "cassetta",
+   "Fare ___",
+   "(di film) conseguire un eccezionale successo e conseguentemente guadagnare molto"
+  ],
+  [
+   "rovinare la piazza",
+   "piazza",
+   "Rovinare la ___",
+   "Nuocere al buon nome di qualcuno"
+  ],
+  [
+   "mettere in serbo",
+   "serbo",
+   "Mettere in ___",
+   "Porre da parte"
+  ],
+  [
+   "mandare a spasso",
+   "spasso",
+   "Mandare a ___",
+   "Licenziare qualcuno"
+  ],
+  [
+   "per traverso",
+   "traverso",
+   "Per ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "mettere insieme",
+   "insieme",
+   "Mettere ___",
+   "Concentrare in un unico luogo"
+  ],
+  [
+   "a strappi",
+   "strappi",
+   "A ___",
+   "Con incessanti sobbalzi del motore"
+  ],
+  [
+   "dare l’anima al diavolo",
+   "anima",
+   "Dare l’___ al diavolo",
+   "Essere consapevole di meritare l'inferno"
+  ],
+  [
+   "dare aiuto",
+   "aiuto",
+   "Dare ___",
+   "Intervenire tempestivamente in una circostanza imprevista"
+  ],
+  [
+   "avere le spalle coperte",
+   "coperte",
+   "Avere le spalle ___",
+   "Trarre beneficio da una tutela, in modo particolare in circostanze minacciose"
+  ],
+  [
+   "alla pari",
+   "pari",
+   "Alla ___",
+   "Che fa un lavoro contraccambiato non in denaro, ma con vitto e alloggio"
+  ],
+  [
+   "fare marcia indietro",
+   "marcia",
+   "Fare ___ indietro",
+   "Rinunciare ad un progetto"
+  ],
+  [
+   "dare le mosse",
+   "mosse",
+   "Dare le ___",
+   "Dare inizio"
+  ],
+  [
+   "mandare in rovina",
+   "rovina",
+   "Mandare in ___",
+   "Far diventare estremamente povero"
+  ],
+  [
+   "mettere sotto",
+   "sotto",
+   "Mettere ___",
+   "(di veicolo) travolgere una persona"
+  ],
+  [
+   "fare largo",
+   "largo",
+   "Fare ___",
+   "Concedere spazio"
+  ],
+  [
+   "a sbalzi",
+   "sbalzi",
+   "A ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a perdita d'occhio",
+   "perdita",
+   "A ___ d'occhio",
+   "Fino al massimo di quanto si possa vedere"
+  ],
+  [
+   "entrare in vigore",
+   "vigore",
+   "Entrare in ___",
+   "Divenire valido"
+  ],
+  [
+   "dare la disdetta",
+   "disdetta",
+   "Dare la ___",
+   "Porre fine ad un contratto di locazione"
+  ],
+  [
+   "dare esca al fuoco",
+   "esca",
+   "Dare ___ al fuoco",
+   "Aizzare qualcuno"
+  ],
+  [
+   "mettersi in mostra",
+   "mostra",
+   "Mettersi in ___",
+   "Cercare di farsi vedere"
+  ],
+  [
+   "al tramonto",
+   "tramonto",
+   "Al ___",
+   "Sul far della sera"
+  ],
+  [
+   "farsi uomo",
+   "uomo",
+   "Farsi ___",
+   "Acquisire essenza umana, in modo particolare in relazione a Cristo"
+  ],
+  [
+   "d'altra parte",
+   "altra",
+   "D'___ parte",
+   "Tuttavia"
+  ],
+  [
+   "difendere a spada tratta",
+   "spada",
+   "Difendere a ___ tratta",
+   "Schierarsi al fianco di qualcuno tenacemente"
+  ],
+  [
+   "in rilievo",
+   "rilievo",
+   "In ___",
+   "Separato da un contorno"
+  ],
+  [
+   "dello stesso",
+   "stesso",
+   "Dello ___",
+   "Del medesimo"
+  ],
+  [
+   "alzare le spalle",
+   "spalle",
+   "Alzare le ___",
+   "Manifestare menefreghismo o sopportazione"
+  ],
+  [
+   "fare orecchie da mercante",
+   "mercante",
+   "Fare orecchie da ___",
+   "Atteggiamento di chi, per proprio comodo, finge di non sentire o di non capire quello che gli viene detto"
+  ],
+  [
+   "saltare fuori",
+   "fuori",
+   "Saltare ___",
+   "(di qualcosa) manifestarsi improvvisamente"
+  ],
+  [
+   "fare cappotto",
+   "cappotto",
+   "Fare ___",
+   "Sconfiggere l’avversario senza fargli fare dei punti"
+  ],
+  [
+   "vuotare il sacco",
+   "sacco",
+   "Vuotare il ___",
+   "Dire ciò che si conosce senza riluttanza"
+  ],
+  [
+   "dare in pegno",
+   "pegno",
+   "Dare in ___",
+   "Fornire come garanzia"
+  ],
+  [
+   "tirare le fila",
+   "fila",
+   "Tirare le ___",
+   "Tentare di porre fine a una controversia"
+  ],
+  [
+   "tenere in serbo",
+   "serbo",
+   "Tenere in ___",
+   "Porre da parte"
+  ],
+  [
+   "mettere in disparte",
+   "disparte",
+   "Mettere in ___",
+   "Obbligare qualcuno a stare lontano"
+  ],
+  [
+   "avere l'acqua alla gola",
+   "gola",
+   "Avere l'acqua alla ___",
+   "Essere sollecitato da qualcosa di impellente"
+  ],
+  [
+   "cogliere in fallo",
+   "fallo",
+   "Cogliere in ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "povero in canna",
+   "canna",
+   "Povero in ___",
+   "Senza denaro"
+  ],
+  [
+   "alzarsi in volo",
+   "volo",
+   "Alzarsi in ___",
+   "(di aereo) staccarsi da terra"
+  ],
+  [
+   "alle spalle",
+   "spalle",
+   "Alle ___",
+   "Da dietro"
+  ],
+  [
+   "fare cerchio",
+   "cerchio",
+   "Fare ___",
+   "Stare attorno a qualcuno o a qualcosa"
+  ],
+  [
+   "voler dire",
+   "dire",
+   "Voler ___",
+   "Significare"
+  ],
+  [
+   "fare monte",
+   "monte",
+   "Fare ___",
+   "Raccogliere in gran quantità"
+  ],
+  [
+   "avere sale in zucca",
+   "zucca",
+   "Avere sale in ___",
+   "Essere saggio"
+  ],
+  [
+   "al canto del gallo",
+   "gallo",
+   "Al canto del ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fuori uso",
+   "uso",
+   "Fuori ___",
+   "Inutilizzabile perché rovinato"
+  ],
+  [
+   "a rilento",
+   "rilento",
+   "A ___",
+   "Con eccessiva lentezza"
+  ],
+  [
+   "farsi vedere",
+   "vedere",
+   "Farsi ___",
+   "Mostrarsi agli altri"
+  ],
+  [
+   "avere luogo",
+   "luogo",
+   "Avere ___",
+   "(di avvenimenti) succedere in modo particolare casualmente o in modo inaspettato"
+  ],
+  [
+   "dare indietro",
+   "indietro",
+   "Dare ___",
+   "Rispedire al magazzino merce acquistata ma avariata"
+  ],
+  [
+   "portare aiuto",
+   "aiuto",
+   "Portare ___",
+   "Intervenire tempestivamente in una circostanza imprevista"
+  ],
+  [
+   "fare pipì",
+   "pipi",
+   "Fare ___",
+   "Pisciare"
+  ],
+  [
+   "passare le consegne",
+   "consegne",
+   "Passare le ___",
+   "Comunicare le istruzioni indispensabili per proseguire un lavoro"
+  ],
+  [
+   "fare economia",
+   "economia",
+   "Fare ___",
+   "Utilizzare con oculatezza qualcosa"
+  ],
+  [
+   "di sana pianta",
+   "pianta",
+   "Di sana ___",
+   "In modo totale e da cima a fondo"
+  ],
+  [
+   "al dente",
+   "dente",
+   "Al ___",
+   "(di riso)) un po' crudo"
+  ],
+  [
+   "fare appello",
+   "appello",
+   "Fare ___",
+   "Chiedere aiuto"
+  ],
+  [
+   "vivere alle spalle",
+   "spalle",
+   "Vivere alle ___",
+   "Farsi sostentare"
+  ],
+  [
+   "uno accanto all'altro",
+   "accanto",
+   "Uno ___ all'altro",
+   "Attributo araldico che si applica a più figure, generalmente lunghe, poste in palo e ordinate in fascia"
+  ],
+  [
+   "vedere rosso",
+   "rosso",
+   "Vedere ___",
+   "Essere parecchio adirato"
+  ],
+  [
+   "saltare il fosso",
+   "fosso",
+   "Saltare il ___",
+   "Fare una scelta decisa e improvvisa"
+  ],
+  [
+   "fare buon pro",
+   "pro",
+   "Fare buon ___",
+   "Augurare felicità"
+  ],
+  [
+   "fare ala",
+   "ala",
+   "Fare ___",
+   "(di folla) muoversi di lato per far passare qualcuno"
+  ],
+  [
+   "mettere a soqquadro",
+   "mettere",
+   "___ a soqquadro",
+   "Porre in grandissimo disordine"
+  ],
+  [
+   "essere l'ultima ruota del carro",
+   "carro",
+   "Essere l'ultima ruota del ___",
+   "Non contare niente"
+  ],
+  [
+   "tra due fuochi",
+   "fuochi",
+   "Tra due ___",
+   "Di fronte ad ostacoli opposti"
+  ],
+  [
+   "mettere le corna",
+   "corna",
+   "Mettere le ___",
+   "Tradire il proprio marito o la propria moglie"
+  ],
+  [
+   "tutt’ al più",
+   "tutt",
+   "___’ al più",
+   "Nel caso meno favorevole"
+  ],
+  [
+   "fare i salti mortali",
+   "mortali",
+   "Fare i salti ___",
+   "Assumersi un impegno faticosamente"
+  ],
+  [
+   "stare attento",
+   "attento",
+   "Stare ___",
+   "Scrutare, stare a sentire con molta concentrazione"
+  ],
+  [
+   "tenere gli occhi aperti",
+   "aperti",
+   "Tenere gli occhi ___",
+   "Guardare, udire con molta concentrazione"
+  ],
+  [
+   "entrare in lizza",
+   "lizza",
+   "Entrare in ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "mettere il bavaglio",
+   "bavaglio",
+   "Mettere il ___",
+   "Vietare di parlare e di agire volontariamente"
+  ],
+  [
+   "stampato in fronte",
+   "fronte",
+   "Stampato in ___",
+   "(di caratteristica della propria personalità) che è subito tangibile guardando in faccia l'interlocutore"
+  ],
+  [
+   "sognare a occhi aperti",
+   "aperti",
+   "Sognare a occhi ___",
+   "Lasciarsi andare pensando a desideri irrealizzabili"
+  ],
+  [
+   "senza dubbio",
+   "dubbio",
+   "Senza ___",
+   "Certamente"
+  ],
+  [
+   "mandare a picco",
+   "picco",
+   "Mandare a ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "a ritroso",
+   "ritroso",
+   "A ___",
+   "Al contrario di quello normale"
+  ],
+  [
+   "in voga",
+   "voga",
+   "In ___",
+   "(di personaggio)che consegue un buon risultato"
+  ],
+  [
+   "passare alla cassa",
+   "cassa",
+   "Passare alla ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "avere presente",
+   "presente",
+   "Avere ___",
+   "Avere inteso il motivo o la persona di cui si sta discutendo"
+  ],
+  [
+   "in bilico",
+   "bilico",
+   "In ___",
+   "In equilibrio traballante"
+  ],
+  [
+   "mordere la polvere",
+   "polvere",
+   "Mordere la ___",
+   "Essere battuto"
+  ],
+  [
+   "mandare via",
+   "via",
+   "Mandare ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare conto",
+   "conto",
+   "Dare ___",
+   "Essere tenuto a discolparsi"
+  ],
+  [
+   "battere i denti",
+   "denti",
+   "Battere i ___",
+   "Avere freddo"
+  ],
+  [
+   "scaldare la sedia",
+   "sedia",
+   "Scaldare la ___",
+   "Essere al lavoro o scuola, senza essere coinvolto e senza alcuna curiosità"
+  ],
+  [
+   "a priori",
+   "priori",
+   "A ___",
+   "(di prova) che si dimostra partendo da un concetto generale, prescindendo dalla conoscenza del singolo caso"
+  ],
+  [
+   "dare l’idea",
+   "idea",
+   "Dare l’___",
+   "Somigliare nei lineamenti"
+  ],
+  [
+   "passare in rassegna",
+   "rassegna",
+   "Passare in ___",
+   "Incedere di fianco a soldati schierati"
+  ],
+  [
+   "rompersi il collo",
+   "collo",
+   "Rompersi il ___",
+   "Farsi parecchio male, in modo particolare piombando a terra"
+  ],
+  [
+   "fare colonna",
+   "colonna",
+   "Fare ___",
+   "Essere utilizzato come sostegno"
+  ],
+  [
+   "dare fuoco",
+   "fuoco",
+   "Dare ___",
+   "Accendere producendo fiamme"
+  ],
+  [
+   "fare miracoli",
+   "miracoli",
+   "Fare ___",
+   "Conseguire effetti strepitosi"
+  ],
+  [
+   "dare l’ultima mano",
+   "ultima",
+   "Dare l’___ mano",
+   "Finire un' opera perfezionandola"
+  ],
+  [
+   "passare sotto silenzio",
+   "silenzio",
+   "Passare sotto ___",
+   "Evitare di parlare"
+  ],
+  [
+   "fare testo",
+   "testo",
+   "Fare ___",
+   "Fungere da esempio paradigmatico"
+  ],
+  [
+   "bagnarsi la bocca",
+   "bocca",
+   "Bagnarsi la ___",
+   "Bere, in modo particolare vino"
+  ],
+  [
+   "fare scudo",
+   "scudo",
+   "Fare ___",
+   "Proteggere qualcuno"
+  ],
+  [
+   "mettere troppa carne al fuoco",
+   "troppa",
+   "Mettere ___ carne al fuoco",
+   "Voler agire più delle delle proprie possibilità"
+  ],
+  [
+   "battere i pugni sul tavolo",
+   "pugni",
+   "Battere i ___ sul tavolo",
+   "Ordinare in modo perentorio"
+  ],
+  [
+   "fare brutta figura",
+   "figura",
+   "Fare brutta ___",
+   "Provocare disapprovazione"
+  ],
+  [
+   "passare parola",
+   "parola",
+   "Passare ___",
+   "Far conoscere parlandone un fatto accaduto"
+  ],
+  [
+   "passare sopra",
+   "sopra",
+   "Passare ___",
+   "Dissimulare di non vedere qualcosa di increscioso"
+  ],
+  [
+   "voltare le spalle",
+   "spalle",
+   "Voltare le ___",
+   "Particolrmente in un convegno, in un comitiva, non essere di fronte a qualcuno, ritenuto come comportamento disdicevole"
+  ],
+  [
+   "a bizzeffe",
+   "bizzeffe",
+   "A ___",
+   "In grande abbondanza"
+  ],
+  [
+   "all’insaputa di",
+   "insaputa",
+   "All’___ di",
+   "Senza informare"
+  ],
+  [
+   "perdere le staffe",
+   "staffe",
+   "Perdere le ___",
+   "Arrabbiarsi, particolarmente senza essere in grado di dominare le proprie reazioni"
+  ],
+  [
+   "buttarsi a pesce",
+   "pesce",
+   "Buttarsi a ___",
+   "Intraprendere un'iniziativa con molta euforia"
+  ],
+  [
+   "alla svelta",
+   "svelta",
+   "Alla ___",
+   "In modo rapido"
+  ],
+  [
+   "guadagnarsi il pane",
+   "pane",
+   "Guadagnarsi il ___",
+   "Procurarsi i mezzi di sostentamento"
+  ],
+  [
+   "lasciar andare",
+   "andare",
+   "Lasciar ___",
+   "Non arrestare una persona"
+  ],
+  [
+   "farsi gli affari propri",
+   "propri",
+   "Farsi gli affari ___",
+   "Non provare alcun interesse"
+  ],
+  [
+   "avere molte frecce al proprio arco",
+   "frecce",
+   "Avere molte ___ al proprio arco",
+   "Avere a propria disposizione molte ricchezze e molte doti"
+  ],
+  [
+   "vedere rosa",
+   "rosa",
+   "Vedere ___",
+   "Essere speranzoso"
+  ],
+  [
+   "far ridere i polli",
+   "polli",
+   "Far ridere i ___",
+   "Dire insensatezze"
+  ],
+  [
+   "fuori moda",
+   "moda",
+   "Fuori ___",
+   "Distante dal modo di agire o di vestirsi della parte preponderante di una popolazione"
+  ],
+  [
+   "cavalcare la tigre",
+   "tigre",
+   "Cavalcare la ___",
+   "Tentare di avere sotto controllo e di girare a proprio vantaggio una circostanza sfavorevole"
+  ],
+  [
+   "farsi sotto",
+   "sotto",
+   "Farsi ___",
+   "Candidarsi, in modo particolare per un lavoro"
+  ],
+  [
+   "avere l'occhio",
+   "occhio",
+   "Avere l'___",
+   "Avere l'accortezza di capire la situazione"
+  ],
+  [
+   "fare vigilia",
+   "vigilia",
+   "Fare ___",
+   "Fare a meno totalmente o parzialmente del cibo per un lasso di tempo prestabilito"
+  ],
+  [
+   "fare l'orecchio",
+   "orecchio",
+   "Fare l'___",
+   "Assuefarsi a un suono"
+  ],
+  [
+   "farsi bello",
+   "bello",
+   "Farsi ___",
+   "Avere a cuore la propria immagine"
+  ],
+  [
+   "battere in ritirata",
+   "ritirata",
+   "Battere in ___",
+   "Scappare velocemente"
+  ],
+  [
+   "stringere i tempi",
+   "tempi",
+   "Stringere i ___",
+   "Affrettare la fine di qualcosa"
+  ],
+  [
+   "avere le tasche piene",
+   "piene",
+   "Avere le tasche ___",
+   "Essere spazientito per qualcosa"
+  ],
+  [
+   "farsi avanti",
+   "avanti",
+   "Farsi ___",
+   "Andare vicino"
+  ],
+  [
+   "sotto pressione",
+   "sotto",
+   "___ pressione",
+   "Che si prova a pressione superiore a quella atmosferica"
+  ],
+  [
+   "al tatto",
+   "tatto",
+   "Al ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "andare all'aria",
+   "all",
+   "Andare ___'aria",
+   "Non avere successo"
+  ],
+  [
+   "or ora",
+   "ora",
+   "Or ___",
+   "Da poco tempo"
+  ],
+  [
+   "a titolo gratuito",
+   "gratuito",
+   "A titolo ___",
+   "Senza corrispettivo in denaro"
+  ],
+  [
+   "dare fondo",
+   "fondo",
+   "Dare ___",
+   "Buttare l'ancora"
+  ],
+  [
+   "passare voce",
+   "voce",
+   "Passare ___",
+   "Far conoscere parlandone un fatto accaduto"
+  ],
+  [
+   "in disuso",
+   "disuso",
+   "In ___",
+   "Che è obsoleto"
+  ],
+  [
+   "portare alle stelle",
+   "stelle",
+   "Portare alle ___",
+   "Osannare con lodi sperticate"
+  ],
+  [
+   "abbassare le ali",
+   "ali",
+   "Abbassare le ___",
+   "Cessare di essere arrogante o presuntuoso"
+  ],
+  [
+   "menare le mani",
+   "mani",
+   "Menare le ___",
+   "Essere brutale"
+  ],
+  [
+   "abbassare la cresta",
+   "cresta",
+   "Abbassare la ___",
+   "Cessare di essere arrogante o presuntuoso"
+  ],
+  [
+   "all’infuori di",
+   "infuori",
+   "All’___ di",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "mordi e fuggi",
+   "fuggi",
+   "Mordi e ___",
+   "Fatto con molta fretta"
+  ],
+  [
+   "su misura",
+   "misura",
+   "Su ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "gettare la spugna",
+   "spugna",
+   "Gettare la ___",
+   "Rinunciare a perseguire qualcosa"
+  ],
+  [
+   "prendere piede",
+   "piede",
+   "Prendere ___",
+   "Imporsi o circolare in modo rilevante"
+  ],
+  [
+   "salvare le apparenze",
+   "salvare",
+   "___ le apparenze",
+   "Far sembrare meno deplorevole di quanto lo sia, l'esito negativo di qualcosa per non restare privo dell'apprezzamento altrui"
+  ],
+  [
+   "fare l'indiano",
+   "indiano",
+   "Fare l'___",
+   "Atteggiamento di chi, per proprio comodo, finge di non sentire quello che viene detto, o di non capire, non sapere o non interessarsi a qualcosa"
+  ],
+  [
+   "senza spese",
+   "spese",
+   "Senza ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare eco",
+   "eco",
+   "Fare ___",
+   "Riportare pedissequamente il pensiero altrui"
+  ],
+  [
+   "mettere bocca",
+   "bocca",
+   "Mettere ___",
+   "Immischiarsi senza essere sollecitati"
+  ],
+  [
+   "in germe",
+   "germe",
+   "In ___",
+   "Appena delineato"
+  ],
+  [
+   "farsi strada",
+   "strada",
+   "Farsi ___",
+   "Procedere aprendosi un varco"
+  ],
+  [
+   "darsi la zappa sui piedi",
+   "zappa",
+   "Darsi la ___ sui piedi",
+   "Fare qualcosa che si ritorce a proprio svantaggio"
+  ],
+  [
+   "dare alle fiamme",
+   "fiamme",
+   "Dare alle ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "fare tendenza",
+   "tendenza",
+   "Fare ___",
+   "Essere il punto di riferimento di uno specifico modello culturale"
+  ],
+  [
+   "fare fesso",
+   "fesso",
+   "Fare ___",
+   "Raggirare qualcuno"
+  ],
+  [
+   "saltare agli occhi",
+   "occhi",
+   "Saltare agli ___",
+   "Scagliarsi, anche a parole, contro qualcuno"
+  ],
+  [
+   "stringere i denti",
+   "denti",
+   "Stringere i ___",
+   "Sopportare una fatica o perseverare in una prova"
+  ],
+  [
+   "parlare all'aria",
+   "all",
+   "Parlare ___'aria",
+   "Parlare inutilmente"
+  ],
+  [
+   "dare i natali",
+   "natali",
+   "Dare i ___",
+   "Essere la località dove nasce qualcuno"
+  ],
+  [
+   "stanco morto",
+   "morto",
+   "Stanco ___",
+   "Che è spossato dalla fatica"
+  ],
+  [
+   "dare luogo",
+   "luogo",
+   "Dare ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare corso",
+   "corso",
+   "Dare ___",
+   "Dare inizio"
+  ],
+  [
+   "battere la fiacca",
+   "fiacca",
+   "Battere la ___",
+   "Lavorare malvolentieri"
+  ],
+  [
+   "fare quadrato",
+   "quadrato",
+   "Fare ___",
+   "Restare uniti per tutelarsi dalle critiche dei nemici"
+  ],
+  [
+   "fare fiasco",
+   "fiasco",
+   "Fare ___",
+   "(di spettacolo) non avere fortuna"
+  ],
+  [
+   "certe volte",
+   "volte",
+   "Certe ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "farsi forte",
+   "forte",
+   "Farsi ___",
+   "Utilizzare a proprio vantaggio"
+  ],
+  [
+   "fare carte false",
+   "false",
+   "Fare carte ___",
+   "Utilizzare ogni mezzo per conseguire qualcosa"
+  ],
+  [
+   "farsi sentire",
+   "sentire",
+   "Farsi ___",
+   "Avvalorare con vigore le proprie argomentazioni"
+  ],
+  [
+   "dare corpo alle ombre",
+   "ombre",
+   "Dare corpo alle ___",
+   "Darsi pensiero per guai immaginari"
+  ],
+  [
+   "guardare al microscopio",
+   "guardare",
+   "___ al microscopio",
+   "Prendere in esame qualcosa in modo molto accurato"
+  ],
+  [
+   "darci dentro",
+   "dentro",
+   "Darci ___",
+   "Assumersi il compito di fare qualcosa con molta tenacia"
+  ],
+  [
+   "gettarsi a pesce",
+   "pesce",
+   "Gettarsi a ___",
+   "Intraprendere un'iniziativa con molta euforia"
+  ],
+  [
+   "dare fuoco alla miccia",
+   "miccia",
+   "Dare fuoco alla ___",
+   "Incominciare un'insurrezione"
+  ],
+  [
+   "fare man bassa",
+   "bassa",
+   "Fare man ___",
+   "Procurarsi di qualcosa in maniera eccessiva"
+  ],
+  [
+   "fare dietro front",
+   "front",
+   "Fare dietro ___",
+   "Mutare totalmente la propria opinione"
+  ],
+  [
+   "buon vento",
+   "vento",
+   "Buon ___",
+   "Nel momento dei saluti, augurio che si fa tra velisti. È paragonabile a un tante care cose"
+  ],
+  [
+   "fare baldoria",
+   "baldoria",
+   "Fare ___",
+   "Fare un incontro chiassoso e allegro in compagnia"
+  ],
+  [
+   "mordere il freno",
+   "freno",
+   "Mordere il ___",
+   "Essere impaziente"
+  ],
+  [
+   "parlare italiano",
+   "italiano",
+   "Parlare ___",
+   "Parlare in modo intuibile"
+  ],
+  [
+   "avere torto",
+   "torto",
+   "Avere ___",
+   "Avallare affermazioni sbagliate o agire male"
+  ],
+  [
+   "può darsi",
+   "darsi",
+   "Può ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "darci sotto",
+   "sotto",
+   "Darci ___",
+   "Assumersi il compito di fare qualcosa con molta tenacia"
+  ],
+  [
+   "tirare avanti",
+   "avanti",
+   "Tirare ___",
+   "Condurre una vita povera e piena di stenti"
+  ],
+  [
+   "fare piazza pulita",
+   "piazza",
+   "Fare ___ pulita",
+   "Fare in modo che non ci sia più niente o nessuno"
+  ],
+  [
+   "senza confronto",
+   "senza",
+   "___ confronto",
+   "Che non si può paragonare"
+  ],
+  [
+   "stare alle calcagna",
+   "calcagna",
+   "Stare alle ___",
+   "Andare dietro a qualcuno di soppiatto per cercare di scoprirne i movimenti"
+  ],
+  [
+   "uscire dai binari",
+   "binari",
+   "Uscire dai ___",
+   "Scostarsi da un comportamento concordato o generalmente ammesso"
+  ],
+  [
+   "lasciar stare",
+   "stare",
+   "Lasciar ___",
+   "Non infastidire"
+  ],
+  [
+   "rompere le uova nel paniere",
+   "paniere",
+   "Rompere le uova nel ___",
+   "Scombussolare i programmi di qualcuno"
+  ],
+  [
+   "farsi vivo",
+   "vivo",
+   "Farsi ___",
+   "(di individuo) dare informazioni su di sé, in modo particolare dopo tanto tempo."
+  ],
+  [
+   "fare breccia",
+   "breccia",
+   "Fare ___",
+   "Essere capace di persuadere come minimo parzialmente"
+  ],
+  [
+   "prendere sonno",
+   "sonno",
+   "Prendere ___",
+   "Iniziare a dormire"
+  ],
+  [
+   "prendere nota",
+   "nota",
+   "Prendere ___",
+   "Scrivere come annotazione"
+  ],
+  [
+   "mischiare le carte",
+   "carte",
+   "Mischiare le ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare man forte",
+   "man",
+   "Dare ___ forte",
+   "Appoggiare qualcuno, particolarmente in una disputa, in un battibecco con altri"
+  ],
+  [
+   "dare l’anima",
+   "anima",
+   "Dare l’___",
+   "Mettersi in gioco interamente"
+  ],
+  [
+   "averne abbastanza",
+   "averne",
+   "___ abbastanza",
+   "Essere stanco di qualcuno o di qualcosa"
+  ],
+  [
+   "dare carta bianca",
+   "bianca",
+   "Dare carta ___",
+   "Dare il permesso di comportarsi come si vuole"
+  ],
+  [
+   "fare combutta",
+   "combutta",
+   "Fare ___",
+   "Complottare con qualcuno per fini illegali"
+  ],
+  [
+   "piantare in asso",
+   "asso",
+   "Piantare in ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "andare liscio",
+   "liscio",
+   "Andare ___",
+   "Andare avanti senza trovare intralci"
+  ],
+  [
+   "farsi aspettare",
+   "farsi",
+   "___ aspettare",
+   "(di qualcosa) non avverarsi nella circostanza o nel periodo prestabilito"
+  ],
+  [
+   "promettere mari e monti",
+   "monti",
+   "Promettere mari e ___",
+   "Promettere qualcosa che non si è in grado o non si vuole ottenere"
+  ],
+  [
+   "dare filo da torcere",
+   "torcere",
+   "Dare filo da ___",
+   "Creare ostacoli"
+  ],
+  [
+   "fare forca",
+   "forca",
+   "Fare ___",
+   "Disertare la scuola"
+  ],
+  [
+   "rompersi i denti",
+   "denti",
+   "Rompersi i ___",
+   "Finire per essere molto avvilito"
+  ],
+  [
+   "bagnarsi il becco",
+   "becco",
+   "Bagnarsi il ___",
+   "Bere vino"
+  ],
+  [
+   "mettere alle corde",
+   "corde",
+   "Mettere alle ___",
+   "Non permettere facoltà di decisione"
+  ],
+  [
+   "parlare ai banchi",
+   "banchi",
+   "Parlare ai ___",
+   "Insegnare a degli studenti disattenti e disinteressati"
+  ],
+  [
+   "andare alle urne",
+   "urne",
+   "Andare alle ___",
+   "Sottoporre a votazione"
+  ],
+  [
+   "tirare le somme",
+   "somme",
+   "Tirare le ___",
+   "Fare il punto su un dibattitto"
+  ],
+  [
+   "fare follie",
+   "follie",
+   "Fare ___",
+   "Concedersi eccessivi divertimenti non rapportati alla propria situazione economica"
+  ],
+  [
+   "fare civetta",
+   "civetta",
+   "Fare ___",
+   "Chinare la testa per evitare un oggetto scaraventato"
+  ],
+  [
+   "tenere duro",
+   "duro",
+   "Tenere ___",
+   "Sopportare circostanze avverse"
+  ],
+  [
+   "darsi alla macchia",
+   "macchia",
+   "Darsi alla ___",
+   "Rendersi introvabile"
+  ],
+  [
+   "senza colpo ferire",
+   "ferire",
+   "Senza colpo ___",
+   "Scongiurando il versamento di sangue durante un'azione di guerra"
+  ],
+  [
+   "fare furore",
+   "furore",
+   "Fare ___",
+   "Essere molto famoso"
+  ],
+  [
+   "allentare il freno",
+   "freno",
+   "Allentare il ___",
+   "Concedere più libertà"
+  ],
+  [
+   "prendere l'abito",
+   "abito",
+   "Prendere l'___",
+   "Diventare prete o suora"
+  ],
+  [
+   "far west",
+   "west",
+   "Far ___",
+   "La parte occidentale degli Stati Uniti d'America"
+  ],
+  [
+   "piantare le tende",
+   "tende",
+   "Piantare le ___",
+   "Prendere dimora abusando della generosità di qualcuno"
+  ],
+  [
+   "mettere la pulce nell'orecchio",
+   "pulce",
+   "Mettere la ___ nell'orecchio",
+   "Provocare una scrupolo"
+  ],
+  [
+   "aprire bocca",
+   "bocca",
+   "Aprire ___",
+   "Pronunciare parole"
+  ],
+  [
+   "dare atto",
+   "atto",
+   "Dare ___",
+   "Far sapere formalmente"
+  ],
+  [
+   "vedere i sorci verdi",
+   "sorci",
+   "Vedere i ___ verdi",
+   "Avere un intenso dolore n una parte del corpo"
+  ],
+  [
+   "mettere alle strette",
+   "strette",
+   "Mettere alle ___",
+   "Obbligare a fare qualcosa che preferirebbe scongiurare"
+  ],
+  [
+   "dare gas",
+   "gas",
+   "Dare ___",
+   "Incrementare rapidamente la velocità un veicolo"
+  ],
+  [
+   "mandare giù",
+   "giu",
+   "Mandare ___",
+   "Introdurre cibo tramite la bocca nello stomaco"
+  ],
+  [
+   "dare credito",
+   "credito",
+   "Dare ___",
+   "Dare affidamento"
+  ],
+  [
+   "fare faville",
+   "faville",
+   "Fare ___",
+   "Mostrare brillantemente ciò che si sa fare"
+  ],
+  [
+   "dare ascolto",
+   "ascolto",
+   "Dare ___",
+   "Stare a sentire con molta concentrazione"
+  ],
+  [
+   "lasciarsi andare",
+   "andare",
+   "Lasciarsi ___",
+   "Diventare meno teso sia dal punto di vista fisico sia da quello mentale"
+  ],
+  [
+   "saltare addosso",
+   "addosso",
+   "Saltare ___",
+   "Assalire una persona, particolarmente per motivi sessuali"
+  ],
+  [
+   "levare le tende",
+   "tende",
+   "Levare le ___",
+   "Andare via affrettatamente"
+  ],
+  [
+   "dare fuoco alle polveri",
+   "polveri",
+   "Dare fuoco alle ___",
+   "Incominciare un'insurrezione"
+  ],
+  [
+   "soffiare sul fuoco",
+   "fuoco",
+   "Soffiare sul ___",
+   "Riaccendere una fiamma emettendo aria dai polmoni"
+  ],
+  [
+   "a gonfie vele",
+   "gonfie",
+   "A ___ vele",
+   "Con il vento vantaggioso"
+  ],
+  [
+   "piantare baracca e burattini",
+   "baracca",
+   "Piantare ___ e burattini",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "tenere fede",
+   "fede",
+   "Tenere ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare retta",
+   "retta",
+   "Dare ___",
+   "Far propri i suggerimenti di qualcuno"
+  ],
+  [
+   "alla ventura",
+   "ventura",
+   "Alla ___",
+   "Confidando nell'esito fortunato di un'azione pericolosa"
+  ],
+  [
+   "piangere sul latte versato",
+   "versato",
+   "Piangere sul latte ___",
+   "Lamentarsi di qualcosa in ritardo"
+  ],
+  [
+   "fare l'andatura",
+   "andatura",
+   "Fare l'___",
+   "Stare davanti stabilendo la velocità"
+  ],
+  [
+   "dare corda",
+   "corda",
+   "Dare ___",
+   "Dimostrarsi gentile"
+  ],
+  [
+   "mettere una pulce nell'orecchio",
+   "pulce",
+   "Mettere una ___ nell'orecchio",
+   "Provocare una scrupolo"
+  ],
+  [
+   "lasciar vivere",
+   "vivere",
+   "Lasciar ___",
+   "Essere benevolo"
+  ],
+  [
+   "lasciar perdere",
+   "perdere",
+   "Lasciar ___",
+   "Non ritenere rilevante"
+  ],
+  [
+   "ben disposto",
+   "disposto",
+   "Ben ___",
+   "Bendisposto"
+  ],
+  [
+   "affondare le radici",
+   "radici",
+   "Affondare le ___",
+   "Fare riferimento ai propri principi"
+  ],
+  [
+   "leccarsi le ferite",
+   "ferite",
+   "Leccarsi le ___",
+   "Tentare di lenire un insuccesso"
+  ],
+  [
+   "fare cilecca",
+   "cilecca",
+   "Fare ___",
+   "Non farcela"
+  ],
+  [
+   "fare fagotto",
+   "fagotto",
+   "Fare ___",
+   "Andare via"
+  ],
+  [
+   "rendere onore",
+   "onore",
+   "Rendere ___",
+   "Approvare l'azione degna di lode di qualcuno"
+  ],
+  [
+   "prendere quota",
+   "quota",
+   "Prendere ___",
+   "(di aereo) staccarsi da terra"
+  ],
+  [
+   "dare torto",
+   "torto",
+   "Dare ___",
+   "Disapprovare quello che afferma o compie qualcuno"
+  ],
+  [
+   "dare orecchio",
+   "orecchio",
+   "Dare ___",
+   "Stare molto attento"
+  ],
+  [
+   "entro breve",
+   "breve",
+   "Entro ___",
+   "In un periodo appena successivo a questo"
+  ],
+  [
+   "rompere i timpani",
+   "timpani",
+   "Rompere i ___",
+   "Stordire con un suono fortissimo e irritante"
+  ],
+  [
+   "Follow Me",
+   "follow",
+   "___ Me",
+   "Denominazione applicata alle autovetture di servizio impiegate nella metà del XX secolo per guidare gli aerei appena atterrati dal termine pista fino alla piazzola di sosta a essi assegnata; la denominazione deriva dal…"
+  ],
+  [
+   "mettere giudizio",
+   "giudizio",
+   "Mettere ___",
+   "Acquisire una determinata serietà"
+  ],
+  [
+   "alle strette",
+   "strette",
+   "Alle ___",
+   "In una circostanza sfavorevole, nella quale si deve per forza assumere una decisione"
+  ],
+  [
+   "dare nell’occhio",
+   "nell",
+   "Dare ___’occhio",
+   "Farsi notare"
+  ],
+  [
+   "rompersi l'osso del collo",
+   "osso",
+   "Rompersi l'___ del collo",
+   "Farsi parecchio male, in modo particolare piombando a terra"
+  ],
+  [
+   "andare all’altare",
+   "altare",
+   "Andare all’___",
+   "Contrarre matrimonio"
+  ],
+  [
+   "senza risparmio",
+   "senza",
+   "___ risparmio",
+   "Con perseveranza e sollecitudine assoluta"
+  ],
+  [
+   "farla breve",
+   "breve",
+   "Farla ___",
+   "Dire in poco tempo"
+  ],
+  [
+   "pugnalare alla schiena",
+   "schiena",
+   "Pugnalare alla ___",
+   "Tradire le fiducia di qualcuno"
+  ],
+  [
+   "dare buca",
+   "buca",
+   "Dare ___",
+   "Non presentarsi ad un appuntamento"
+  ],
+  [
+   "passare all'azione",
+   "azione",
+   "Passare all'___",
+   "Incominciare a fare"
+  ],
+  [
+   "fare sfoggio",
+   "sfoggio",
+   "Fare ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "sulle prime",
+   "prime",
+   "Sulle ___",
+   "In principio"
+  ],
+  [
+   "rendere pan per focaccia",
+   "focaccia",
+   "Rendere pan per ___",
+   "Ricambiare un offesa"
+  ],
+  [
+   "darsi pace",
+   "pace",
+   "Darsi ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare causa vinta",
+   "vinta",
+   "Dare causa ___",
+   "Riconoscere di essere stato sconfitto"
+  ],
+  [
+   "farsi mantenere",
+   "farsi",
+   "___ mantenere",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "colare a picco",
+   "picco",
+   "Colare a ___",
+   "Andare a fondo velocemente"
+  ],
+  [
+   "all’aria aperta",
+   "aperta",
+   "All’aria ___",
+   "In mezzo al paesaggio"
+  ],
+  [
+   "mandare all'aria",
+   "all",
+   "Mandare ___'aria",
+   "Rendere inutile"
+  ],
+  [
+   "fare ressa",
+   "ressa",
+   "Fare ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "saperci fare",
+   "saperci",
+   "___ fare",
+   "Essere preparato"
+  ],
+  [
+   "dietro pagamento",
+   "dietro",
+   "___ pagamento",
+   "Che si realizza con un versamento di denaro"
+  ],
+  [
+   "dare origine",
+   "origine",
+   "Dare ___",
+   "Dare inizio a qualcosa"
+  ],
+  [
+   "rompersi le corna",
+   "corna",
+   "Rompersi le ___",
+   "Finire per essere molto avvilito"
+  ],
+  [
+   "rompere l'anima",
+   "anima",
+   "Rompere l'___",
+   "Infastidire qualcuno"
+  ],
+  [
+   "passare ai posteri",
+   "posteri",
+   "Passare ai ___",
+   "Di avvenimento o individuo la cui notorietà continuerà per tanto tempo"
+  ],
+  [
+   "buttare giù",
+   "giu",
+   "Buttare ___",
+   "Far cadere ciò che è in posizione verticale"
+  ],
+  [
+   "dare noia",
+   "noia",
+   "Dare ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "dare fiato alle trombe",
+   "trombe",
+   "Dare fiato alle ___",
+   "Diffondere sensazionalmente un fatto"
+  ],
+  [
+   "dare impulso",
+   "impulso",
+   "Dare ___",
+   "Dare stimolo ad un'iniziativa"
+  ],
+  [
+   "sbarcare il lunario",
+   "lunario",
+   "Sbarcare il ___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "mandare all’inferno",
+   "inferno",
+   "Mandare all’___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "oltre misura",
+   "misura",
+   "Oltre ___",
+   "Oltre il consueto"
+  ],
+  [
+   "cambiare registro",
+   "registro",
+   "Cambiare ___",
+   "Mutare condotta"
+  ],
+  [
+   "fare cifra tonda",
+   "tonda",
+   "Fare cifra ___",
+   "Approssimare un importo di denaro"
+  ],
+  [
+   "senza pretese",
+   "pretese",
+   "Senza ___",
+   "(di ristorante) di qualità medio bassa"
+  ],
+  [
+   "tenere banco",
+   "banco",
+   "Tenere ___",
+   "Spiccare per facilità di parola in uno scambio di idee"
+  ],
+  [
+   "pestare l'acqua nel mortaio",
+   "mortaio",
+   "Pestare l'acqua nel ___",
+   "Sforzarsi inutilmente"
+  ],
+  [
+   "piovere sul bagnato",
+   "bagnato",
+   "Piovere sul ___",
+   "Essere fortunato nonostante non se ne abbia bisogno"
+  ],
+  [
+   "mettersi sulla scia",
+   "scia",
+   "Mettersi sulla ___",
+   "Ispirarsi a qualcuno, prendendolo a modello o portandone avanti l'opera"
+  ],
+  [
+   "buttare all'aria",
+   "all",
+   "Buttare ___'aria",
+   "Creare disordine"
+  ],
+  [
+   "mettersi nei panni",
+   "panni",
+   "Mettersi nei ___",
+   "Identificarsi nella situazione di altri"
+  ],
+  [
+   "lasciar correre",
+   "correre",
+   "Lasciar ___",
+   "Dissimulare la vista di qualcosa di increscioso"
+  ],
+  [
+   "seminare nella sabbia",
+   "sabbia",
+   "Seminare nella ___",
+   "Fare qualcosa di inefficace"
+  ],
+  [
+   "farsi largo",
+   "largo",
+   "Farsi ___",
+   "Venire avanti allargandosi con i gomiti tra la folla"
+  ],
+  [
+   "portare sugli scudi",
+   "scudi",
+   "Portare sugli ___",
+   "Osannare con lodi sperticate"
+  ],
+  [
+   "ben piantato",
+   "piantato",
+   "Ben ___",
+   "Che ha un fisico possente"
+  ],
+  [
+   "dare l’avvio",
+   "avvio",
+   "Dare l’___",
+   "Far partire un motore"
+  ],
+  [
+   "entro certi limiti",
+   "limiti",
+   "Entro certi ___",
+   "In misura ridotta"
+  ],
+  [
+   "prestare attenzione",
+   "prestare",
+   "___ attenzione",
+   "Ascoltare con attenzione"
+  ],
+  [
+   "darsi importanza",
+   "darsi",
+   "___ importanza",
+   "Menare vanto della propria eccellenza"
+  ],
+  [
+   "senza indugio",
+   "indugio",
+   "Senza ___",
+   "Senza ritardo"
+  ],
+  [
+   "pian piano",
+   "piano",
+   "Pian ___",
+   "Lentamente"
+  ],
+  [
+   "farsi scudo",
+   "scudo",
+   "Farsi ___",
+   "Utilizzare come difesa"
+  ],
+  [
+   "farsi desiderare",
+   "farsi",
+   "___ desiderare",
+   "Essere poco propenso ad entrare in rapporto con qualcuno"
+  ],
+  [
+   "pescare nel torbido",
+   "torbido",
+   "Pescare nel ___",
+   "Tentare di approfittare da circostanze biasimevoli"
+  ],
+  [
+   "fare tabula rasa",
+   "tabula",
+   "Fare ___ rasa",
+   "Togliere del tutto"
+  ],
+  [
+   "senza batter ciglio",
+   "batter",
+   "Senza ___ ciglio",
+   "Rimanendo imperturbabile"
+  ],
+  [
+   "campanello d’allarme",
+   "allarme",
+   "Campanello d’___",
+   "Apparecchio a suoneria che serve ad avvisare di un imminente pericolo in fabbriche, banche e strutture varie"
+  ],
+  [
+   "far flanella",
+   "flanella",
+   "Far ___",
+   "Oziare mentre gli altri lavorano"
+  ],
+  [
+   "farsi suora",
+   "suora",
+   "Farsi ___",
+   "(di religiosa) pronunciare i voti ed entrare in una congregazione"
+  ],
+  [
+   "battere cassa",
+   "cassa",
+   "Battere ___",
+   "Richiedere un aiuto economico"
+  ],
+  [
+   "passare inosservato",
+   "passare",
+   "___ inosservato",
+   "Essere sfuggito all'attenzione dei presenti"
+  ],
+  [
+   "coi fiocchi",
+   "fiocchi",
+   "Coi ___",
+   "Di grande valore"
+  ],
+  [
+   "all’atto pratico",
+   "pratico",
+   "All’atto ___",
+   "Nella concreta realtà"
+  ],
+  [
+   "on the rocks",
+   "rocks",
+   "On the ___",
+   "Di liquore versato in un bicchiere su cubetti di ghiaccio"
+  ],
+  [
+   "aprire bottega",
+   "bottega",
+   "Aprire ___",
+   "Iniziare un lavoro commerciale"
+  ],
+  [
+   "ridurre all'osso",
+   "osso",
+   "Ridurre all'___",
+   "Ridurre all'essenziale"
+  ],
+  [
+   "chiudere bottega",
+   "bottega",
+   "Chiudere ___",
+   "Chiudere un esercizio commerciale"
+  ],
+  [
+   "dare forfait",
+   "forfait",
+   "Dare ___",
+   "Ritirarsi da una competizione sportiva"
+  ],
+  [
+   "rigare diritto",
+   "diritto",
+   "Rigare ___",
+   "Agire in modo impeccabile"
+  ],
+  [
+   "filare diritto",
+   "diritto",
+   "Filare ___",
+   "Compiere tassativamente le proprie incombenze"
+  ],
+  [
+   "frutto proibito",
+   "proibito",
+   "Frutto ___",
+   "Nella Bibbia, frutto dell’albero del bene e del male che mangiarono Adamo ed Eva compiendo il peccato originale"
+  ],
+  [
+   "mordere l'asfalto",
+   "asfalto",
+   "Mordere l'___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "stringere d’assedio",
+   "assedio",
+   "Stringere d’___",
+   "Definizione mancante; se vuoi, aggiungila tu"
+  ],
+  [
+   "rigare dritto",
+   "dritto",
+   "Rigare ___",
+   "Agire in modo impeccabile"
+  ],
+  [
+   "masticare amaro",
+   "amaro",
+   "Masticare ___",
+   "Essere incazzato, ma non darlo a vedere reprimendo la propria reazione"
+  ],
+  [
+   "passarla liscia",
+   "liscia",
+   "Passarla ___",
+   "Essere capace di sottarsi a una punizione"
+  ],
+  [
+   "sputare sentenze",
+   "sentenze",
+   "Sputare ___",
+   "Fornire pareri anche quando non cercati"
+  ],
+  [
+   "dichiarare forfait",
+   "forfait",
+   "Dichiarare ___",
+   "Ritirarsi da una competizione sportiva"
+  ],
+  [
+   "voltare gabbana",
+   "gabbana",
+   "Voltare ___",
+   "Modificare parere o partito particolarmente per basso interesse"
+  ],
+  [
+   "spinato allargato",
+   "spinato",
+   "___ allargato",
+   "Scanalato"
+  ],
+  [
+   "menare vanto",
+   "vanto",
+   "Menare ___",
+   "Mostrare compiacimento per se stessi"
+  ],
+  [
+   "mutare gabbana",
+   "gabbana",
+   "Mutare ___",
+   "Modificare parere o partito particolarmente per basso interesse"
+  ]
+ ],
+ "proverb": []
+}

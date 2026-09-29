@@ -1,0 +1,32 @@
+{
+  "name": "kelime-oyunu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p ${PORT:-3000}",
+    "test": "node --test tests/*.test.js",
+    "words:build": "node scripts/build-wordlist.mjs",
+    "db:setup": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/setup-db.mjs",
+    "words:build:en": "node scripts/build-wordlist-en.mjs",
+    "words:build:de": "node scripts/build-wordlist-wikt.mjs --lang=de",
+    "words:build:fr": "node scripts/build-wordlist-wikt.mjs --lang=fr",
+    "words:build:es": "node scripts/build-wordlist-wikt.mjs --lang=es",
+    "words:build:it": "node scripts/build-wordlist-wikt.mjs --lang=it",
+    "words:build:en-phrases": "node scripts/build-wordlist-wikt.mjs --lang=en",
+    "words:build:intl": "npm run words:build:de && npm run words:build:fr && npm run words:build:es && npm run words:build:it && npm run words:build:en-phrases"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "jose": "^6.0.11",
+    "mysql2": "^3.14.0",
+    "next": "^16.3.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

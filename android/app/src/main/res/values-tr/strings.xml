@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kelime Oyunu</string>
+    <string name="offline_title">Bağlantı yok</string>
+    <string name="offline_text">Kelime Oyunu internet gerektirir. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="share_title">Daveti paylaş</string>
+    <string name="channel_daily">Günlük hatırlatma</string>
+    <string name="reminder_title">Bugünün kelimeleri seni bekliyor</string>
+    <string name="reminder_body">Bugün henüz oynamadın. Günlük tabloya adını yazdır!</string>
+</resources>
