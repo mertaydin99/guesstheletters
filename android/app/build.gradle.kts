@@ -9,12 +9,12 @@ android {
     defaultConfig {
         // ⚠ Your app's unique id on Google Play. Change it once, before the first upload
         //   It can never change after the first upload.
-        applicationId = "com.guessletters.app"
+        applicationId = "com.guessletters"
         minSdk = 24
         targetSdk = 36
         // Raise both for every new upload to Google Play.
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 4
+        versionName = "1.1.1"
     }
 
     buildTypes {

@@ -156,6 +156,18 @@ export default function Menu({ username }) {
     else setMode(null);
   }
 
+  // The phone's back button in the Android app (components/AppBack.jsx): a later step → the step before.
+  useEffect(() => {
+    window.__menuBack = () => {
+      if (step === 1 || busy) return false;
+      back();
+      return true;
+    };
+    return () => {
+      delete window.__menuBack;
+    };
+  });
+
   return (
     <div className="menu">
       <h1>{t('hello', { name: username })}</h1>

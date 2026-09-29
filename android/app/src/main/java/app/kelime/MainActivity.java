@@ -263,9 +263,23 @@ public class MainActivity extends Activity {
         else webView.reload();
     }
 
+    /**
+     * The phone's back button: the page decides (components/AppBack.jsx) — close an open window, go
+     * to the previous menu step or page — and only answers "exit" on the home page's first step.
+     * Without an answer (offline screen, page still loading) the browser history is used.
+     */
     private void handleBack() {
-        if (webView.canGoBack()) webView.goBack();
-        else finish();
+        if (offline.getVisibility() == View.VISIBLE || splash.getVisibility() == View.VISIBLE) {
+            finish();
+            return;
+        }
+        webView.evaluateJavascript("(window.__guessBack ? window.__guessBack() : '')", result -> {
+            String answer = result == null ? "" : result.replace("\"", "");
+            if (answer.equals("handled")) return;
+            if (answer.equals("exit")) finish();
+            else if (webView.canGoBack()) webView.goBack();
+            else finish();
+        });
     }
 
     @SuppressWarnings("deprecation")

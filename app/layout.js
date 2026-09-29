@@ -5,6 +5,7 @@ import { t } from '@/lib/i18n';
 import LogoutButton from '@/components/LogoutButton';
 import ServiceWorker from '@/components/ServiceWorker';
 import BrandLink from '@/components/BrandLink';
+import AppBack from '@/components/AppBack';
 import OnlineCount from '@/components/OnlineCount';
 import { LangProvider, LanguageSwitch } from '@/components/LangProvider';
 import './globals.css';
@@ -32,6 +33,7 @@ export default async function RootLayout({ children }) {
     <html lang={lang}>
       <body>
         <LangProvider lang={lang}>
+          <AppBack />
           <header className="topbar">
             <BrandLink label={t(lang, 'home')} />
             <OnlineCount />

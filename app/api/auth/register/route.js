@@ -3,6 +3,7 @@ import { route, readJson } from '@/lib/api';
 import { createSession } from '@/lib/auth';
 import { query, isDuplicateError } from '@/lib/db';
 import { ApiError } from '@/lib/errors';
+import { isOffensiveUsername } from '@/lib/profanity';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const USERNAME_RE = /^[\p{L}\p{N}_.-]{3,20}$/u;
@@ -17,6 +18,10 @@ export const POST = route(
     if (!EMAIL_RE.test(email) || email.length > 191) throw new ApiError(400, 'Geçerli bir e-posta adresi girin.');
     if (!USERNAME_RE.test(username)) {
       throw new ApiError(400, 'Kullanıcı adı 3-20 karakter olmalı (harf, rakam, _ . -).');
+    }
+    // No swear words, slurs or staff-like names (lib/profanity.js).
+    if (isOffensiveUsername(username)) {
+      throw new ApiError(400, 'Bu kullanıcı adı kullanılamaz. Lütfen başka bir ad seçin.');
     }
     if (password.length < 8 || password.length > 72) throw new ApiError(400, 'Şifre 8-72 karakter olmalı.');
 

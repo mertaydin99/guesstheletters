@@ -14,6 +14,10 @@ import mysql from 'mysql2/promise';
 import { connectionOptions } from '../lib/db-config.js';
 import { LENGTHS, isTurkishLetters, letterCount, normalizeWord } from '../lib/turkish.js';
 import { isLettersFor, normalizeFor } from '../lib/lang.js';
+import { hasProfanity, isOffensiveWord } from '../lib/profanity.js';
+
+/** Secret words, clues, boards and hidden idiom words never include swear words (lib/profanity.js). */
+const polite = (lang) => (w) => !isOffensiveWord(w, lang);
 
 const WIKT_LANGS = { de: 'German', fr: 'French', es: 'Spanish', it: 'Italian' };
 
@@ -80,7 +84,7 @@ async function loadPhrases(conn, lang, file, normalize, isLetters) {
   for (const kind of ['idiom', 'proverb']) {
     const list = (phrases[kind] ?? [])
       .map(([phrase, answer, masked, meaning]) => [String(phrase), normalize(answer), String(masked), String(meaning)])
-      .filter(([phrase, answer]) => phrase.length <= 191 && isLetters(answer));
+      .filter(([phrase, answer]) => phrase.length <= 191 && isLetters(answer) && polite(lang)(answer) && !hasProfanity(phrase, lang));
     // The hidden words are ordinary game words (not in the classic or meaning pools).
     const answers = [...new Set(list.map(([, a]) => a))];
     await insertChunks(
@@ -111,7 +115,7 @@ async function loadSeeds(conn, lang, file, normalize) {
     console.log(`No ${file} yet: Kelime türet (${lang}) makes boards from an 8-letter word plus 2 letters.`);
     return;
   }
-  const words = [...new Set(list.map(normalize))].filter((w) => [...w].length === 10);
+  const words = [...new Set(list.map(normalize))].filter((w) => [...w].length === 10).filter(polite(lang));
   await conn.query('UPDATE words SET letters_seed = 0 WHERE lang = ?', [lang]);
   await insertChunks(
     conn,
@@ -195,7 +199,7 @@ async function main() {
 
   for (const n of LENGTHS) {
     const validWords = clean(valid[n], n);
-    const answerWords = clean(answers[n], n);
+    const answerWords = clean(answers[n], n).filter(polite('tr'));
 
     // Every secret word must also be accepted as a guess.
     await insertChunks(
@@ -230,7 +234,7 @@ async function main() {
       const n = Number(len);
       const rows = (list ?? [])
         .map(([w, clue]) => [normalizeWord(w), clue])
-        .filter(([w]) => isTurkishLetters(w) && letterCount(w) === n)
+        .filter(([w]) => isTurkishLetters(w) && letterCount(w) === n && polite('tr')(w))
         .map(([w, clue]) => [w, n, 0, 1, clue ?? null]);
       // New words join with active = 0 (not in the classic pool); existing words keep their classic flag.
       await insertChunks(
@@ -310,7 +314,7 @@ async function loadWiktionaryLanguage(conn, lang) {
 
   for (const [len, list] of Object.entries(answers)) {
     const n = Number(len);
-    const words = cleanLang(list, n);
+    const words = cleanLang(list, n).filter(polite(lang));
     await conn.query('UPDATE words SET active = 0 WHERE word_length = ? AND lang = ?', [n, lang]);
     await insertChunks(
       conn,
@@ -328,7 +332,7 @@ async function loadWiktionaryLanguage(conn, lang) {
       const n = Number(len);
       const rows = (list ?? [])
         .map(([w, clue]) => [norm(w), clue])
-        .filter(([w, clue]) => clue && isLettersFor(lang, w) && letterCount(w) === n);
+        .filter(([w, clue]) => clue && isLettersFor(lang, w) && letterCount(w) === n && polite(lang)(w));
       await insertChunks(
         conn,
         'INSERT INTO words (lang, word, word_length, active, meaning_active, clue) VALUES ? ' +
@@ -372,7 +376,7 @@ async function loadEnglish(conn) {
 
   for (const [len, list] of Object.entries(answers)) {
     const n = Number(len);
-    const words = clean(list, n);
+    const words = clean(list, n).filter(polite('en'));
     await conn.query(`UPDATE words SET active = 0 WHERE word_length = ? AND lang = 'en'`, [n]);
     await insertChunks(
       conn,
@@ -385,7 +389,7 @@ async function loadEnglish(conn) {
     await conn.query(`UPDATE words SET meaning_active = 0 WHERE lang = 'en'`);
     for (const [len, list] of Object.entries(meaning)) {
       const n = Number(len);
-      const rows = (list ?? []).map(([w, clue]) => [String(w).toLowerCase(), clue]).filter(([w]) => /^[a-z]+$/.test(w) && w.length === n);
+      const rows = (list ?? []).map(([w, clue]) => [String(w).toLowerCase(), clue]).filter(([w]) => /^[a-z]+$/.test(w) && w.length === n && polite('en')(w));
       // Clues are filled in from dictionaryapi.dev the first time each word is played.
       await insertChunks(
         conn,
