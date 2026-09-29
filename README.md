@@ -156,8 +156,8 @@ npm run db:setup
   words, ranked by how many languages Wiktionary translates them into (well-known phrases are translated widely):
   up to 1500 idioms and 700 proverbs. The hidden word is a content word of 3-8 letters (German nouns preferred,
   never the leading verb of an idiom); the meaning never contains it.
-- **Letters:** German keeps Ä Ö Ü (ß is written SS), Spanish keeps Ñ; other accents are dropped
-  (école → ECOLE). Keyboards: German QWERTZ, French AZERTY, Spanish and Italian QWERTY.
+- **Letters:** every accented letter is a letter of its own, with its own key: German Ä Ö Ü ẞ, French É È Ê Ë À Â Î Ï Ô Û Ù Ü Ç, Spanish Ñ Á É Í Ó Ú Ü, Italian À È É Ì Ò Ù (É is not E, so it isn't green for an E). Words with any other letter are left out; œ/æ are written oe/ae. (Changed in the GuessLetters update: rebuild the lists with `npm run words:build:intl`, then `npm run db:setup`.) Keyboards: German QWERTZ, French AZERTY,
+  Spanish and Italian QWERTY, each with its accented letters.
 - **Accepted guesses:** every word and inflected form of the language in its Wiktionary (loaded into
   `valid_words_intl`); anything else is asked to that language's Wiktionary API once (`lib/wiktionary.js`) and
   remembered, so every real word counts.

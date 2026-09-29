@@ -270,6 +270,9 @@ async function main() {
  * German, French, Spanish, Italian word lists from data/<lang> (built from that language's Wiktionary
  * by "npm run words:build:<lang>"): accepted guesses, secret words, meaning clues, idioms, proverbs, boards.
  */
+/** Letters that only lists built with accented letters contain. */
+const NEW_LETTERS = { de: 'ß', fr: 'éèêëàâîïôûùç', es: 'áéíóú', it: 'àèéìòù' };
+
 async function loadWiktionaryLanguage(conn, lang) {
   const dir = `data/${lang}`;
   const valid = await readJson(`${dir}/valid-words.json`);
@@ -280,6 +283,22 @@ async function loadWiktionaryLanguage(conn, lang) {
   }
   const norm = (w) => normalizeFor(lang, w);
   const cleanLang = (list, n) => [...new Set((list ?? []).map(norm))].filter((w) => isLettersFor(lang, w) && letterCount(w) === n);
+
+  // Lists built before accented letters became letters of their own (école was stored as ecole) have
+  // no accented word at all: loading them would give words that can't be typed the new way.
+  // (Letters the old lists already had — German ä ö ü, Spanish ñ — don't count.)
+  const accented = new RegExp(`[${NEW_LETTERS[lang]}]`);
+  if (!Object.values(valid).some((list) => (list ?? []).some((w) => accented.test(norm(w))))) {
+    console.log(
+      `\n⚠ ${WIKT_LANGS[lang]}: the word lists in ${dir} are from before accented letters were added.\n` +
+        `  Rebuild them first: npm run words:build:${lang} (uses the saved download in data/.cache), then run db:setup again.\n` +
+        `  ${WIKT_LANGS[lang]} keeps its current words in the database until then.`,
+    );
+    return;
+  }
+  // Accepted guesses are loaded fresh (old accent-free forms like "ecole" must go); words found
+  // through the Wiktionary API during play are simply asked again when needed.
+  await conn.query('DELETE FROM valid_words_intl WHERE lang = ?', [lang]);
 
   let accepted = 0;
   for (const [len, list] of Object.entries(valid)) {

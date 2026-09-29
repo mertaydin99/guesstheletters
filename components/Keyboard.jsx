@@ -1,4 +1,4 @@
-import { keyboardRows } from '@/lib/lang';
+import { isAccentRow, keyboardRows } from '@/lib/lang';
 
 const RANK = { absent: 1, present: 2, correct: 3 };
 const STATUS = { g: 'correct', y: 'present', b: 'absent' };
@@ -15,12 +15,15 @@ export function letterStatuses(guesses) {
   return out;
 }
 
-/** On-screen keyboard: Turkish Q layout (no Q/W/X) or English QWERTY, by the game's language. */
+/**
+ * On-screen keyboard in the game's language, with every letter of its alphabet (accented letters in
+ * their own row on top for French, Spanish and Italian).
+ */
 export default function Keyboard({ statuses, onKey, disabled, lang = 'tr', label = 'Klavye', enterLabel = 'GİR' }) {
   return (
     <div className={`keyboard ${lang}`} aria-label={label}>
       {keyboardRows(lang).map((row, i) => (
-        <div key={i} className="krow">
+        <div key={i} className={`krow ${isAccentRow(row) ? 'accents' : ''}`}>
           {row.map((k) => (
             <button
               key={k}

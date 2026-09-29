@@ -347,7 +347,11 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
 .key.present { background: var(--present); color: var(--on-color); border-color: transparent; box-shadow: 0 3px 0 #a5731a; }
 .key.absent { background: var(--absent); color: var(--on-color); border-color: transparent; box-shadow: 0 3px 0 #756b5c; opacity: 0.85; }
 /* 9-key middle rows (English, Italian): indent so keys keep the top row's width. */
-.keyboard.en .krow:nth-child(2), .keyboard.it .krow:nth-child(2) { padding: 0 5%; }
+.keyboard.en .krow:nth-child(2), .keyboard.it .krow:nth-child(3) { padding: 0 5%; }
+/* Accented letters (French, Spanish, Italian): a slightly lower row of keys above the letters. */
+.krow.accents { padding: 0 8%; }
+.keyboard.fr .krow.accents + .krow.accents { padding: 0 14%; }
+.krow.accents .key { height: 44px; font-size: 0.95rem; }
 
 /* Results */
 .results { width: 100%; }
@@ -423,6 +427,8 @@ tr.me td { background: var(--accent-soft); }
   .choices, .choices.three { grid-template-columns: 1fr; }
   .key { height: 52px; font-size: 0.95rem; }
   .krow { gap: 4px; }
+  .krow.accents .key { height: 40px; font-size: 0.9rem; }
+  .keyboard.fr .krow.accents .key { height: 36px; }
   .invite { flex-direction: column; }
 }
 

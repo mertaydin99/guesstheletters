@@ -93,9 +93,9 @@ test('masking a word and its forms in a definition', () => {
   assert.equal(maskWord('de', 'Straßen der Stadt', 'Straße'), '___ der Stadt');
 });
 
-test('Wiktionary API check: accented titles, language sections, errors', async () => {
+test('Wiktionary API check: accented words, language sections, errors', async () => {
   const { lookupWiktionary, directTitles } = await import('../lib/wiktionary.js');
-  assert.deepEqual(directTitles('de', 'strasse'), ['strasse', 'Strasse', 'straße', 'Straße']);
+  assert.deepEqual(directTitles('de', 'straße'), ['straße', 'Straße']);
   const pagesFor = {
     'école': '== {{langue|fr}} ==\n=== {{S|nom|fr}} ===\n# Établissement …',
     'ecole': null,
@@ -109,7 +109,7 @@ test('Wiktionary API check: accented titles, language sections, errors', async (
     const u = new URL(url);
     if (u.searchParams.get('list') === 'search') {
       const q = u.searchParams.get('srsearch');
-      const hits = { ecole: ['école', 'école normale'], strasse: ['Straße'], home: ['home'], xyzq: [] }[q] ?? [];
+      const hits = { 'école': ['école', 'école normale'], ecole: ['école', 'école normale'], 'straße': ['Straße'], strasse: ['Straße'], home: ['home'], xyzq: [] }[q] ?? [];
       return { ok: true, json: async () => ({ query: { search: hits.map((title) => ({ title })) } }) };
     }
     const titles = u.searchParams.get('titles').split('|');
@@ -124,8 +124,11 @@ test('Wiktionary API check: accented titles, language sections, errors', async (
       }),
     };
   };
-  assert.equal((await lookupWiktionary('fr', 'ecole', { fetchImpl: fakeFetch })).status, 'found');
-  assert.equal((await lookupWiktionary('de', 'strasse', { fetchImpl: fakeFetch })).status, 'found');
+  assert.equal((await lookupWiktionary('fr', 'école', { fetchImpl: fakeFetch })).status, 'found');
+  assert.equal((await lookupWiktionary('de', 'straße', { fetchImpl: fakeFetch })).status, 'found');
+  // Accents are letters of their own: "ecole" (no accent) is not the word "école", "strasse" not "Straße".
+  assert.equal((await lookupWiktionary('fr', 'ecole', { fetchImpl: fakeFetch })).status, 'not_found');
+  assert.equal((await lookupWiktionary('de', 'strasse', { fetchImpl: fakeFetch })).status, 'not_found');
   // A page that only has an English section is not a French word.
   assert.equal((await lookupWiktionary('fr', 'home', { fetchImpl: fakeFetch })).status, 'not_found');
   assert.equal((await lookupWiktionary('it', 'xyzq', { fetchImpl: fakeFetch })).status, 'not_found');
