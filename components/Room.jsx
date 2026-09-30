@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { NEW_GAME_HREF } from '@/lib/last-step';
 import { useRouter } from 'next/navigation';
 import { api, formatSeconds, gameLabel } from '@/lib/client';
 import Game from './Game';
@@ -209,7 +210,7 @@ export default function Room({ code }) {
           ) : (
             <div className="card center">
               <p>{t('roomOver')}</p>
-              <Link href="/" className="button primary">
+              <Link href={NEW_GAME_HREF} className="button primary">
                 {t('newGame')}
               </Link>
             </div>
@@ -258,7 +259,7 @@ export default function Room({ code }) {
             </table>
           )}
           {!open && myGameId && (
-            <Link href="/" className="button primary full">
+            <Link href={NEW_GAME_HREF} className="button primary full">
               {t('newGame')}
             </Link>
           )}

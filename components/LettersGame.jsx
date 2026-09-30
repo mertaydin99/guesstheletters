@@ -3,6 +3,7 @@
 import Tutorial, { HelpButton, useTutorial } from './Tutorial';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { NEW_GAME_HREF } from '@/lib/last-step';
 import { api, formatSeconds, gameLabel } from '@/lib/client';
 import { keyToLetter, langOf } from '@/lib/lang';
 
@@ -260,7 +261,7 @@ function LettersResults({ game, found, inRoom, t }) {
 
       <div className="actions">
         {!inRoom && (
-          <Link href="/" className="button primary">
+          <Link href={NEW_GAME_HREF} className="button primary">
             {t('newGame')}
           </Link>
         )}

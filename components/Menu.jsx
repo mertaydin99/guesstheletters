@@ -25,6 +25,7 @@ import { SHOW_MATCHMAKING } from '@/lib/features';
 import Tutorial from './Tutorial';
 import NotificationPrompt from './NotificationPrompt';
 import { LanguageSwitch, useLang } from './LangProvider';
+import { lastStep, saveLastStep } from '@/lib/last-step';
 
 // Values of `length` for the extra cards on the length screen.
 const MEANING = 'meaning';
@@ -53,6 +54,15 @@ export default function Menu({ username }) {
       setLength(state?.glLength ?? null);
       setError(null);
     };
+    // "Yeni oyun" after a game (lib/last-step.js): open the step the game was started from. The
+    // steps before it are put in the history, so Back still walks through them.
+    const again = new URLSearchParams(window.location.search).get('again') === '1';
+    const saved = again ? lastStep() : null;
+    if (again) window.history.replaceState({ glDepth: 0 }, '', window.location.pathname + window.location.hash);
+    if (saved) {
+      window.history.pushState({ glMode: saved.mode, glLength: null, glDepth: 1 }, '');
+      if (saved.length !== null) window.history.pushState({ glMode: saved.mode, glLength: saved.length, glDepth: 2 }, '');
+    }
     show(window.history.state);
     const onPop = (e) => show(e.state);
     // The logo was clicked while on this page: back to the first step.
@@ -156,6 +166,7 @@ export default function Menu({ username }) {
   async function run(body) {
     setBusy(true);
     setError(null);
+    saveLastStep(mode, length);
     try {
       const withLang = { ...body, lang };
       if (mode === 'solo') {

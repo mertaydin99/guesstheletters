@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { NEW_GAME_HREF } from '@/lib/last-step';
 import { api, formatSeconds } from '@/lib/client';
 import PlayerName from './PlayerName';
 import { useLang } from './LangProvider';
@@ -219,7 +220,7 @@ function Result({ result, lastEvent, t, lang }) {
         {t('yourPoints')} <strong>{result.myPoints}</strong>
       </p>
       <div className="actions">
-        <Link href="/" className="button primary">
+        <Link href={NEW_GAME_HREF} className="button primary">
           {t('newGame')}
         </Link>
         <Link href={`/leaderboard?mode=liar&lang=${lang}`} className="button">

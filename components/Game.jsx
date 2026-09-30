@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { NEW_GAME_HREF } from '@/lib/last-step';
 import { api, formatSeconds, gameLabel } from '@/lib/client';
 import { keyToLetter, langOf, LOCALES, upperLettersFor } from '@/lib/lang';
 import { hintCostPercent } from '@/lib/scoring';
@@ -372,7 +373,7 @@ function Results({ game, elapsed, inRoom, t }) {
       </ul>
       {!inRoom && (
         <div className="actions">
-          <Link href="/" className="button primary">
+          <Link href={NEW_GAME_HREF} className="button primary">
             {t('newGame')}
           </Link>
           <Link href={`/leaderboard${board.toString() ? `?${board}` : ''}`} className="button">
