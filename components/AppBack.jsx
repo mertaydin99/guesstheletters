@@ -67,6 +67,22 @@ export function BackButton({ label }) {
     return () => window.removeEventListener('kelime:menustep', read);
   }, [pathname]);
 
+  // The button stays just under the top bar while the page scrolls (position: sticky in
+  // globals.css); the top bar's height changes with the screen width, so it is measured here.
+  useEffect(() => {
+    const bar = document.querySelector('.topbar');
+    if (!bar) return undefined;
+    const set = () => document.documentElement.style.setProperty('--topbar-h', `${Math.round(bar.getBoundingClientRect().height)}px`);
+    set();
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(set) : null;
+    ro?.observe(bar);
+    window.addEventListener('resize', set);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', set);
+    };
+  }, []);
+
   const home = pathname === '/';
   if (home && menuStep <= 1) return null;
   const onClick = () => {
