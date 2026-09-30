@@ -191,6 +191,19 @@ export default function Menu({ username }) {
     else setMode(null);
   }
 
+  // The big back button at the top left (components/AppBack.jsx) shows on every step but the first.
+  useEffect(() => {
+    window.__menuStep = step;
+    window.dispatchEvent(new Event('kelime:menustep'));
+  }, [step]);
+  useEffect(
+    () => () => {
+      window.__menuStep = 1;
+      window.dispatchEvent(new Event('kelime:menustep'));
+    },
+    [],
+  );
+
   // The phone's back button in the Android app (components/AppBack.jsx): a later step → the step before.
   useEffect(() => {
     window.__menuBack = () => {
@@ -322,15 +335,9 @@ export default function Menu({ username }) {
       {tourOpen && <Tutorial all onClose={() => setTourOpen(false)} />}
       <NotificationPrompt />
       <div className="menu-footer">
-        {step > 1 ? (
-          <button className="link-button" onClick={back} disabled={busy}>
-            {t('back')}
-          </button>
-        ) : (
-          <button type="button" className="link-button" onClick={() => setTourOpen(true)}>
-            {t('howToPlay')}
-          </button>
-        )}
+        <button type="button" className="link-button" onClick={() => setTourOpen(true)}>
+          {t('howToPlay')}
+        </button>
         <Link href="/leaderboard">{t('leaderboardLink')}</Link>
       </div>
 

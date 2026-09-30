@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 
 // What the phone's back button does in the Android app (MainActivity asks window.__guessBack()):
@@ -50,16 +50,33 @@ export default function AppBack() {
 }
 
 /**
- * The big back button at the top left of every page except the home page (website and app):
- * the page before this one, or the home page when the visit started here (a shared link).
+ * The big back button at the top left of every screen but the main one (website and app):
+ *   other pages          → the page before this one, or the home page when the visit started there
+ *   home page menu steps → the previous step (letter count → mode, single/serial → letter count)
+ *   home page, first step (the main screen) → no button
  */
 export function BackButton({ label }) {
   const pathname = usePathname();
   const router = useRouter();
-  if (pathname === '/') return null;
+  const [menuStep, setMenuStep] = useState(1);
+
+  useEffect(() => {
+    const read = () => setMenuStep(Number(window.__menuStep) || 1);
+    read();
+    window.addEventListener('kelime:menustep', read);
+    return () => window.removeEventListener('kelime:menustep', read);
+  }, [pathname]);
+
+  const home = pathname === '/';
+  if (home && menuStep <= 1) return null;
+  const onClick = () => {
+    if (home) {
+      if (typeof window.__menuBack === 'function') window.__menuBack();
+    } else goBack(router);
+  };
   return (
     <div className="backbar">
-      <button type="button" className="back-button" onClick={() => goBack(router)} aria-label={label}>
+      <button type="button" className="back-button" onClick={onClick} aria-label={label}>
         <span className="back-arrow" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
