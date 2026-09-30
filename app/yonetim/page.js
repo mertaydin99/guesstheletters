@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { getUser } from '@/lib/auth';
 import { isAdmin, openReports } from '@/lib/moderation';
 import ReportActions from '@/components/ReportActions';
+import AdminBan from '@/components/AdminBan';
 
 export const metadata = { title: 'Yönetim · Bildirimler', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -23,7 +24,9 @@ export default async function AdminPage() {
   const reports = await openReports();
   return (
     <main className="page stack">
-      <h1>Bildirimler ({reports.length})</h1>
+      <h1>Yönetim</h1>
+      <AdminBan />
+      <h2>Bildirimler ({reports.length})</h2>
       {reports.length === 0 && <p className="muted">Açık bildirim yok.</p>}
       {reports.map((r) => (
         <div key={r.id} className="card admin-report">

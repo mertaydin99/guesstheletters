@@ -23,7 +23,7 @@ import { LENGTHS } from '@/lib/turkish';
 import { waitingFor } from '@/lib/match-rules';
 import { SHOW_MATCHMAKING } from '@/lib/features';
 import Tutorial from './Tutorial';
-import ReminderBanner from './ReminderBanner';
+import NotificationPrompt from './NotificationPrompt';
 import { LanguageSwitch, useLang } from './LangProvider';
 
 // Values of `length` for the extra cards on the length screen.
@@ -44,16 +44,46 @@ export default function Menu({ username }) {
   const [busy, setBusy] = useState(false);
   const [tourOpen, setTourOpen] = useState(false); // "How to play": every mode
 
-  // The logo was clicked while on this page: back to the first step.
+  // Each menu step is an entry in the browser's history, so the phone's back button (website and
+  // app) and the browser's back arrow go to the previous step instead of leaving the site.
+  // Coming back from a game shows the step the player left from.
   useEffect(() => {
-    const reset = () => {
-      setMode(null);
-      setLength(null);
+    const show = (state) => {
+      setMode(state?.glMode ?? null);
+      setLength(state?.glLength ?? null);
       setError(null);
     };
+    show(window.history.state);
+    const onPop = (e) => show(e.state);
+    // The logo was clicked while on this page: back to the first step.
+    const reset = () => {
+      const depth = Number(window.history.state?.glDepth ?? 0);
+      if (depth > 0) window.history.go(-depth);
+      else show(null);
+    };
+    window.addEventListener('popstate', onPop);
     window.addEventListener('kelime:home', reset);
-    return () => window.removeEventListener('kelime:home', reset);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('kelime:home', reset);
+    };
   }, []);
+
+  /** Go one step further in the menu, and remember it in the history. */
+  function remember(nextMode, nextLength) {
+    const depth = Number(window.history.state?.glDepth ?? 0) + 1;
+    window.history.pushState({ glMode: nextMode, glLength: nextLength, glDepth: depth }, '');
+  }
+  function goMode(value) {
+    remember(value, null);
+    setMode(value);
+    setError(null);
+  }
+  function goLength(value) {
+    remember(mode, value);
+    setLength(value);
+    setError(null);
+  }
 
   const step = !mode ? 1 : !length ? 2 : 3;
   // "Oyuncu bul" (lobby matchmaking): see lib/features.js.
@@ -152,6 +182,11 @@ export default function Menu({ username }) {
 
   function back() {
     setError(null);
+    // the step was remembered in the history: going back there keeps browser and menu in step
+    if (Number(window.history.state?.glDepth ?? 0) > 0) {
+      window.history.back();
+      return;
+    }
     if (step === 3) setLength(null);
     else setMode(null);
   }
@@ -188,7 +223,7 @@ export default function Menu({ username }) {
       {step === 1 && (
         <div className={MODES.length === 3 ? 'choices three' : 'choices'}>
           {MODES.map((m) => (
-            <button key={m.value} className="choice" onClick={() => setMode(m.value)}>
+            <button key={m.value} className="choice" onClick={() => goMode(m.value)}>
               <strong>{m.title}</strong>
               <span>{m.text}</span>
             </button>
@@ -199,28 +234,28 @@ export default function Menu({ username }) {
       {step === 2 && (
         <div className="choices three">
           {LENGTHS.map((n) => (
-            <button key={n} className="choice" onClick={() => setLength(n)}>
+            <button key={n} className="choice" onClick={() => goLength(n)}>
               <strong>{t('nLetters', { n })}</strong>
               <span>{t('maxPoints', { p: BASE_POINTS[n] })}</span>
               {badge({ mode: 'classic', length: n })}
             </button>
           ))}
-          <button className="choice mix-card" onClick={() => setLength(MIX)}>
+          <button className="choice mix-card" onClick={() => goLength(MIX)}>
             <strong>{t('mixTitle')}</strong>
             <span>{t('mixText')}</span>
             {badge({ mode: 'classic', length: 0 })}
           </button>
-          <button className="choice meaning-card" onClick={() => setLength(MEANING)}>
+          <button className="choice meaning-card" onClick={() => goLength(MEANING)}>
             <strong>{t('meaningTitle')}</strong>
             <span>{t('meaningText', { n: MEANING_MAX_GUESSES })}</span>
             {badge({ mode: 'meaning' })}
           </button>
-          <button className="choice idiom-card" onClick={() => setLength(IDIOM)}>
+          <button className="choice idiom-card" onClick={() => goLength(IDIOM)}>
             <strong>{t('idiomTitle')}</strong>
             <span>{t('idiomText', { n: MEANING_MAX_GUESSES })}</span>
             {badge({ mode: 'idiom' })}
           </button>
-          <button className="choice proverb-card" onClick={() => setLength(PROVERB)}>
+          <button className="choice proverb-card" onClick={() => goLength(PROVERB)}>
             <strong>{t('proverbTitle')}</strong>
             <span>{t('proverbText', { n: MEANING_MAX_GUESSES })}</span>
             {badge({ mode: 'proverb' })}
@@ -233,7 +268,7 @@ export default function Menu({ username }) {
           <button
             className="choice opponent-card"
             disabled={mode === 'solo'}
-            onClick={() => setLength(OPPONENT)}
+            onClick={() => goLength(OPPONENT)}
             title={mode === 'solo' ? t('multiOnly') : undefined}
           >
             <strong>{t('opponentTitle')}</strong>
@@ -285,7 +320,7 @@ export default function Menu({ username }) {
       {error && <p className="alert">{error}</p>}
 
       {tourOpen && <Tutorial all onClose={() => setTourOpen(false)} />}
-      <ReminderBanner />
+      <NotificationPrompt />
       <div className="menu-footer">
         {step > 1 ? (
           <button className="link-button" onClick={back} disabled={busy}>

@@ -15,6 +15,7 @@ import { connectionOptions } from '../lib/db-config.js';
 import { LENGTHS, isTurkishLetters, letterCount, normalizeWord } from '../lib/turkish.js';
 import { isLettersFor, normalizeFor } from '../lib/lang.js';
 import { hasProfanity, isOffensiveWord } from '../lib/profanity.js';
+import { removeUser } from '../lib/account.js';
 
 /** Secret words, clues, boards and hidden idiom words never include swear words (lib/profanity.js). */
 const polite = (lang) => (w) => !isOffensiveWord(w, lang);
@@ -158,6 +159,32 @@ async function migrate(conn) {
   }
 }
 
+/**
+ * Accounts closed from a report before v1.5 were only marked banned_at, so their games still
+ * counted on the leaderboards. Delete them now like a ban does today (data gone, email and
+ * username kept in banned_accounts so they can't sign up again).
+ */
+async function purgeBannedAccounts(conn) {
+  const [users] = await conn.query('SELECT id, email, username, banned_at FROM users WHERE banned_at IS NOT NULL');
+  for (const u of users) {
+    await conn.beginTransaction();
+    try {
+      await conn.query(
+        `INSERT INTO banned_accounts (email, username, banned_by, banned_at) VALUES (?, ?, 'report', ?)
+         ON DUPLICATE KEY UPDATE username = VALUES(username)`,
+        [u.email, u.username, u.banned_at],
+      );
+      await conn.query(`UPDATE reports SET status = 'done', handled_at = NOW() WHERE reported_id = ? AND status = 'open'`, [u.id]);
+      await removeUser(conn, u.id);
+      await conn.commit();
+    } catch (err) {
+      await conn.rollback();
+      throw err;
+    }
+  }
+  if (users.length) console.log(`Deleted ${users.length} closed (banned) account(s) and their data.`);
+}
+
 async function main() {
   const conn = await mysql.createConnection(connectionOptions({ multipleStatements: true }));
   console.log('Connected.');
@@ -187,6 +214,7 @@ async function main() {
     await conn.query('ALTER TABLE room_players ADD KEY idx_room_players_user (user_id)');
     console.log('Added index room_players(user_id).');
   }
+  await purgeBannedAccounts(conn);
   console.log('Tables are ready.');
 
   const valid = await readJson('data/valid-words.json');

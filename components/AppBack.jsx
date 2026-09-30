@@ -12,6 +12,12 @@ import { usePathname, useRouter } from 'next/navigation';
 
 const visited = []; // pages opened in this visit, newest last (survives page changes, not a reload)
 
+/** The previous page of this visit, or the home page when this is the first one. */
+function goBack(router) {
+  if (visited.length > 1) window.history.back();
+  else router.replace('/');
+}
+
 export default function AppBack() {
   const pathname = usePathname();
   const router = useRouter();
@@ -32,8 +38,7 @@ export default function AppBack() {
       if (current.current === '/') {
         return typeof window.__menuBack === 'function' && window.__menuBack() ? 'handled' : 'exit';
       }
-      if (visited.length > 1) window.history.back();
-      else router.replace('/');
+      goBack(router);
       return 'handled';
     };
     return () => {
@@ -42,4 +47,26 @@ export default function AppBack() {
   }, [router]);
 
   return null;
+}
+
+/**
+ * The big back button at the top left of every page except the home page (website and app):
+ * the page before this one, or the home page when the visit started here (a shared link).
+ */
+export function BackButton({ label }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  if (pathname === '/') return null;
+  return (
+    <div className="backbar">
+      <button type="button" className="back-button" onClick={() => goBack(router)} aria-label={label}>
+        <span className="back-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+        <span className="back-label">{label}</span>
+      </button>
+    </div>
+  );
 }

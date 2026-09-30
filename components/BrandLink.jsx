@@ -10,9 +10,13 @@ import { BRAND_NAME, BRAND_WORDS } from '@/lib/brand';
  */
 export default function BrandLink({ label }) {
   const pathname = usePathname();
-  function onClick() {
-    // On the home page itself a link to "/" changes nothing, so tell the menu to go back to step 1.
-    if (pathname === '/') window.dispatchEvent(new Event('kelime:home'));
+  function onClick(e) {
+    // On the home page itself: no page change, the menu goes back to its first step (through the
+    // history, so the back button still works as expected).
+    if (pathname === '/') {
+      e.preventDefault();
+      window.dispatchEvent(new Event('kelime:home'));
+    }
     window.scrollTo(0, 0);
   }
   return (

@@ -263,3 +263,15 @@ CREATE TABLE IF NOT EXISTS user_blocks (
   KEY idx_user_blocks_blocked (blocked_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+
+-- Players banned from /yonetim ("Yasakla ve sil"): their account and data are deleted, and the
+-- email address and username are kept here so they can't sign up again with them.
+CREATE TABLE IF NOT EXISTS banned_accounts (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email      VARCHAR(191) NOT NULL,
+  username   VARCHAR(40) NOT NULL,
+  banned_by  VARCHAR(40) NULL,
+  banned_at  DATETIME NOT NULL,
+  UNIQUE KEY uq_banned_email (email),
+  KEY idx_banned_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

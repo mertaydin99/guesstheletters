@@ -4,6 +4,7 @@ import { getAccount } from '@/lib/account';
 import { getLang } from '@/lib/lang-server';
 import { t } from '@/lib/i18n';
 import DeleteAccount from '@/components/DeleteAccount';
+import ChangePassword from '@/components/ChangePassword';
 import BlockedList from '@/components/BlockedList';
 import ReminderSettings from '@/components/ReminderSettings';
 
@@ -42,6 +43,7 @@ export default async function AccountPage() {
           <strong>{t(lang, 'emailLabel')}</strong> {account.email}
         </p>
       </div>
+      <ChangePassword />
       <ReminderSettings />
       <BlockedList />
       <DeleteAccount />

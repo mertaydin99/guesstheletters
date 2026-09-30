@@ -217,6 +217,16 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
   background: var(--bad-bg); border: 1px solid var(--danger); color: var(--danger);
   padding: 10px 12px; border-radius: 10px;
 }
+/* Good news (account created, password changed): green, with a tick */
+.success {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--good-bg); border: 1px solid var(--correct); color: var(--correct);
+  padding: 10px 12px; border-radius: 10px; animation: success-in 0.25s ease-out;
+}
+.success svg { flex: none; margin-top: 1px; }
+.success span { color: var(--ink); }
+.success strong { color: var(--correct); }
+@keyframes success-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 .tabs { display: flex; gap: 6px; margin-bottom: 16px; }
 .tabs button { flex: 1; box-shadow: none; }
@@ -662,11 +672,92 @@ button.danger-outline { border-color: var(--danger); color: var(--danger); backg
 .demo-roles .role .word { font-size: 1.2rem; }
 .demo-roles .role.imposter { font-size: 2rem; font-weight: 800; font-family: var(--serif); color: var(--danger); }
 .demo-chat { height: auto; width: 100%; text-align: left; }
-.push-banner { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; border-left: 6px solid var(--correct); }
-.push-banner p { margin: 0; }
-.push-banner .actions { justify-content: flex-start; }
+.notif-prompt { text-align: center; align-items: center; max-width: 360px; animation: notif-in 0.22s ease-out; }
+.notif-prompt h2 { margin: 0; font-size: 1.3rem; }
+.notif-prompt p { margin: 0; }
+.notif-bell { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-color); box-shadow: 0 3px 0 var(--accent-dark); }
+.notif-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 4px; }
+.notif-actions button { width: 100%; padding: 12px 16px; }
+@keyframes notif-in { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: none; } }
 .push-settings { display: flex; flex-direction: column; gap: 8px; }
 .push-settings h2 { margin-bottom: 4px; }
 .push-settings label.check { margin: 0; }
 .reminder-time { display: flex; align-items: center; gap: 10px; margin: 0; }
 .reminder-time input { width: auto; margin: 0; }
+
+/* /yonetim: find and ban a player */
+.admin-ban h2 { margin: 0; }
+.admin-ban-form { display: flex; gap: 8px; }
+.admin-ban-form input { flex: 1; min-width: 0; margin: 0; }
+.admin-ban-form button { flex: none; padding: 0 20px; }
+.admin-player { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: var(--paper-deep); border: 1px dashed var(--card-edge); }
+.admin-player-name { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+.admin-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; font-size: 0.92rem; }
+.admin-facts dt { color: var(--ink-soft); }
+.admin-facts dd { margin: 0; overflow-wrap: anywhere; }
+.notice { margin: 0; padding: 10px 12px; border-radius: 10px; background: rgba(46, 125, 107, 0.12); border: 1px solid var(--correct); color: var(--ink); }
+
+/* ── Touch and small-screen comfort ───────────────────────────────────────── */
+/* No double-tap-zoom delay and no grey flash when tapping buttons, keys and links. */
+button, .button, a, .key, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Keyboard users see where they are. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Keys feel pressed. */
+.key { transition: transform 0.06s, box-shadow 0.06s, background 0.15s; }
+.key:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--card-shadow); }
+/* Phones don't zoom into a field when it gets focus (text at least 16px). */
+input, select, textarea { font-size: max(16px, 1em); }
+
+/* Wider menu on bigger screens, so the three mode cards aren't squeezed. */
+@media (min-width: 700px) {
+  .page.narrow:has(> .menu) { max-width: 760px; }
+}
+
+/* Phones: the game fills the screen and the keyboard sits at the bottom, within thumb reach, and
+   stays visible when the board is taller than the screen. */
+@media (max-width: 560px) {
+  .page:has(> .game) { padding-bottom: 12px; }
+  .page > .game { min-height: calc(100dvh - 96px); }
+  .game > .keyboard {
+    margin-top: auto; position: sticky; bottom: 0; z-index: 5;
+    padding: 8px 0 calc(6px + env(safe-area-inset-bottom)); background: var(--paper);
+  }
+}
+
+/* Touch screens: small buttons and links get a finger-sized target. */
+@media (pointer: coarse) {
+  .help-button { width: 36px; height: 36px; font-size: 1.05rem; }
+  .menu-footer a, .menu-footer .link-button { display: inline-block; padding: 10px 2px; }
+  .footer a { display: inline-block; padding: 8px 4px; }
+  .lang-select { min-height: 36px; }
+  .link-button { min-height: 36px; }
+}
+
+/* Account page: change password */
+.pw-card h2 { margin-top: 0; }
+.pw-card > * + * { margin-top: 12px; }
+.pw-card .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Big back button, top left of every page but the home page (website and app) */
+.backbar { padding: 10px 16px 0; }
+.back-button {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 6px 18px 6px 6px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--card-edge); color: var(--ink);
+  box-shadow: 0 3px 0 var(--card-shadow); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em;
+  width: auto; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.back-arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--accent); color: var(--on-color); box-shadow: inset 0 -2px 0 var(--accent-dark);
+  transition: transform 0.15s ease;
+}
+.back-button:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--card-shadow); }
+.back-button:hover .back-arrow { transform: translateX(-2px); }
+.back-button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--card-shadow); }
+@media (max-width: 560px) {
+  .backbar { padding: 8px 12px 0; }
+  .back-button { min-height: 46px; font-size: 1rem; }
+  body:has(.backbar) .page > .game { min-height: calc(100dvh - 150px); }
+}

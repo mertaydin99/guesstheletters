@@ -35,11 +35,11 @@ export default function ReportActions({ id, hasMessage }) {
       )}
       {confirmBan ? (
         <button type="button" className="danger-button" onClick={() => act('ban')} disabled={busy} style={{ width: 'auto' }}>
-          Emin misin? Hesabı kapat
+          Emin misin? Hesabı kapat ve sil
         </button>
       ) : (
         <button type="button" className="danger-outline" onClick={() => setConfirmBan(true)} disabled={busy}>
-          Hesabı kapat…
+          Hesabı kapat ve sil…
         </button>
       )}
       {error && <p className="alert">{error}</p>}

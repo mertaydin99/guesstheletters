@@ -14,9 +14,10 @@ import android.os.Build;
 import java.util.Calendar;
 
 /**
- * The daily reminder, made entirely on the phone: an alarm at the chosen time shows a notification
- * unless the game was already opened that day. No server, no Google service, nothing leaves the
- * phone; the settings live only in this app's private storage (SharedPreferences).
+ * The daily reminders, made entirely on the phone: two alarms a day, at 12:00 and 18:00 in the phone's
+ * own time zone (they follow the phone when it changes zone), each showing a notification unless the
+ * game was opened in the hour before. No server, no Google service, nothing leaves the phone; the
+ * settings live only in this app's private storage (SharedPreferences).
  *
  * Status for the website (AppBridge.reminderStatus):
  *   on      reminder on and notifications allowed
@@ -28,8 +29,12 @@ final class Reminders {
     static final String PERMISSION = "android.permission.POST_NOTIFICATIONS";
     static final String CHANNEL = "daily";
     private static final String PREFS = "kelime_reminder";
-    private static final int REQUEST_ALARM = 1;
+    /** Reminder times, hour and minute, in the phone's local time. */
+    static final int[][] TIMES = {{12, 0}, {18, 0}};
+    private static final int REQUEST_ALARM = 1; // + index in TIMES
     private static final int NOTIFICATION_ID = 19;
+    private static final long RECENT_PLAY_MS = 60 * 60 * 1000L; // opened within the hour: no reminder
+    static final String EXTRA_SLOT = "slot";
 
     private Reminders() {}
 
@@ -41,25 +46,27 @@ final class Reminders {
         return prefs(c).getBoolean("enabled", false);
     }
 
-    static int hour(Context c) {
-        return prefs(c).getInt("hour", 19);
+    private static String hhmm(int[] t) {
+        return String.format(java.util.Locale.ROOT, "%02d:%02d", t[0], t[1]);
     }
 
-    static int minute(Context c) {
-        return prefs(c).getInt("minute", 0);
-    }
-
-    /** Settings as JSON for the page: {"enabled":true,"hour":19,"minute":0}. */
+    /**
+     * Settings as JSON for the page: {"enabled":true,"hour":12,"minute":0,"times":["12:00","18:00"]}.
+     * hour/minute stay for pages written for the older one-reminder app.
+     */
     static String settingsJson(Context c) {
-        return "{\"enabled\":" + enabled(c) + ",\"hour\":" + hour(c) + ",\"minute\":" + minute(c) + "}";
+        StringBuilder times = new StringBuilder();
+        for (int[] t : TIMES) times.append(times.length() == 0 ? "" : ",").append('"').append(hhmm(t)).append('"');
+        return "{\"enabled\":" + enabled(c) + ",\"hour\":" + TIMES[0][0] + ",\"minute\":" + TIMES[0][1]
+                + ",\"times\":[" + times + "]}";
     }
 
-    /** Save the settings (and the texts, in the language the player uses), then (re)schedule. */
+    /**
+     * Save the settings (and the texts, in the language the player uses), then (re)schedule. The times
+     * are fixed (TIMES); hour and minute are accepted for older pages and ignored.
+     */
     static void save(Context c, boolean enabled, int hour, int minute, String title, String body) {
-        SharedPreferences.Editor e = prefs(c).edit()
-                .putBoolean("enabled", enabled)
-                .putInt("hour", Math.max(0, Math.min(23, hour)))
-                .putInt("minute", Math.max(0, Math.min(59, minute)));
+        SharedPreferences.Editor e = prefs(c).edit().putBoolean("enabled", enabled);
         if (title != null && !title.trim().isEmpty()) e.putString("title", title.trim());
         if (body != null && !body.trim().isEmpty()) e.putString("body", body.trim());
         e.apply();
@@ -88,14 +95,13 @@ final class Reminders {
         return "denied";
     }
 
-    /** The game was opened today: no reminder needed today. */
+    /** The game was opened now: a reminder due within the next hour is skipped. */
     static void markPlayedToday(Context c) {
-        prefs(c).edit().putString("opened", today()).apply();
+        prefs(c).edit().putLong("opened_at", System.currentTimeMillis()).apply();
     }
 
-    private static String today() {
-        Calendar cal = Calendar.getInstance();
-        return cal.get(Calendar.YEAR) + "-" + cal.get(Calendar.DAY_OF_YEAR);
+    private static boolean playedRecently(Context c) {
+        return System.currentTimeMillis() - prefs(c).getLong("opened_at", 0L) < RECENT_PLAY_MS;
     }
 
     static void createChannel(Context c) {
@@ -107,33 +113,39 @@ final class Reminders {
         }
     }
 
-    private static PendingIntent alarmIntent(Context c) {
-        Intent i = new Intent(c, ReminderReceiver.class).setAction(ReminderReceiver.ACTION_REMIND);
-        return PendingIntent.getBroadcast(c, REQUEST_ALARM, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    private static PendingIntent alarmIntent(Context c, int slot) {
+        Intent i = new Intent(c, ReminderReceiver.class)
+                .setAction(ReminderReceiver.ACTION_REMIND)
+                .putExtra(EXTRA_SLOT, slot);
+        return PendingIntent.getBroadcast(c, REQUEST_ALARM + slot, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     /**
-     * Set the alarm for the next reminder time (or cancel it). An inexact alarm: Android may deliver it a
-     * few minutes late to save battery, and the app needs no special "exact alarm" permission.
+     * Set the alarms for the next 12:00 and 18:00 (or cancel them). Inexact alarms: Android may deliver
+     * them a few minutes late to save battery, and the app needs no special "exact alarm" permission.
+     * Calendar uses the phone's current time zone, and the alarms are set again whenever the app opens,
+     * the phone restarts or its time zone changes (ReminderReceiver).
      */
     static void schedule(Context c) {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         if (am == null) return;
-        PendingIntent pi = alarmIntent(c);
-        am.cancel(pi);
-        if (!enabled(c)) return;
-        Calendar next = Calendar.getInstance();
-        next.set(Calendar.HOUR_OF_DAY, hour(c));
-        next.set(Calendar.MINUTE, minute(c));
-        next.set(Calendar.SECOND, 0);
-        next.set(Calendar.MILLISECOND, 0);
-        if (next.getTimeInMillis() <= System.currentTimeMillis() + 60_000) next.add(Calendar.DAY_OF_YEAR, 1);
-        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.getTimeInMillis(), pi);
+        for (int slot = 0; slot < TIMES.length; slot++) {
+            PendingIntent pi = alarmIntent(c, slot);
+            am.cancel(pi);
+            if (!enabled(c)) continue;
+            Calendar next = Calendar.getInstance();
+            next.set(Calendar.HOUR_OF_DAY, TIMES[slot][0]);
+            next.set(Calendar.MINUTE, TIMES[slot][1]);
+            next.set(Calendar.SECOND, 0);
+            next.set(Calendar.MILLISECOND, 0);
+            if (next.getTimeInMillis() <= System.currentTimeMillis() + 60_000) next.add(Calendar.DAY_OF_YEAR, 1);
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.getTimeInMillis(), pi);
+        }
     }
 
-    /** The alarm went off: show the reminder (unless the game was opened today), then set tomorrow's. */
+    /** An alarm went off: show the reminder (unless the game was just played), then set the next ones. */
     static void remind(Context c) {
-        if (enabled(c) && permitted(c) && !today().equals(prefs(c).getString("opened", ""))) {
+        if (enabled(c) && permitted(c) && !playedRecently(c)) {
             Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             PendingIntent tap = PendingIntent.getActivity(c, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CHANNEL) : new Notification.Builder(c);

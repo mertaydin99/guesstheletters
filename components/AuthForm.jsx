@@ -14,6 +14,7 @@ export default function AuthForm({ next = '/' }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
+  const [created, setCreated] = useState(null); // username, after a successful sign-up
   const [busy, setBusy] = useState(false);
 
   async function submit(e) {
@@ -22,7 +23,10 @@ export default function AuthForm({ next = '/' }) {
     setBusy(true);
     try {
       if (mode === 'register') {
-        await api('/api/auth/register', { method: 'POST', body: { email, username, password } });
+        const res = await api('/api/auth/register', { method: 'POST', body: { email, username, password } });
+        // A green "account created" note for a moment, then on to the game.
+        setCreated(res?.user?.username ?? username.trim());
+        await new Promise((r) => setTimeout(r, 1600));
       } else {
         await api('/api/auth/login', { method: 'POST', body: { email, password } });
       }
@@ -87,8 +91,19 @@ export default function AuthForm({ next = '/' }) {
           {error}
         </p>
       )}
+      {created && (
+        <p className="success" role="status">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="currentColor" />
+            <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>
+            <strong>{t('registerDone')}</strong> {t('registerWelcome', { name: created })}
+          </span>
+        </p>
+      )}
 
-      <button type="submit" className="primary" disabled={busy}>
+      <button type="submit" className="primary" disabled={busy || Boolean(created)}>
         {busy ? t('pleaseWait') : mode === 'register' ? t('registerAndPlay') : t('login')}
       </button>
 

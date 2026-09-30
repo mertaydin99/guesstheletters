@@ -5,5 +5,5 @@ import { handleReport, requireAdmin } from '@/lib/moderation';
 export const POST = route(async ({ req, user, params }) => {
   requireAdmin(user);
   const { action } = await readJson(req);
-  return handleReport(params.id, action);
+  return handleReport(params.id, action, user);
 });

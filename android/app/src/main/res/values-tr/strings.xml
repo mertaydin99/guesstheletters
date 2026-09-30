@@ -7,5 +7,5 @@
     <string name="share_title">Daveti paylaş</string>
     <string name="channel_daily">Günlük hatırlatma</string>
     <string name="reminder_title">Bugünün kelimeleri seni bekliyor</string>
-    <string name="reminder_body">Bugün henüz oynamadın. Günlük tabloya adını yazdır!</string>
+    <string name="reminder_body">Bir tur oynayıp günlük tabloda yerini al!</string>
 </resources>

@@ -4,6 +4,7 @@ import { createSession } from '@/lib/auth';
 import { query, isDuplicateError } from '@/lib/db';
 import { ApiError } from '@/lib/errors';
 import { isOffensiveUsername } from '@/lib/profanity';
+import { isBannedSignup } from '@/lib/moderation';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const USERNAME_RE = /^[\p{L}\p{N}_.-]{3,20}$/u;
@@ -25,6 +26,9 @@ export const POST = route(
     }
     if (password.length < 8 || password.length > 72) throw new ApiError(400, 'Şifre 8-72 karakter olmalı.');
 
+    if (await isBannedSignup(email, username)) {
+      throw new ApiError(403, 'Bu hesapla kayıt olunamaz.');
+    }
     const emailTaken = await query('SELECT id FROM users WHERE email = ?', [email]);
     if (emailTaken.length > 0) {
       throw new ApiError(409, 'Bu e-posta adresi zaten kayıtlı. Lütfen giriş yapın.');

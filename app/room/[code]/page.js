@@ -9,7 +9,7 @@ export default async function RoomPage({ params }) {
   if (!user) redirect(`/?next=${encodeURIComponent(`/room/${code}`)}`);
   return (
     <main className="page wide">
-      <Room code={code} />
+      <Room key={code} code={code} />
     </main>
   );
 }

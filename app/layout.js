@@ -5,14 +5,25 @@ import { t } from '@/lib/i18n';
 import LogoutButton from '@/components/LogoutButton';
 import ServiceWorker from '@/components/ServiceWorker';
 import BrandLink from '@/components/BrandLink';
-import AppBack from '@/components/AppBack';
+import AppBack, { BackButton } from '@/components/AppBack';
 import OnlineCount from '@/components/OnlineCount';
 import { LangProvider, LanguageSwitch } from '@/components/LangProvider';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'GuessLetters',
-  description: 'GuessLetters · Kelime oyunu · Word game · Wortspiel · Jeu de mots · Juego de palabras · Gioco di parole',
+  description:
+    'GuessLetters: free word game in 6 languages. Guess the word, word meaning, idioms, proverbs, word builder, find the liar and multiplayer. Kelime oyunu · Wortspiel · Jeu de mots · Juego de palabras · Gioco di parole',
+  openGraph: {
+    type: 'website',
+    siteName: 'GuessLetters',
+    title: 'GuessLetters',
+    description: 'Free word game in 6 languages: guess the word, meanings, idioms, proverbs and multiplayer modes.',
+    url: '/',
+    images: [{ url: '/icons/icon-512.png', width: 512, height: 512 }],
+  },
   applicationName: 'GuessLetters',
   appleWebApp: { capable: true, title: 'Kelime', statusBarStyle: 'black-translucent' },
   icons: { apple: '/icons/apple-touch-icon.png' },
@@ -62,6 +73,7 @@ export default async function RootLayout({ children }) {
               )}
             </nav>
           </header>
+          <BackButton label={t(lang, 'backButton')} />
           {children}
           <footer className="footer">
             <Link href="/gizlilik">{t(lang, 'privacy')}</Link>

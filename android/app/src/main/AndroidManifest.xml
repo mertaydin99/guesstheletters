@@ -31,13 +31,15 @@
             </intent-filter>
         </activity>
 
-        <!-- The daily reminder: the alarm itself, and scheduling it again after the phone restarts. -->
+        <!-- The daily reminders (12:00 and 18:00): the alarms, and setting them again after a restart or a time zone change. -->
         <receiver
             android:name=".ReminderReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
             </intent-filter>
         </receiver>
     </application>

@@ -8,5 +8,5 @@
     <string name="splash_word" translatable="false">GUESS LETTERS</string>
     <string name="channel_daily">Daily reminder</string>
     <string name="reminder_title">Today’s words are waiting</string>
-    <string name="reminder_body">You haven’t played today. Get your name on the daily board!</string>
+    <string name="reminder_body">Play a round and get your name on the daily board!</string>
 </resources>

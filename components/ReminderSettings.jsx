@@ -5,7 +5,7 @@ import { appReminder } from '@/lib/app-bridge';
 import { useLang } from './LangProvider';
 
 /**
- * Account page: the daily reminder of the Android app. It lives only on the phone (the app sets an
+ * Account page: the daily reminders of the Android app (12:00 and 18:00, phone time). It lives only on the phone (the app sets an
  * alarm and shows the notification itself); nothing is stored on the server.
  */
 export default function ReminderSettings() {
@@ -32,11 +32,14 @@ export default function ReminderSettings() {
   function save(next) {
     const merged = { ...settings, ...next };
     setSettings(merged);
-    app.set({ ...merged, title: t('pushDailyTitle'), body: t('pushDailyBody') });
+    app.set({ ...merged, hour: 12, minute: 0, title: t('pushDailyTitle'), body: t('pushDailyBody') });
   }
 
   if (app === undefined) return null;
-  const time = `${String(settings.hour).padStart(2, '0')}:${String(settings.minute).padStart(2, '0')}`;
+  // App 1.3+: two fixed times (12:00 and 18:00, phone time). Older apps: their one time.
+  const times = Array.isArray(settings.times) && settings.times.length
+    ? settings.times
+    : [`${String(settings.hour).padStart(2, '0')}:${String(settings.minute).padStart(2, '0')}`];
   return (
     <div className="card push-settings">
       <h2>{t('notifTitle')}</h2>
@@ -55,17 +58,7 @@ export default function ReminderSettings() {
             <input type="checkbox" checked={settings.enabled} onChange={(e) => save({ enabled: e.target.checked })} />
             <span>{t('notifDaily')}</span>
           </label>
-          <label className="reminder-time">
-            {t('notifTime')}
-            <input
-              type="time"
-              value={time}
-              onChange={(e) => {
-                const [h, m] = e.target.value.split(':').map(Number);
-                if (Number.isFinite(h) && Number.isFinite(m)) save({ hour: h, minute: m });
-              }}
-            />
-          </label>
+          <p className="muted small reminder-times">{t('notifTimes', { times: times.join(' · ') })}</p>
         </>
       )}
     </div>

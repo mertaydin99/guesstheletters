@@ -110,3 +110,39 @@ test('lobby length fallback: same language, mode and type; another length after 
   // the fullest lobby wins
   assert.equal(pickOtherLength(mine, [{ id: 9, count: 1, createdAt: ago(2), length: 4 }, { id: 10, count: 3, createdAt: ago(2), length: 8 }], now)?.id, 10);
 });
+
+test('lobby tiers: same settings, then same mode after 30 s, then any mode after 60 s', async () => {
+  const { matchTier, pickFallback, distance, hasType } = await import('../lib/match-rules.js');
+  const { MATCH_ANY_MODE_SECONDS, MATCH_COUNTDOWN_SECONDS } = await import('../lib/scoring.js');
+  assert.equal(MATCH_ANY_MODE_SECONDS, 60);
+  assert.equal(MATCH_COUNTDOWN_SECONDS, 15);
+  assert.ok(hasType('meaning') && hasType('classic') && !hasType('liar'));
+  const now = new Date('2026-09-30T12:00:00Z');
+  const ago = (s) => new Date(now.getTime() - s * 1000);
+  assert.equal(matchTier({ createdAt: ago(5) }, now), 0);
+  assert.equal(matchTier({ createdAt: ago(30) }, now), 1);
+  assert.equal(matchTier({ createdAt: ago(61) }, now), 2);
+
+  const meaningSingle = { mode: 'meaning', length: 0, type: 'single' };
+  assert.equal(distance(meaningSingle, { ...meaningSingle }), 0);
+  assert.equal(distance(meaningSingle, { ...meaningSingle, type: 'serial' }), 1);
+  assert.equal(distance(meaningSingle, { mode: 'liar', length: 0, type: 'single' }), 2);
+
+  const serial = { id: 2, count: 1, createdAt: ago(2), mode: 'meaning', length: 0, type: 'serial' };
+  const liar = { id: 3, count: 2, createdAt: ago(2), mode: 'liar', length: 0, type: 'single' };
+  // under 30 s: nothing else
+  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(10), ...meaningSingle }, [serial, liar], now), null);
+  // 30-60 s: same mode, other type (not other modes, even fuller)
+  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(40), ...meaningSingle }, [liar, serial], now)?.id, 2);
+  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(40), ...meaningSingle }, [liar], now), null);
+  // 60 s+: same mode still first, then any mode
+  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(70), ...meaningSingle }, [liar, serial], now)?.id, 2);
+  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(70), ...meaningSingle }, [liar], now)?.id, 3);
+  // a Yalancıyı bul lobby with 2 waiting never breaks up to join a lone player elsewhere
+  assert.equal(pickFallback({ ...liar, id: 9, createdAt: ago(90) }, [{ ...serial, createdAt: ago(1) }], now), null);
+  // two lone long-waiters of different modes: only the newer one moves
+  const a = { id: 4, count: 1, createdAt: ago(80), ...meaningSingle };
+  const b = { id: 5, count: 1, createdAt: ago(70), mode: 'classic', length: 5, type: 'single' };
+  assert.equal(pickFallback(a, [b], now), null);
+  assert.equal(pickFallback(b, [a], now)?.id, 4);
+});
