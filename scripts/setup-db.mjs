@@ -387,7 +387,7 @@ async function loadEnglish(conn) {
   }
   const clean = (list, n) => [...new Set((list ?? []).map((w) => String(w).toLowerCase()))].filter((w) => /^[a-z]+$/.test(w) && w.length === n);
 
-  // Fallback list for guesses (the API is asked first; see lib/validate.js).
+  // The local list for guesses (asked first; the API only for words not in it, see lib/validate.js).
   const all = Object.entries(valid).flatMap(([n, list]) => clean(list, Number(n)));
   await insertChunks(conn, "INSERT IGNORE INTO valid_words_en (word, source) VALUES ?", all.map((w) => [w, 'list']));
 
@@ -401,7 +401,7 @@ async function loadEnglish(conn) {
       "INSERT INTO valid_words_en (word, source) VALUES ? ON DUPLICATE KEY UPDATE source = IF(source = 'api', 'api', 'dict')",
       words.map((w) => [w, 'dict']),
     );
-    console.log(`English: ${words.length} words accepted instantly, others checked with dictionaryapi.dev.`);
+    console.log(`English: ${all.length} words in the local list; others are checked with dictionaryapi.dev.`);
   }
 
   for (const [len, list] of Object.entries(answers)) {

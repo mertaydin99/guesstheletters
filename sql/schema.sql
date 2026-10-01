@@ -43,11 +43,11 @@ CREATE TABLE IF NOT EXISTS valid_words (
   added_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- English guesses: words confirmed by dictionaryapi.dev (source 'api'), plus the ENABLE word
--- list (source 'list'), which is only used when the API can't be reached.
+-- English guesses: the local list (ENABLE 'list' + dictionary words 'dict', answered at once) and
+-- words confirmed by dictionaryapi.dev ('api'); the API is only asked for words not in the list.
 CREATE TABLE IF NOT EXISTS valid_words_en (
   word     VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
-  source   VARCHAR(8) NOT NULL DEFAULT 'list', -- 'dict' accepted at once · 'api' confirmed by dictionaryapi.dev · 'list' ENABLE, used only when the API is down
+  source   VARCHAR(8) NOT NULL DEFAULT 'list', -- 'dict' / 'list' local list · 'api' confirmed by dictionaryapi.dev
   added_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
