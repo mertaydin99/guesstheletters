@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fillerName, fillerProfile, foundStep, humanWordStats, needsFiller, noise, wordStep, wordcalcStep } from '../lib/filler-rules.js';
+import { fillerName, fillerProfile, foundStep, humanWordStats, nameBase, needsFiller, noise, wordStep, wordcalcStep } from '../lib/filler-rules.js';
 import { isOffensiveUsername } from '../lib/profanity.js';
 
 const USERNAME_RE = /^[\p{L}\p{N}_.-]{3,20}$/u;
@@ -81,13 +81,23 @@ test('Bir kelime bir işlem: filled-in opponents answer inside the stage, near t
   }
 });
 
-test('filled-in opponents: usernames look normal and pass the username rules', () => {
+test('filled-in opponents: usernames look normal, fit the language, and rarely repeat', () => {
   for (const lang of ['tr', 'en', 'de', 'fr', 'es', 'it']) {
-    for (let i = 0; i < 300; i++) {
+    const seen = new Set();
+    for (let i = 0; i < 2000; i++) {
       const n = fillerName(lang);
       assert.ok(USERNAME_RE.test(n), n);
       assert.ok(!/bot|cpu/i.test(n), n);
+      seen.add(n);
     }
+    assert.ok(seen.size > 1700, `${lang}: ${seen.size} different names in 2000`);
   }
+  // Turkish names are written the Turkish way
+  const tr = Array.from({ length: 3000 }, () => fillerName('tr')).join(' ');
+  assert.ok(/[şçğıöü]/.test(tr));
+  // a name already in the lobby is not used again
+  for (let i = 0; i < 300; i++) assert.notEqual(nameBase(fillerName('tr', Math.random, ['ayşe', 'mehmet'])), 'ayşe');
+  assert.equal(nameBase('IvánMuñoz'), 'iván');
+  assert.equal(nameBase('İpek34'), 'ipek');
   assert.ok(!isOffensiveUsername('zeynep27'));
 });

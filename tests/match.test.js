@@ -131,3 +131,16 @@ test('Oyuncu bul tiers: same mode for 30 s, then any mode; fillers from 50 s', a
   assert.equal(pickFallback(a, [b], now), null);
   assert.equal(pickFallback(b, [a], now)?.id, 5);
 });
+
+test('Oyuncu bul: word length and single/serial never decide who plays together', async () => {
+  const { pickLobby, shouldMove } = await import('../lib/match-rules.js');
+  const t0 = new Date('2026-10-01T10:00:00Z');
+  const lobbies = [
+    { id: 1, mode: 'classic', length: 4, type: 'single', count: 1, createdAt: t0 },
+    { id: 2, mode: 'classic', length: 8, type: 'serial', count: 2, createdAt: new Date(t0.getTime() + 5000) },
+  ];
+  // the fullest lobby of the mode, whatever its length and type
+  assert.equal(pickLobby(lobbies).id, 2);
+  // a player alone in a 4-letter lobby moves to the 8-letter one that has more players
+  assert.equal(shouldMove(lobbies[0], lobbies[1]), true);
+});

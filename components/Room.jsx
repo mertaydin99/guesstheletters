@@ -20,6 +20,15 @@ import { appShare, inApp } from '@/lib/app-bridge';
 // Standings show the number of words found (not "correct of N") in these modes.
 const WORD_COUNT_MODES = ['letters', 'grid', 'tornado'];
 
+const LOBBY_TITLES = {
+  classic: 'classicTitle',
+  meaning: 'meaningTitle',
+  idiom: 'idiomTitle',
+  proverb: 'proverbTitle',
+  opponent: 'opponentTitle',
+  wordcalc: 'wordcalcTitle',
+};
+
 export default function Room({ code }) {
   const router = useRouter();
   const { lang, t } = useLang();
@@ -146,7 +155,9 @@ export default function Room({ code }) {
         <div>
           <h1>{t(room.matchmaking ? 'matchTitle' : 'challenge', { code: room.code })}</h1>
           <p className="muted">
-            {gameLabel(room, lang)} · {t('roomLanguage', { l: wordLangName(lang, room.lang) })}
+            {/* "Oyuncu bul" lobby: only the mode (length and single/serial show once the game starts) */}
+            {room.matchmaking && room.phase === 'lobby' && LOBBY_TITLES[room.mode] ? t(LOBBY_TITLES[room.mode]) : gameLabel(room, lang)} ·{' '}
+            {t('roomLanguage', { l: wordLangName(lang, room.lang) })}
             {!room.matchmaking && <> · {t('createdBy', { name: room.host })}</>}
           </p>
         </div>
