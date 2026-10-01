@@ -1,58 +1,83 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fillerName, foundWordsPlan, randomSkill, wordcalcPlan, wordsPlan } from '../lib/filler-rules.js';
+import { fillerName, fillerProfile, foundStep, humanWordStats, needsFiller, noise, wordStep, wordcalcStep } from '../lib/filler-rules.js';
 import { isOffensiveUsername } from '../lib/profanity.js';
-import { wordPoints } from '../lib/scoring.js';
 
 const USERNAME_RE = /^[\p{L}\p{N}_.-]{3,20}$/u;
+const ago = (s) => new Date(Date.now() - s * 1000);
 
-test('filled-in opponents: classic series takes minutes, not seconds, and ends finished', () => {
-  for (let i = 0; i < 200; i++) {
-    const ev = wordsPlan({ mode: 'classic', type: 'serial', words: Array(5).fill({ length: 5 }), skill: randomSkill() });
-    assert.equal(ev.length, 5);
-    assert.equal(ev.at(-1).set.status, 'finished');
-    assert.ok(ev.at(-1).at > 90 && ev.at(-1).at < 15 * 60, `took ${ev.at(-1).at}s`);
-    assert.deepEqual(ev.map((e) => e.set.current_position), [1, 2, 3, 4, 5]);
-    for (let k = 1; k < ev.length; k++) assert.ok(ev[k].at > ev[k - 1].at && ev[k].set.score >= ev[k - 1].set.score);
+test('filled-in opponents join after 50 s, only next to one real player, and more than one may come', () => {
+  const room = (id, extra = {}) => ({ id, mode: 'classic', phase: 'lobby', matchmaking: 1, created_at: ago(55), deadline_at: null, ...extra });
+  const one = { total: 1, humans: 1, bots: 0, lastBotAt: null };
+  assert.equal(needsFiller(room(3), one), true);
+  assert.equal(needsFiller(room(3, { created_at: ago(30) }), one), false, 'not before 50 s');
+  assert.equal(needsFiller(room(3, { mode: 'liar' }), one), false, 'never in Yalancıyı bul');
+  assert.equal(needsFiller(room(3), { total: 2, humans: 2, bots: 0 }), false, 'two real players: no bots');
+  // room 5: up to 4 players → a second and third bot may join, a few seconds apart
+  assert.equal(needsFiller(room(5), { total: 2, humans: 1, bots: 1, lastBotAt: ago(1) }), false, 'not right after the previous one');
+  assert.equal(needsFiller(room(5), { total: 2, humans: 1, bots: 1, lastBotAt: ago(20) }), true);
+  assert.equal(needsFiller(room(5), { total: 4, humans: 1, bots: 3, lastBotAt: ago(20) }), false, 'room full enough');
+  assert.equal(needsFiller(room(5, { deadline_at: new Date(Date.now() + 1000) }), { total: 2, humans: 1, bots: 1, lastBotAt: ago(20) }), false, 'not in the last seconds');
+  const targets = new Set();
+  for (let id = 1; id <= 30; id++) {
+    let total = 1;
+    while (needsFiller(room(id), { total, humans: 1, bots: total - 1, lastBotAt: ago(60) })) total++;
+    targets.add(total);
   }
+  assert.deepEqual([...targets].sort(), [2, 3, 4], 'lobbies end up with 1-3 filled-in opponents');
 });
 
-test('filled-in opponents: balanced — they solve about half to most words, never all on the first try', () => {
+test('filled-in opponents play at the real players\' pace, a little slower', () => {
+  const human = [{ position: 2, correct: 1, score: 300, elapsed: 180, finished: false }]; // 90 s a word, half right
+  const stats = humanWordStats('classic', human);
+  assert.equal(stats.perWord, 90);
+  assert.equal(stats.rate, 0.5);
+  let total = 0;
   let solved = 0;
-  let firstTry = 0;
-  const N = 3000;
-  for (let i = 0; i < N; i++) {
-    const ev = wordsPlan({ mode: 'classic', type: 'single', words: [{ length: 5 }], skill: randomSkill() });
-    const s = ev[0].set;
-    if (s.words_correct) solved += 1;
-    if (s.score === wordPoints(5, 1, true)) firstTry += 1;
+  const N = 2000;
+  for (let k = 0; k < N; k++) {
+    const st = wordStep({ mode: 'classic', i: k % 5, length: 5, profile: fillerProfile(), stats, bot: { score: 300 } });
+    assert.ok(st.seconds >= 90 * 0.9 * 0.75 - 0.01 && st.seconds <= 90 * 1.4 * 1.25 + 0.01, String(st.seconds));
+    total += st.seconds;
+    solved += st.solved;
   }
-  assert.ok(solved / N > 0.5 && solved / N < 0.85, `solved ${solved / N}`);
-  assert.ok(firstTry / N < 0.08, `first try ${firstTry / N}`);
-  // Rakibine sor: a missed word names its author
-  const ev = wordsPlan({ mode: 'opponent', type: 'serial', words: [{ length: 5, authorId: 9 }], skill: 0 , random: () => 0.99 });
-  assert.deepEqual(ev[0].missAuthor, { authorId: 9, length: 5 });
+  assert.ok(total / N > 90 && total / N < 120, `avg ${total / N}`);
+  assert.ok(solved / N > 0.3 && solved / N < 0.55, `solved ${solved / N}`);
+  // nobody has finished a word yet: slow, human-like default (over a minute)
+  assert.ok(humanWordStats('classic', [{ position: 0, correct: 0, score: 0, elapsed: 10, finished: false }]).perWord >= 100);
+  // a slow player makes it slow too
+  assert.ok(humanWordStats('classic', [{ position: 0, correct: 0, score: 0, elapsed: 200, finished: false }]).perWord >= 250);
 });
 
-test('filled-in opponents: timed modes and Bir kelime bir işlem stay inside their time', () => {
-  for (let i = 0; i < 100; i++) {
-    const letters = foundWordsPlan({ mode: 'letters', skill: randomSkill() });
-    assert.equal(letters.at(-1).at, 180);
-    assert.equal(letters.at(-1).set.status, 'finished');
-    const tornado = foundWordsPlan({ mode: 'tornado', skill: randomSkill() });
-    assert.equal(tornado.at(-1).at, 120);
-    assert.ok(tornado.every((e, k) => k === 0 || e.at >= tornado[k - 1].at));
-    const grid = foundWordsPlan({ mode: 'grid', skill: randomSkill() });
-    assert.ok(grid.length >= 2 && grid.at(-1).at === 180);
-    const wc = wordcalcPlan({ rounds: 5, skill: randomSkill() });
-    assert.equal(wc.length, 10);
-    let prev = 0;
-    for (const e of wc) {
-      assert.ok(e.at - prev < 60, 'each stage within 60 s');
-      prev = e.at;
-    }
-    assert.equal(wc.at(-1).set.status, 'finished');
-    assert.ok(wc.every((e) => e.answer));
+test('filled-in opponents hold back when far ahead and catch up when far behind', () => {
+  const stats = { perWord: 60, rate: 0.6, leaderScore: 200, leaderPlaying: true };
+  let ahead = 0;
+  let behind = 0;
+  for (let k = 0; k < 1000; k++) {
+    const profile = fillerProfile();
+    ahead += wordStep({ mode: 'classic', i: 0, length: 5, profile, stats, bot: { score: 900 } }).solved;
+    behind += wordStep({ mode: 'classic', i: 0, length: 5, profile, stats: { ...stats, leaderScore: 1500 }, bot: { score: 0 } }).solved;
+  }
+  assert.ok(ahead < 150, `ahead solved ${ahead}`);
+  assert.ok(behind > 650, `behind solved ${behind}`);
+  // timed modes: no new word while far ahead of a player still playing
+  const st = foundStep({ mode: 'letters', i: 1, profile: fillerProfile(), humans: [{ words: 2, score: 60, elapsed: 60, finished: false }], bot: { score: 400 } });
+  assert.equal(st.skip, true);
+  // the same step decided twice gives the same answer
+  const p = fillerProfile();
+  assert.deepEqual(wordStep({ mode: 'meaning', i: 2, length: 6, profile: p, stats, bot: { score: 0 } }), wordStep({ mode: 'meaning', i: 2, length: 6, profile: p, stats, bot: { score: 0 } }));
+  assert.equal(noise(5, 1, 2), noise(5, 1, 2));
+});
+
+test('Bir kelime bir işlem: filled-in opponents answer inside the stage, near the real players', () => {
+  for (let k = 0; k < 500; k++) {
+    const profile = fillerProfile();
+    const w = wordcalcStep({ r: k % 3, stage: 'word', profile, human: [{ seconds: 30, wordLen: 7 }] });
+    assert.ok(w.seconds >= 12 && w.seconds <= 57);
+    assert.ok(w.wordLen >= 5 && w.wordLen <= 8);
+    const c = wordcalcStep({ r: k % 3, stage: 'calc', profile, human: [] });
+    assert.ok(c.seconds >= 38 && c.seconds <= 57, 'nobody answered yet: late in the stage');
+    assert.ok(c.distance >= 0 && c.ops >= 2 && c.ops <= 5);
   }
 });
 

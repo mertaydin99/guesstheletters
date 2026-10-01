@@ -215,7 +215,11 @@ function WordStage({ cur, lang, maxWord, busy, send, t }) {
   );
 }
 
-/** The numbers stage: a calculator. Pick a number, an operation, another number; results become tiles. */
+/**
+ * The numbers stage: a calculator. Pick a number, an operation, another number; results become
+ * tiles. After each step its result is already picked, so the next step only needs an operation and
+ * a number (tap another number first to start from that one instead).
+ */
 function CalcStage({ cur, busy, send, flash, t }) {
   const [steps, setSteps] = useState([]); // { a, op, b } tile indices
   const [first, setFirst] = useState(null);
@@ -231,7 +235,7 @@ function CalcStage({ cur, busy, send, flash, t }) {
   function tap(i) {
     if (busy || used.has(i)) return;
     if (first === null || op === null) {
-      setFirst(i);
+      setFirst(i === first ? null : i); // tapping the picked number again puts it back
       return;
     }
     if (i === first) return;
@@ -241,12 +245,19 @@ function CalcStage({ cur, busy, send, flash, t }) {
       return;
     }
     setSteps((s) => [...s, { a: first, op, b: i }]);
-    setFirst(null);
+    setFirst(tiles.length); // the new result tile: carry on from it
     setOp(null);
   }
   const undo = () => {
+    // nothing picked beyond the last result: take back the last step; else just drop the pick
+    const carried = steps.length && first === tiles.length - 1 && op === null;
+    if (first !== null && !carried) {
+      setFirst(steps.length ? tiles.length - 1 : null);
+      setOp(null);
+      return;
+    }
     setSteps((s) => s.slice(0, -1));
-    setFirst(null);
+    setFirst(steps.length > 1 ? tiles.length - 2 : null);
     setOp(null);
   };
   const finish = () => {
