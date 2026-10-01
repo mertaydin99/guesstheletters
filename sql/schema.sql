@@ -325,3 +325,12 @@ CREATE TABLE IF NOT EXISTS tornado_overtime (
   status         VARCHAR(8) NOT NULL DEFAULT 'on',        -- 'on' | 'done'
   winner_game_id INT UNSIGNED NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Words a dictionary API said are not words (all languages), so a repeated wrong guess is answered
+-- at once instead of asking the API again. Forgotten after 30 days (dictionaries change).
+CREATE TABLE IF NOT EXISTS rejected_words (
+  lang       VARCHAR(2) NOT NULL,
+  word       VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  checked_at DATETIME NOT NULL,
+  PRIMARY KEY (lang, word)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
