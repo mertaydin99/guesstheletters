@@ -265,7 +265,7 @@ function LettersResults({ game, found, inRoom, t }) {
             {t('newGame')}
           </Link>
         )}
-        <Link href={`/leaderboard?mode=letters&lang=${wordLang}`} className="button">
+        <Link href={`/leaderboard?mode=letters&lang=${langOf(game.lang)}`} className="button">
           {t('leaderboard')}
         </Link>
       </div>

@@ -87,62 +87,47 @@ test('a challenge closes by itself when every player has finished', async () => 
   assert.equal(everyoneFinished({ mode: 'liar', matchmaking: 0 }, [done, done, done]), false);
 });
 
-test('lobby length fallback: same language, mode and type; another length after waiting', async () => {
-  const { hasLength, isLengthFlexible, pickOtherLength } = await import('../lib/match-rules.js');
-  const { MATCH_LENGTH_FLEX_SECONDS } = await import('../lib/scoring.js');
-  assert.ok(hasLength('classic') && hasLength('opponent'));
-  assert.ok(!hasLength('liar') && !hasLength('meaning') && !hasLength('letters') && !hasLength('idiom'));
-  const now = new Date('2026-09-28T12:00:00Z');
-  const ago = (s) => new Date(now.getTime() - s * 1000);
-  assert.equal(MATCH_LENGTH_FLEX_SECONDS, 30);
-  assert.ok(!isLengthFlexible({ createdAt: ago(10) }, now));
-  assert.ok(isLengthFlexible({ createdAt: ago(31) }, now));
-  const mine = { id: 1, count: 1, createdAt: ago(40), length: 5 };
-  // a new lobby of another length: move there (its player keeps their length)
-  assert.equal(pickOtherLength(mine, [{ id: 2, count: 1, createdAt: ago(3), length: 6 }], now)?.id, 2);
-  // both waited long: only the newer one moves (no swapping)
-  assert.equal(pickOtherLength(mine, [{ id: 3, count: 1, createdAt: ago(35), length: 7 }], now), null);
-  assert.equal(pickOtherLength({ ...mine, id: 4, createdAt: ago(35) }, [{ id: 5, count: 1, createdAt: ago(40), length: 7 }], now)?.id, 5);
-  // more players there: move; fewer: stay; full: never
-  assert.equal(pickOtherLength(mine, [{ id: 6, count: 2, createdAt: ago(50), length: 4 }], now)?.id, 6);
-  assert.equal(pickOtherLength({ ...mine, count: 2 }, [{ id: 7, count: 1, createdAt: ago(1), length: 4 }], now), null);
-  assert.equal(pickOtherLength(mine, [{ id: 8, count: 10, createdAt: ago(1), length: 4 }], now), null);
-  // the fullest lobby wins
-  assert.equal(pickOtherLength(mine, [{ id: 9, count: 1, createdAt: ago(2), length: 4 }, { id: 10, count: 3, createdAt: ago(2), length: 8 }], now)?.id, 10);
+test('Oyuncu bul: players choose only the mode; length and single/serial are random per lobby', async () => {
+  const { randomMatchSettings, MATCH_MODES, hasLength, hasType } = await import('../lib/match-rules.js');
+  assert.ok(!MATCH_MODES.includes('mix'));
+  for (const mode of ['grid', 'tornado', 'wordcalc', 'classic', 'liar']) assert.ok(MATCH_MODES.includes(mode));
+  const seen = { lengths: new Set(), types: new Set() };
+  for (let i = 0; i < 400; i++) {
+    const c = randomMatchSettings('classic');
+    seen.lengths.add(c.length);
+    seen.types.add(c.type);
+  }
+  assert.deepEqual([...seen.lengths].sort(), [4, 5, 6, 7, 8]);
+  assert.deepEqual([...seen.types].sort(), ['serial', 'single']);
+  assert.equal(randomMatchSettings('meaning').length, 0);
+  assert.equal(randomMatchSettings('liar').type, 'single');
+  assert.ok([4, 5, 6, 7, 8].includes(randomMatchSettings('opponent').length));
+  assert.ok(['single', 'serial'].includes(randomMatchSettings('opponent').type));
+  assert.ok(['single', 'serial'].includes(randomMatchSettings('wordcalc').type));
+  assert.ok(hasLength('classic') && hasLength('opponent') && !hasLength('meaning'));
+  assert.ok(hasType('wordcalc') && !hasType('grid'));
 });
 
-test('lobby tiers: same settings, then same mode after 30 s, then any mode after 60 s', async () => {
-  const { matchTier, pickFallback, distance, hasType } = await import('../lib/match-rules.js');
-  const { MATCH_ANY_MODE_SECONDS, MATCH_COUNTDOWN_SECONDS } = await import('../lib/scoring.js');
-  assert.equal(MATCH_ANY_MODE_SECONDS, 60);
+test('Oyuncu bul tiers: same mode for 30 s, then any mode; fillers from 50 s', async () => {
+  const { matchTier, pickFallback, distance } = await import('../lib/match-rules.js');
+  const { MATCH_ANY_MODE_SECONDS, MATCH_FILL_SECONDS, MATCH_COUNTDOWN_SECONDS } = await import('../lib/scoring.js');
+  assert.equal(MATCH_ANY_MODE_SECONDS, 30);
+  assert.equal(MATCH_FILL_SECONDS, 50);
   assert.equal(MATCH_COUNTDOWN_SECONDS, 15);
-  assert.ok(hasType('meaning') && hasType('classic') && !hasType('liar'));
-  const now = new Date('2026-09-30T12:00:00Z');
+  const now = new Date('2026-10-01T12:00:00Z');
   const ago = (s) => new Date(now.getTime() - s * 1000);
-  assert.equal(matchTier({ createdAt: ago(5) }, now), 0);
+  assert.equal(matchTier({ createdAt: ago(29) }, now), 0);
   assert.equal(matchTier({ createdAt: ago(30) }, now), 1);
-  assert.equal(matchTier({ createdAt: ago(61) }, now), 2);
-
-  const meaningSingle = { mode: 'meaning', length: 0, type: 'single' };
-  assert.equal(distance(meaningSingle, { ...meaningSingle }), 0);
-  assert.equal(distance(meaningSingle, { ...meaningSingle, type: 'serial' }), 1);
-  assert.equal(distance(meaningSingle, { mode: 'liar', length: 0, type: 'single' }), 2);
-
-  const serial = { id: 2, count: 1, createdAt: ago(2), mode: 'meaning', length: 0, type: 'serial' };
-  const liar = { id: 3, count: 2, createdAt: ago(2), mode: 'liar', length: 0, type: 'single' };
-  // under 30 s: nothing else
-  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(10), ...meaningSingle }, [serial, liar], now), null);
-  // 30-60 s: same mode, other type (not other modes, even fuller)
-  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(40), ...meaningSingle }, [liar, serial], now)?.id, 2);
-  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(40), ...meaningSingle }, [liar], now), null);
-  // 60 s+: same mode still first, then any mode
-  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(70), ...meaningSingle }, [liar, serial], now)?.id, 2);
-  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(70), ...meaningSingle }, [liar], now)?.id, 3);
-  // a Yalancıyı bul lobby with 2 waiting never breaks up to join a lone player elsewhere
-  assert.equal(pickFallback({ ...liar, id: 9, createdAt: ago(90) }, [{ ...serial, createdAt: ago(1) }], now), null);
+  // same mode, different length/type: the same queue
+  assert.equal(distance({ mode: 'classic', length: 5, type: 'single' }, { mode: 'classic', length: 8, type: 'serial' }), 0);
+  assert.equal(distance({ mode: 'classic' }, { mode: 'liar' }), 1);
+  const liar = { id: 3, count: 2, createdAt: ago(2), mode: 'liar' };
+  const grid = { id: 4, count: 1, createdAt: ago(2), mode: 'grid' };
+  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(20), mode: 'classic' }, [liar, grid], now), null);
+  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(31), mode: 'classic' }, [grid, liar], now)?.id, 3); // fullest
   // two lone long-waiters of different modes: only the newer one moves
-  const a = { id: 4, count: 1, createdAt: ago(80), ...meaningSingle };
-  const b = { id: 5, count: 1, createdAt: ago(70), mode: 'classic', length: 5, type: 'single' };
+  const a = { id: 5, count: 1, createdAt: ago(80), mode: 'meaning' };
+  const b = { id: 6, count: 1, createdAt: ago(70), mode: 'classic' };
   assert.equal(pickFallback(a, [b], now), null);
-  assert.equal(pickFallback(b, [a], now)?.id, 4);
+  assert.equal(pickFallback(b, [a], now)?.id, 5);
 });

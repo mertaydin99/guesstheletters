@@ -35,6 +35,9 @@
   --m-opponent: #2d5c8f;
   --m-liar: #b0442e;
   --m-letters: #5b4d9c;
+  --m-grid: #2f7f8f;
+  --m-tornado: #c0592b;
+  --m-wordcalc: #4b6a2e;
   color-scheme: light;
 }
 
@@ -279,6 +282,10 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
 .choice.opponent-card { grid-column: 1 / -1; --tab: var(--m-opponent); }
 .choice.liar-card { grid-column: 1 / -1; --tab: var(--m-liar); }
 .choice.letters-card { grid-column: 1 / -1; --tab: var(--m-letters); }
+.choice.classic-card { grid-column: 1 / -1; --tab: var(--m-classic); }
+.choice.grid-card { grid-column: 1 / -1; --tab: var(--m-grid); }
+.choice.tornado-card { grid-column: 1 / -1; --tab: var(--m-tornado); }
+.choice.wordcalc-card { grid-column: 1 / -1; --tab: var(--m-wordcalc); }
 .choice.opponent-card:disabled, .choice.liar-card:disabled { opacity: 0.55; }
 
 /* ── Game ────────────────────────────────────────────────────────────────── */
@@ -293,6 +300,7 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
 
 /* The board: empty slots are pencil outlines, letters are cards laid into them. */
 .board { display: grid; gap: 7px; width: min(100%, calc(var(--cols) * 64px)); perspective: 800px; }
+.game-dock { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .row { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 7px; }
 .tile {
   aspect-ratio: 0.86; display: flex; align-items: center; justify-content: center;
@@ -353,6 +361,8 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
   font-family: var(--serif); font-weight: 800; font-size: 1.05rem; box-shadow: 0 3px 0 var(--card-shadow);
 }
 .key.wide { flex: 1.6; font-family: var(--sans); font-size: 0.78rem; background: var(--paper-deep); }
+/* Enter keys with a longer word (ENTER, ENTRÉE, ENVIAR, INVIO): smaller letters, so they fit the key */
+.key.wide.long { font-size: 0.7rem; letter-spacing: -0.02em; padding: 0 2px; overflow: hidden; }
 .key.correct { background: var(--correct); color: var(--on-color); border-color: transparent; box-shadow: 0 3px 0 #1d5a4c; }
 .key.present { background: var(--present); color: var(--on-color); border-color: transparent; box-shadow: 0 3px 0 #a5731a; }
 .key.absent { background: var(--absent); color: var(--on-color); border-color: transparent; box-shadow: 0 3px 0 #756b5c; opacity: 0.85; }
@@ -409,8 +419,13 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
 .hint-tile.shown { border: 1px solid #b98524; background: var(--present); color: var(--on-color); box-shadow: 0 2px 0 #a5731a; }
 .hint-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; }
 .hint-bar .tries { margin: 0; }
-.hint-button { padding: 6px 14px; font-size: 0.9rem; border-color: #b98524; color: #8a5f10; background: rgba(212, 154, 43, 0.14); box-shadow: 0 2px 0 #b98524; }
+.hint-button {
+  min-height: 44px; padding: 8px 18px; font-size: 1rem; font-weight: 800; border-color: #b98524; color: #8a5f10;
+  background: rgba(212, 154, 43, 0.18); box-shadow: 0 3px 0 #b98524; border-radius: 12px;
+}
 .hint-button:hover:not(:disabled) { background: rgba(212, 154, 43, 0.25); }
+.hint-button small { font-size: 0.85em; font-weight: 700; opacity: 0.85; }
+.tries .short { display: none; }
 @media (prefers-color-scheme: dark) { .hint-button { color: #f0c46a; } }
 
 /* ── Rooms ───────────────────────────────────────────────────────────────── */
@@ -437,6 +452,8 @@ tr.me td { background: var(--accent-soft); }
   .choices, .choices.three { grid-template-columns: 1fr; }
   .key { height: 52px; font-size: 0.95rem; }
   .krow { gap: 4px; }
+  .key.wide { flex: 1.75; }
+  .key.wide.long { font-size: 0.6rem; }
   .krow.accents .key { height: 40px; font-size: 0.9rem; }
   .keyboard.fr .krow.accents .key { height: 36px; }
   .invite { flex-direction: column; }
@@ -582,6 +599,129 @@ button.chip:disabled { opacity: 1; cursor: default; }
   max-width: calc(100vw - 32px); text-align: center;
 }
 
+/* ── Kelime Avı / Word grid ───────────────────────────────────────────────── */
+.grid-game, .tornado-game, .wordcalc-game { width: 100%; max-width: 560px; }
+.wgrid {
+  display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; padding: 6px;
+  width: min(100%, 470px); background: var(--card); border: 1px solid var(--card-edge); border-radius: 12px;
+  box-shadow: 0 3px 0 var(--card-shadow);
+}
+.wcell {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 0; min-width: 0;
+  font: 800 clamp(0.95rem, 4.2vw, 1.3rem) var(--serif); color: var(--ink); background: var(--paper);
+  border: 1px solid transparent; border-radius: 6px; box-shadow: none; user-select: none;
+}
+.wcell:disabled { opacity: 1; cursor: default; }
+.wcell.hit { background: var(--good-bg); border-color: var(--correct); color: var(--correct); }
+.wcell.new { background: var(--correct); color: var(--on-color); }
+.wcell.missed { border-color: var(--present); background: rgba(212, 154, 43, 0.18); }
+.winput {
+  min-height: 48px; width: 100%; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: center;
+  padding: 4px; border: 1.5px dashed var(--card-edge); border-radius: 12px;
+}
+.winput.shake { animation: shake 0.45s; }
+.winput .ltile.small { width: 32px; height: 38px; font-size: 1.05rem; }
+.wfound-line { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; font-size: 0.92rem; }
+.wfound { width: 100%; justify-content: center; }
+.chip.lword.missed { border-color: var(--present); background: rgba(212, 154, 43, 0.15); }
+.grid-game .toast, .tornado-game .toast, .wordcalc-game .toast {
+  position: fixed; top: auto; bottom: 230px; left: 50%; transform: translateX(-50%); z-index: 20;
+  max-width: calc(100vw - 32px); text-align: center;
+}
+
+/* ── Kelime Kasırgası / Word Tornado ──────────────────────────────────────── */
+.trule {
+  width: 100%; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center;
+  padding: 14px 16px 12px; border-radius: 14px; background: var(--card); border: 2px solid var(--m-tornado);
+  box-shadow: 0 3px 0 var(--card-shadow); animation: rule-in 0.35s ease-out;
+}
+.trule .label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--m-tornado); }
+.trule strong { font: 800 1.45rem/1.25 var(--serif); }
+.trule.rev { border-style: dashed; }
+.trule .tbar { width: 100%; height: 6px; background: var(--card-edge); border-radius: 3px; overflow: hidden; }
+.trule .tbar span { display: block; height: 100%; background: var(--m-tornado); transition: width 0.9s linear; }
+.trule.mini { padding: 8px 10px; animation: none; }
+.trule.mini strong { font-size: 1rem; }
+@keyframes rule-in { from { transform: scale(0.94) rotate(-1deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.trules { width: 100%; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.trules li span { display: block; }
+.demo-rules { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+@media (prefers-reduced-motion: reduce) { .trule { animation: none; } }
+
+/* ── Bir kelime bir işlem ─────────────────────────────────────────────────── */
+.wc-stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.wc-goal { margin: 0; color: var(--ink-soft); font-size: 0.92rem; text-align: center; }
+.ltiles.wc-letters { grid-template-columns: repeat(9, 1fr); }
+.ltile.joker { position: relative; background: var(--present); color: var(--on-color); border-color: #b98524; box-shadow: 0 3px 0 #a5731a; flex-direction: column; }
+.ltile.joker.empty { background: rgba(212, 154, 43, 0.2); color: #8a5f10; }
+.ltile.joker small { font: 700 0.55rem var(--sans); text-transform: uppercase; letter-spacing: 0.04em; }
+.ltile.small.joker { background: var(--present); }
+.wc-picker {
+  width: 100%; padding: 10px; border-radius: 12px; background: var(--card); border: 1px solid #b98524; text-align: center;
+}
+.wc-picker p { margin: 0 0 8px; }
+.wc-picker-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 5px; margin-bottom: 6px; }
+.wc-picker-keys button { padding: 6px 0; font: 800 1rem var(--serif); }
+.wc-pass { color: var(--ink-soft); }
+.wc-target {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 24px; border-radius: 14px;
+  background: var(--ink); color: var(--paper); box-shadow: 0 4px 0 #000;
+}
+.wc-target .label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+.wc-target strong { font: 800 2.6rem/1 var(--serif); letter-spacing: 0.04em; }
+.wc-target .muted { color: var(--paper); opacity: 0.75; }
+.wc-target.mini { padding: 6px 16px; }
+.wc-target.mini strong { font-size: 1.6rem; }
+.wc-numbers { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+.wc-num {
+  min-width: 58px; height: 52px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center;
+  font: 800 1.35rem var(--serif); border-radius: 10px; background: var(--card); border: 1px solid var(--card-edge);
+  box-shadow: 0 3px 0 var(--card-shadow); color: var(--ink);
+}
+.wc-num.result { background: var(--good-bg); border-color: var(--correct); }
+.wc-num.picked { background: var(--accent); color: var(--on-color); border-color: var(--accent-dark); }
+.wc-num.used, .wc-num:disabled { opacity: 0.3; box-shadow: none; }
+.wc-ops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(100%, 360px); }
+.wc-ops button { height: 52px; font: 800 1.6rem var(--sans); border-radius: 12px; }
+.wc-ops button.picked { background: var(--accent); color: var(--on-color); border-color: var(--accent-dark); }
+.wc-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; text-align: center; font: 600 1.05rem var(--serif); min-height: 24px; }
+.wc-history { width: 100%; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.wc-history li > span { display: block; }
+/* Wide screens: the grid on the left, typing on the right, so the whole game fits without scrolling. */
+@media (min-width: 900px) {
+  .grid-game:has(.game-dock) {
+    display: grid; grid-template-columns: min(470px, calc(100dvh - 190px)) 430px; column-gap: 32px; row-gap: 12px;
+    justify-content: center; align-content: start; max-width: 960px;
+  }
+  .grid-game:has(.game-dock) > .game-head { grid-column: 1 / -1; justify-self: center; }
+  .grid-game:has(.game-dock) > .wgrid { grid-column: 1; grid-row: 2 / span 3; width: 100%; }
+  .grid-game:has(.game-dock) > .wfound-line, .grid-game:has(.game-dock) > .game-dock, .grid-game:has(.game-dock) > .wfound { grid-column: 2; width: 100%; }
+  .grid-game:has(.game-dock) > .wfound-line { align-self: end; }
+  .grid-game:has(.game-dock) > .wfound { align-self: start; max-height: 30vh; overflow-y: auto; }
+}
+.trule.wait { text-align: center; }
+.trule.ot { border-color: var(--present); box-shadow: 0 3px 0 rgba(212, 154, 43, 0.5); }
+.trule.ot .label { color: var(--present); }
+.ok-text { color: var(--correct); font-weight: 700; }
+.ot-result { margin: 0; text-align: center; font-weight: 700; }
+.ot-result.won { color: var(--correct); }
+.ot-result.lost { color: var(--accent, #c0533a); }
+.match-patience {
+  margin: 0; padding: 8px 12px; border-radius: 10px; text-align: center;
+  background: rgba(212, 154, 43, 0.14); border: 1px solid rgba(212, 154, 43, 0.45); color: var(--ink);
+}
+.demo-calc { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.demo-calc .wc-num { min-width: 40px; height: 38px; font-size: 1rem; }
+.demo-grid { width: min(100%, 220px); }
+@media (max-width: 560px) {
+  .wgrid { width: min(100%, calc(100dvh - 424px)); gap: 2px; padding: 4px; }
+  .wcell { border-radius: 4px; }
+  .ltiles.wc-letters { grid-template-columns: repeat(5, 1fr); }
+  .wc-target strong { font-size: 2.2rem; }
+  .wc-num { min-width: 50px; height: 46px; font-size: 1.2rem; }
+  .trule strong { font-size: 1.25rem; }
+}
+
 /* ── Footer, account and policy pages ────────────────────────────────────── */
 .footer {
   display: flex; gap: 8px; justify-content: center; padding: 18px 16px 28px;
@@ -718,10 +858,71 @@ input, select, textarea { font-size: max(16px, 1em); }
 @media (max-width: 560px) {
   .page:has(> .game) { padding-bottom: 12px; }
   .page > .game { min-height: calc(100dvh - 96px); }
-  .game > .keyboard {
+  .game > .keyboard, .game > .game-dock {
     margin-top: auto; position: sticky; bottom: 0; z-index: 5;
-    padding: 8px 0 calc(6px + env(safe-area-inset-bottom)); background: var(--paper);
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); background: var(--paper);
   }
+}
+
+/* Phones: a whole game screen (header, clue, board, "Harf al", keyboard) fits without scrolling.
+   The board's tiles shrink to the height that's left (--board-max), the rest gets more compact. */
+@media (max-width: 560px) {
+  /* --kb-extra: keyboards with rows of accented letters (French: two, Spanish/Italian: one) */
+  .game:has(.krow.accents) { --kb-extra: 44px; }
+  .game:has(.krow.accents + .krow.accents) { --kb-extra: 70px; }
+  .game { gap: 8px; --board-max: calc(100dvh - 390px - var(--kb-extra, 0px)); }
+  .game.clue-game { --board-max: calc(100dvh - 520px - var(--kb-extra, 0px)); }
+  .game.clue-game:has(.phrase-clue) { --board-max: calc(100dvh - 550px - var(--kb-extra, 0px)); }
+  .game.clue-game:has(.hint-row) { --board-max: calc(100dvh - 585px - var(--kb-extra, 0px)); }
+  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100dvh - 615px - var(--kb-extra, 0px)); }
+  /* "Harf al" in one row in every language: tries on the left (short text), the button on the
+     right with its cost on a second line. */
+  .hint-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; width: 100%; }
+  .hint-bar .tries { font-size: 0.85rem; line-height: 1.25; text-align: left; }
+  .tries .long { display: none; }
+  .tries .short { display: inline; }
+  .hint-button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+    min-height: 44px; padding: 3px 14px; line-height: 1.15; font-size: 0.95rem; white-space: nowrap;
+  }
+  .hint-button small { font-size: 0.72rem; }
+  .board {
+    gap: 5px;
+    width: min(100%, calc(var(--cols) * 64px), calc(var(--cols) * (var(--board-max) / var(--rows) - 5px) * 0.86));
+    min-width: min(100%, calc(var(--cols) * 26px));
+  }
+  .board .row { gap: 5px; }
+  .board .tile { font-size: clamp(1.05rem, 5.4vw, 1.9rem); border-radius: 7px; }
+  .game-head { gap: 4px; }
+  .game-head .pill { font-size: 0.78rem; padding: 2px 8px; }
+  .game-head .help-button { width: 30px; height: 30px; font-size: 0.95rem; }
+  .clue { padding: 8px 12px; background-size: 100% 26px; background-image: none; }
+  .clue .label { font-size: 0.68rem; }
+  .clue p { margin-top: 3px; font-size: 1rem; line-height: 1.4; }
+  .clue.phrase-clue .phrase { font-size: 1.15rem; }
+  .clue.phrase-clue p:last-child { font-size: 0.92rem; }
+  .hint-row { gap: 4px; width: min(100%, calc(var(--cols) * 34px)); }
+  .key { height: 46px; }
+  .krow.accents .key { height: 36px; }
+  .keyboard { gap: 6px; }
+  /* French: two rows of accents, so every key is a little lower */
+  .keyboard:has(.krow.accents + .krow.accents) .key { height: 42px; }
+  .keyboard:has(.krow.accents + .krow.accents) .krow.accents .key { height: 34px; }
+  .toast.below-clue { bottom: 270px; }
+  /* the back button is smaller during a game */
+  body:has(.game) .backbar { padding: 6px 12px 0; }
+  body:has(.game) .back-button { min-height: 38px; padding: 3px 14px 3px 3px; font-size: 0.95rem; }
+  body:has(.game) .back-arrow { width: 30px; height: 30px; }
+  body:has(.game) .back-arrow svg { width: 18px; height: 18px; }
+  .page:has(> .game) { padding-top: 8px; }
+  /* the footer links (privacy, rules) are on every other page; during a game they'd only add a scroll */
+  body:has(.game) .footer { display: none; }
+  /* in a room, the room header is small while a game is on */
+  .room:has(.game-dock) .room-bar { padding: 10px 14px; gap: 6px; }
+  .room:has(.game-dock) .room-bar h1 { font-size: 1.05rem; }
+  .room:has(.game-dock) .room-bar p { font-size: 0.8rem; margin-top: 2px; }
+  .room:has(.game-dock) .invite { display: none; }
+  .room:has(.game-dock) { gap: 8px; }
 }
 
 /* Touch screens: small buttons and links get a finger-sized target. */
@@ -764,7 +965,7 @@ input, select, textarea { font-size: max(16px, 1em); }
 @media (max-width: 560px) {
   .backbar { padding: 8px 12px 0; }
   .back-button { min-height: 46px; font-size: 1rem; }
-  body:has(.backbar) .page > .game { min-height: calc(100dvh - 150px); }
+  body:has(.backbar) .page > .game { min-height: calc(100dvh - var(--topbar-h, 56px) - 72px); }
 }
 /* In a game (guessing, word builder) the button stays at the top of the page instead of following,
    so it never covers the board */

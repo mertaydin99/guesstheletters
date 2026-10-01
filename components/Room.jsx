@@ -17,6 +17,9 @@ import { useLang } from './LangProvider';
 import { nextPollDelay, viewSignature } from '@/lib/poll';
 import { appShare, inApp } from '@/lib/app-bridge';
 
+// Standings show the number of words found (not "correct of N") in these modes.
+const WORD_COUNT_MODES = ['letters', 'grid', 'tornado'];
+
 export default function Room({ code }) {
   const router = useRouter();
   const { lang, t } = useLang();
@@ -198,6 +201,12 @@ export default function Room({ code }) {
               <p>
                 {room.mode === 'letters'
                   ? t('roomIntroLetters', { m: 3 })
+                  : room.mode === 'grid'
+                  ? t('roomIntroGrid')
+                  : room.mode === 'tornado'
+                  ? t('roomIntroTornado')
+                  : room.mode === 'wordcalc'
+                  ? t('roomIntroWordcalc', { n: room.wordCount })
                   : room.wordCount > 1
                   ? t('roomIntroN', { n: room.wordCount, extra: room.mode === 'meaning' ? t('fromMeaning') : '' })
                   : t('roomIntro1', { extra: room.mode === 'meaning' ? t('fromMeaning') : '' })}
@@ -229,7 +238,7 @@ export default function Room({ code }) {
                 <tr>
                   <th>#</th>
                   <th>{t('colPlayer')}</th>
-                  <th>{t(room.mode === 'letters' ? 'colWords' : 'colCorrect')}</th>
+                  <th>{t(WORD_COUNT_MODES.includes(room.mode) ? 'colWords' : 'colCorrect')}</th>
                   <th>{t('colTime')}</th>
                   <th>{t('colPoints')}</th>
                 </tr>
@@ -242,13 +251,13 @@ export default function Room({ code }) {
                       <PlayerName username={p.username} isMe={p.isMe} />
                       {p.status === 'playing' && (
                         <span className="muted small">
-                          {room.mode === 'letters'
+                          {WORD_COUNT_MODES.includes(room.mode) || room.mode === 'wordcalc'
                             ? t('playingNow')
                             : t('playingProgress', { i: Math.min(p.progress + 1, p.wordCount), n: p.wordCount })}
                         </span>
                       )}
                     </td>
-                    <td>{room.mode === 'letters' ? p.wordsCorrect : `${p.wordsCorrect}/${p.wordCount}`}</td>
+                    <td>{WORD_COUNT_MODES.includes(room.mode) ? p.wordsCorrect : `${p.wordsCorrect}/${p.wordCount}`}</td>
                     <td>{formatSeconds(p.seconds)}</td>
                     <td>
                       <strong>{p.score}</strong>

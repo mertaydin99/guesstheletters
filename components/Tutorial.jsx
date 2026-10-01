@@ -218,6 +218,47 @@ function Demo({ demo, t }) {
       </div>
     );
   }
+  if (demo.type === 'grid') {
+    // A small grid with a word in it (the demo word, left to right in the middle row).
+    const word = Array.from(t(demo.words));
+    const filler = 'KMRTSLNAEO';
+    return (
+      <div className="wgrid demo-grid" style={{ '--n': 6 }} aria-hidden="true">
+        {Array.from({ length: 36 }, (_, i) => {
+          const r = Math.floor(i / 6);
+          const c = i % 6;
+          const inWord = r === 2 && c < word.length;
+          return (
+            <span key={i} className={`wcell ${inWord ? 'hit' : ''}`}>
+              {inWord ? word[c] : filler[(i * 7) % filler.length]}
+            </span>
+          );
+        })}
+      </div>
+    );
+  }
+  if (demo.type === 'rules') {
+    return (
+      <div className="demo-rules" aria-hidden="true">
+        <span className="trule mini"><strong>{t('tRuleHas', { l: 'A' })}</strong></span>
+        <span className="trule mini"><strong>{t('tRuleNot', { l: 'A' })}</strong></span>
+        <span className="trule mini rev"><strong>{t('tRuleRev')}</strong></span>
+      </div>
+    );
+  }
+  if (demo.type === 'calc') {
+    return (
+      <div className="demo-calc" aria-hidden="true">
+        <div className="wc-target mini"><strong>253</strong></div>
+        <div className="wc-numbers">
+          {[3, 7, 2, 9, 25, 100].map((n) => (
+            <span key={n} className={`wc-num ${[100, 25, 2, 3].includes(n) ? 'used' : ''}`}>{n}</span>
+          ))}
+        </div>
+        <span className="muted small">100 + 25 = 125 · 125 × 2 = 250 · 250 + 3 = 253</span>
+      </div>
+    );
+  }
   if (demo.type === 'roles') {
     return (
       <div className="demo-roles">

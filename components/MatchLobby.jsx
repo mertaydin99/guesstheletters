@@ -93,8 +93,13 @@ export default function MatchLobby({ code, view, now, skew, refresh }) {
         ))}
       </div>
 
+      {!expired && match.joined && !match.startsAt && (
+        <p className="small match-patience" role="note">
+          ⏳ {t('matchPatience')}
+        </p>
+      )}
       {!expired && match.joined && match.widened > 0 && (
-        <p className="small match-flex">{t(match.widened >= 2 ? 'matchAnyMode' : 'matchOtherLengths')}</p>
+        <p className="small match-flex">{t('matchAnyMode')}</p>
       )}
       {!expired && match.joined && <p className="muted small">{t('matchHint')}</p>}
       {!expired && !match.joined && <p className="alert">{t('matchDropped')}</p>}

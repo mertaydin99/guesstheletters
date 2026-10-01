@@ -10,6 +10,12 @@ import { useLang } from './LangProvider';
 import Board from './Board';
 import Keyboard, { letterStatuses } from './Keyboard';
 import LettersGame from './LettersGame';
+import GridGame from './GridGame';
+import TornadoGame from './TornadoGame';
+import WordcalcGame from './WordcalcGame';
+
+// Modes with a screen of their own (they show their own "How to play").
+const OWN_SCREEN = ['letters', 'grid', 'tornado', 'wordcalc'];
 import Tutorial, { HelpButton, useTutorial } from './Tutorial';
 import { tutorialModeOf } from '@/lib/tutorials';
 
@@ -30,7 +36,7 @@ export default function Game({ gameId, inRoom = false, onChange }) {
   const [now, setNow] = useState(() => Date.now());
   // "How to play": first time this mode is played on this device (a room shows it itself).
   const tutMode = game ? tutorialModeOf(game.mode, game.length) : null;
-  const [tutOpen, showTut, hideTut] = useTutorial(tutMode, !inRoom && game?.mode !== 'letters');
+  const [tutOpen, showTut, hideTut] = useTutorial(tutMode, !inRoom && !OWN_SCREEN.includes(game?.mode));
   const toastTimer = useRef(null);
   const onChangeRef = useRef(onChange);
 
@@ -197,6 +203,24 @@ export default function Game({ gameId, inRoom = false, onChange }) {
   }
   if (!game) return <p className="muted center">{t('loading')}</p>;
 
+  // Kelime Avı, Kelime Kasırgası, Bir kelime bir işlem have their own screens.
+  const own = { grid: GridGame, tornado: TornadoGame, wordcalc: WordcalcGame }[game.mode];
+  if (own) {
+    const Screen = own;
+    return (
+      <Screen
+        game={game}
+        inRoom={inRoom}
+        applyState={applyState}
+        load={load}
+        remaining={remaining}
+        now={serverNow}
+        t={t}
+        uiLang={uiLang}
+      />
+    );
+  }
+
   // Kelime türet / Word builder has its own screen.
   if (game.mode === 'letters') {
     return (
@@ -219,7 +243,7 @@ export default function Game({ gameId, inRoom = false, onChange }) {
   const showReview = activeWord?.finished;
 
   return (
-    <div className="game">
+    <div className={`game ${isMeaning ? 'clue-game' : ''}`}>
       <div className="game-head">
         <span className="pill">
           {game.lang !== uiLang ? `${String(game.lang).toUpperCase()} · ` : ''}
@@ -302,30 +326,41 @@ export default function Game({ gameId, inRoom = false, onChange }) {
         </div>
       )}
 
-      {isMeaning && canType && (
-        <div className="hint-bar">
-          <p className="tries">{t('triesHint', { n: triesLeft })}</p>
-          <button
-            type="button"
-            className="hint-button"
-            onClick={takeLetter}
-            disabled={!activeWord?.canHint}
-            title={t('hintNote')}
-          >
-            {activeWord?.canHint ? t('hintButton', { p: hintCostPercent(activeLength) }) : t('hintAll')}
-          </button>
-        </div>
-      )}
-
       {playing && (
-        <Keyboard
-          statuses={statuses}
-          onKey={onKey}
-          disabled={!canType}
-          lang={wordLang}
-          label={t('keyboard')}
-          enterLabel={t('enter')}
-        />
+        // Phones: "Harf al" and the keyboard stay together at the bottom of the screen.
+        <div className="game-dock">
+          {isMeaning && canType && (
+            <div className="hint-bar">
+              <p className="tries">
+                <span className="long">{t('triesHint', { n: triesLeft })}</span>
+                <span className="short">{t('triesShort', { n: triesLeft })}</span>
+              </p>
+              <button
+                type="button"
+                className="hint-button"
+                onClick={takeLetter}
+                disabled={!activeWord?.canHint}
+                title={t('hintNote')}
+              >
+                {activeWord?.canHint ? (
+                  <>
+                    <span>{t('hintLabel')}</span> <small>{t('hintCost', { p: hintCostPercent(activeLength) })}</small>
+                  </>
+                ) : (
+                  t('hintAll')
+                )}
+              </button>
+            </div>
+          )}
+          <Keyboard
+            statuses={statuses}
+            onKey={onKey}
+            disabled={!canType}
+            lang={wordLang}
+            label={t('keyboard')}
+            enterLabel={t('enter')}
+          />
+        </div>
       )}
 
       {!playing && <Results game={game} elapsed={elapsed} inRoom={inRoom} t={t} />}

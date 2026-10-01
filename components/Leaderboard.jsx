@@ -17,6 +17,9 @@ const BOARDS = [
   ['opponent', 'boardOpponent'],
   ['liar', 'boardLiar'],
   ['letters', 'boardLetters'],
+  ['grid', 'gridTitle'],
+  ['tornado', 'tornadoTitle'],
+  ['wordcalc', 'wordcalcTitle'],
 ];
 
 // Turkish and English games have separate boards; `initialLang` (from ?lang=) or the
@@ -107,7 +110,7 @@ export default function Leaderboard({ initialMode = 'classic', initialLang = nul
               <th>#</th>
               <th>{t('colPlayer')}</th>
               <th>{t('colGames')}</th>
-              <th>{t(mode === 'liar' ? 'colWins' : mode === 'letters' ? 'colWords' : 'colCorrect')}</th>
+              <th>{t(mode === 'liar' ? 'colWins' : ['letters', 'grid', 'tornado'].includes(mode) ? 'colWords' : 'colCorrect')}</th>
               <th>{t('colPoints')}</th>
             </tr>
           </thead>

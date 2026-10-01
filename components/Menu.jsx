@@ -7,6 +7,10 @@ import { api } from '@/lib/client';
 import {
   AUTHOR_POINTS,
   BASE_POINTS,
+  GRID_SECONDS,
+  TORNADO_ROUNDS,
+  TORNADO_ROUND_SECONDS,
+  WORDCALC_STAGE_SECONDS,
   MEANING_BASE_POINTS,
   MEANING_MAX_GUESSES,
   LIAR_MIN_PLAYERS,
@@ -16,7 +20,6 @@ import {
   MATCH_COUNTDOWN_SECONDS,
   MAX_ROOM_PLAYERS,
   OPPONENT_GUESS_MINUTES,
-  ROOM_MINUTES,
   maxGuessesFor,
 } from '@/lib/scoring';
 import { LENGTHS } from '@/lib/turkish';
@@ -33,8 +36,8 @@ const IDIOM = 'idiom'; // Deyim modu / Idiom mode
 const PROVERB = 'proverb'; // Atasözü modu / Proverb mode
 // Clue modes: the choice of `length` is the mode itself.
 const CLUE = [MEANING, IDIOM, PROVERB];
-const OPPONENT = 'opponent';
 const MIX = 'mix'; // Karışık: every word a random 4-8 letters
+const WORDCALC = 'wordcalc'; // Bir kelime bir işlem: single or serial is chosen on step 3
 
 export default function Menu({ username }) {
   const router = useRouter();
@@ -61,7 +64,7 @@ export default function Menu({ username }) {
     if (again) window.history.replaceState({ glDepth: 0 }, '', window.location.pathname + window.location.hash);
     if (saved) {
       window.history.pushState({ glMode: saved.mode, glLength: null, glDepth: 1 }, '');
-      if (saved.length !== null) window.history.pushState({ glMode: saved.mode, glLength: saved.length, glDepth: 2 }, '');
+      if (saved.mode === 'solo' && saved.length !== null && saved.length !== 'opponent') window.history.pushState({ glMode: saved.mode, glLength: saved.length, glDepth: 2 }, '');
     }
     show(window.history.state);
     const onPop = (e) => show(e.state);
@@ -154,6 +157,10 @@ export default function Menu({ username }) {
           { value: 'single', title: t('typeSingle'), text: t('typeSingleText', { n: maxGuessesFor('classic', length) }) },
           { value: 'serial', title: t('typeSerial'), text: t('typeSerialText') },
         ];
+  const WORDCALC_TYPES = [
+    { value: 'single', title: t('typeSingle'), text: t('wordcalcSingleText') },
+    { value: 'serial', title: t('typeSerial'), text: t('wordcalcSerialText') },
+  ];
   const clueKey = { [MEANING]: 'meaning', [IDIOM]: 'idiom', [PROVERB]: 'proverb' }[length];
   const CLUE_TYPES = clueKey
     ? [
@@ -186,10 +193,41 @@ export default function Menu({ username }) {
     }
   }
 
-  const start = (type) => run(CLUE.includes(length) ? { mode: length, type } : { mode: 'classic', length, type });
-  const startOpponent = (n) => run({ mode: 'opponent', length: n });
+  const start = (type) =>
+    run(CLUE.includes(length) || length === WORDCALC ? { mode: length, type } : { mode: 'classic', length, type });
+  // Rakibine sor: the length is picked at random (no length step any more).
+  const startOpponent = () => run({ mode: 'opponent' });
   const startLiar = () => run({ mode: 'liar' });
   const startLetters = () => run({ mode: 'letters' });
+
+  // The mode cards after the classic lengths (solo) or after Klasik (multiplayer). In "Oyuncu bul"
+  // and "Arkadaşlarınla oyna" every card starts at once (length and single/serial are picked at
+  // random); playing alone, the clue modes and Bir kelime bir işlem ask single/serial.
+  function modeCards() {
+    const solo = mode === 'solo';
+    const step3 = (value) => (solo ? () => goLength(value) : () => run({ mode: value }));
+    const multiOnly = (props) =>
+      solo ? { ...props, disabled: true, tip: t('multiOnly'), note: <span className="muted">{t('multiOnlyHint')}</span> } : props;
+    const cards = [
+      { key: 'meaning', cls: 'meaning-card', title: t('meaningTitle'), text: t('meaningText', { n: MEANING_MAX_GUESSES }), onClick: step3(MEANING) },
+      { key: 'idiom', cls: 'idiom-card', title: t('idiomTitle'), text: t('idiomText', { n: MEANING_MAX_GUESSES }), onClick: step3(IDIOM) },
+      { key: 'proverb', cls: 'proverb-card', title: t('proverbTitle'), text: t('proverbText', { n: MEANING_MAX_GUESSES }), onClick: step3(PROVERB) },
+      { key: 'letters', cls: 'letters-card', title: t('lettersTitle'), text: t('lettersText', { m: LETTERS_SECONDS / 60 }), onClick: startLetters },
+      { key: 'grid', cls: 'grid-card', title: t('gridTitle'), text: t('gridText', { m: GRID_SECONDS / 60 }), onClick: () => run({ mode: 'grid' }) },
+      { key: 'tornado', cls: 'tornado-card', title: t('tornadoTitle'), text: t('tornadoText', { s: TORNADO_ROUND_SECONDS, n: TORNADO_ROUNDS }), onClick: () => run({ mode: 'tornado' }) },
+      { key: 'wordcalc', cls: 'wordcalc-card', title: t('wordcalcTitle'), text: t('wordcalcText', { s: WORDCALC_STAGE_SECONDS }), onClick: step3(WORDCALC) },
+      multiOnly({ key: 'opponent', cls: 'opponent-card', title: t('opponentTitle'), text: t('opponentText'), onClick: startOpponent }),
+      multiOnly({ key: 'liar', cls: 'liar-card', title: t('liarTitle'), text: t('liarText', { m: LIAR_ROUND_SECONDS / 60, p: LIAR_MIN_PLAYERS }), onClick: startLiar }),
+    ];
+    return cards.map((c) => (
+      <button key={c.key} className={`choice ${c.cls}`} disabled={busy || c.disabled} onClick={c.onClick} title={c.tip}>
+        <strong>{c.title}</strong>
+        <span>{c.text}</span>
+        {c.note}
+        {badge({ mode: c.key })}
+      </button>
+    ));
+  }
 
   function back() {
     setError(null);
@@ -240,8 +278,8 @@ export default function Menu({ username }) {
 
       <ol className="steps">
         <li className={step === 1 ? 'current' : 'done'}>{t('stepMode')}</li>
-        <li className={step === 2 ? 'current' : step > 2 ? 'done' : ''}>{t('stepLengthOrMode')}</li>
-        <li className={step === 3 ? 'current' : ''}>{length === OPPONENT ? t('stepLength') : t('stepType')}</li>
+        <li className={step === 2 ? 'current' : step > 2 ? 'done' : ''}>{t(mode === 'solo' ? 'stepLengthOrMode' : 'stepGame')}</li>
+        {mode === 'solo' && <li className={step === 3 ? 'current' : ''}>{t('stepType')}</li>}
       </ol>
 
       {step === 1 && (
@@ -255,87 +293,40 @@ export default function Menu({ username }) {
         </div>
       )}
 
-      {step === 2 && (
+      {step === 2 && mode !== 'solo' && (
+        // Multiplayer: only the mode is chosen; length and single/serial are picked when the game opens.
+        <div className="choices three">
+          <button className="choice classic-card" disabled={busy} onClick={() => run({ mode: 'classic' })}>
+            <strong>{t('classicTitle')}</strong>
+            <span>{t('matchClassicText')}</span>
+            {badge({ mode: 'classic' })}
+          </button>
+          {modeCards()}
+        </div>
+      )}
+
+      {step === 2 && mode === 'solo' && (
         <div className="choices three">
           {LENGTHS.map((n) => (
             <button key={n} className="choice" onClick={() => goLength(n)}>
               <strong>{t('nLetters', { n })}</strong>
               <span>{t('maxPoints', { p: BASE_POINTS[n] })}</span>
-              {badge({ mode: 'classic', length: n })}
             </button>
           ))}
           <button className="choice mix-card" onClick={() => goLength(MIX)}>
             <strong>{t('mixTitle')}</strong>
             <span>{t('mixText')}</span>
-            {badge({ mode: 'classic', length: 0 })}
           </button>
-          <button className="choice meaning-card" onClick={() => goLength(MEANING)}>
-            <strong>{t('meaningTitle')}</strong>
-            <span>{t('meaningText', { n: MEANING_MAX_GUESSES })}</span>
-            {badge({ mode: 'meaning' })}
-          </button>
-          <button className="choice idiom-card" onClick={() => goLength(IDIOM)}>
-            <strong>{t('idiomTitle')}</strong>
-            <span>{t('idiomText', { n: MEANING_MAX_GUESSES })}</span>
-            {badge({ mode: 'idiom' })}
-          </button>
-          <button className="choice proverb-card" onClick={() => goLength(PROVERB)}>
-            <strong>{t('proverbTitle')}</strong>
-            <span>{t('proverbText', { n: MEANING_MAX_GUESSES })}</span>
-            {badge({ mode: 'proverb' })}
-          </button>
-          <button className="choice letters-card" disabled={busy} onClick={startLetters}>
-            <strong>{t('lettersTitle')}</strong>
-            <span>{t('lettersText', { m: LETTERS_SECONDS / 60 })}</span>
-            {badge({ mode: 'letters' })}
-          </button>
-          <button
-            className="choice opponent-card"
-            disabled={mode === 'solo'}
-            onClick={() => goLength(OPPONENT)}
-            title={mode === 'solo' ? t('multiOnly') : undefined}
-          >
-            <strong>{t('opponentTitle')}</strong>
-            <span>{t('opponentText')}</span>
-            {mode === 'solo' && <span className="muted">{t('multiOnlyHint')}</span>}
-            {badge({ mode: 'opponent' })}
-          </button>
-          <button
-            className="choice liar-card"
-            disabled={mode === 'solo' || busy}
-            onClick={startLiar}
-            title={mode === 'solo' ? t('multiOnly') : undefined}
-          >
-            <strong>{t('liarTitle')}</strong>
-            <span>{t('liarText', { m: LIAR_ROUND_SECONDS / 60, p: LIAR_MIN_PLAYERS })}</span>
-            {mode === 'solo' && <span className="muted">{t('multiOnlyHint')}</span>}
-            {badge({ mode: 'liar' })}
-          </button>
+          {modeCards()}
         </div>
       )}
 
-      {step === 3 && length === OPPONENT && (
+      {step === 3 && (
         <div className="choices">
-          {LENGTHS.map((n) => (
-            <button key={n} className="choice" disabled={busy} onClick={() => startOpponent(n)}>
-              <strong>{t('nLetters', { n })}</strong>
-              <span>{t('opponentLength', { n })}</span>
-              {badge({ mode: 'opponent', length: n })}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {step === 3 && length !== OPPONENT && (
-        <div className="choices">
-          {(CLUE.includes(length) ? CLUE_TYPES : TYPES).map((c) => (
+          {(length === WORDCALC ? WORDCALC_TYPES : CLUE.includes(length) ? CLUE_TYPES : TYPES).map((c) => (
             <button key={c.value} className="choice" disabled={busy} onClick={() => start(c.value)}>
               <strong>{c.title}</strong>
               <span>{c.text}</span>
-              {mode !== 'solo' && <span className="muted">{t('duration', { m: ROOM_MINUTES[c.value] })}</span>}
-              {CLUE.includes(length)
-                ? badge({ mode: length, type: c.value })
-                : badge({ mode: 'classic', length: length === MIX ? 0 : length, type: c.value })}
             </button>
           ))}
         </div>
@@ -390,6 +381,15 @@ export default function Menu({ username }) {
           </li>
           <li>
             <strong>{t('lettersTitle')}:</strong> {t('rulesLetters', { m: LETTERS_SECONDS / 60 })}
+          </li>
+          <li>
+            <strong>{t('gridTitle')}:</strong> {t('rulesGrid', { m: GRID_SECONDS / 60 })}
+          </li>
+          <li>
+            <strong>{t('tornadoTitle')}:</strong> {t('rulesTornado', { n: TORNADO_ROUNDS, s: TORNADO_ROUND_SECONDS })}
+          </li>
+          <li>
+            <strong>{t('wordcalcTitle')}:</strong> {t('rulesWordcalc', { s: WORDCALC_STAGE_SECONDS })}
           </li>
           {showMatch && <li>{t('rulesMatch', { s: MATCH_COUNTDOWN_SECONDS })}</li>}
           <li>{t('rulesReset')}</li>

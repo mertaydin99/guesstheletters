@@ -1,11 +1,11 @@
-import { route, readJson, parseChoice } from '@/lib/api';
+import { route, readJson, parseMatchChoice } from '@/lib/api';
 import { findMatch } from '@/lib/rooms';
 import { waitingCounts } from '@/lib/matchmaking';
 import { langOf } from '@/lib/lang';
 
-// "Find players": join a waiting lobby with the same settings (or open one) and return its code.
+// "Find players": join a waiting lobby of the same language and mode (or open one) and return its code.
 export const POST = route(async ({ req, user, lang }) => {
-  const choice = parseChoice(await readJson(req), lang);
+  const choice = parseMatchChoice(await readJson(req), lang);
   const code = await findMatch(user.id, choice);
   return { code };
 });

@@ -5,7 +5,7 @@ import { BOARD_MODES, parseLeaderboardQuery } from '../lib/leaderboard-query.js'
 const q = (s) => parseLeaderboardQuery(new URLSearchParams(s));
 
 test('every game mode has its own board, Kelime türet included', () => {
-  assert.deepEqual(BOARD_MODES, ['classic', 'meaning', 'idiom', 'proverb', 'opponent', 'liar', 'letters']);
+  assert.deepEqual(BOARD_MODES, ['classic', 'meaning', 'idiom', 'proverb', 'opponent', 'liar', 'letters', 'grid', 'tornado', 'wordcalc']);
   for (const mode of BOARD_MODES) assert.equal(q(`mode=${mode}`).mode, mode);
   assert.equal(q('mode=letters').mode, 'letters'); // this fell back to classic before
   assert.equal(q('mode=nonsense').mode, 'classic');

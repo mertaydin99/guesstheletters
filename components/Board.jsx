@@ -35,7 +35,7 @@ export default function Board({ length, maxGuesses, guesses, input = [], showInp
     );
   }
   return (
-    <div className="board" style={{ '--cols': length }}>
+    <div className="board" style={{ '--cols': length, '--rows': maxGuesses }}>
       {rows}
     </div>
   );

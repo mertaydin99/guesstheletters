@@ -40,3 +40,18 @@ test('Rakibine sor scoring: classic points for guessers, author points for unsol
   assert.equal(authorPoints(7), 50);
 });
 
+
+test('Rakibine sor, single: each player guesses one other word, every word is guessed once', () => {
+  const ready = [1, 2, 3, 4, 5].map((id) => ({ user_id: id, word: `w${id}` }));
+  for (let k = 0; k < 30; k++) {
+    const plans = planOpponentGames(ready, 'single');
+    assert.equal(plans.length, 5);
+    for (const p of plans) {
+      assert.equal(p.words.length, 1);
+      assert.notEqual(p.authorIds[0], p.userId);
+    }
+    assert.deepEqual(plans.map((p) => p.authorIds[0]).sort(), [1, 2, 3, 4, 5]);
+  }
+  const two = planOpponentGames(ready.slice(0, 2), 'single');
+  assert.deepEqual(two.map((p) => [p.userId, p.authorIds[0]]).sort(), [[1, 2], [2, 1]]);
+});

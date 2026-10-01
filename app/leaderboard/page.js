@@ -14,7 +14,7 @@ export default async function LeaderboardPage({ searchParams }) {
   return (
     <main className="page narrow">
       <Leaderboard
-        initialMode={['meaning', 'idiom', 'proverb', 'opponent', 'liar', 'letters'].includes(sp?.mode) ? sp.mode : 'classic'}
+        initialMode={['meaning', 'idiom', 'proverb', 'opponent', 'liar', 'letters', 'grid', 'tornado', 'wordcalc'].includes(sp?.mode) ? sp.mode : 'classic'}
         initialLang={initialLang}
       />
     </main>

@@ -28,7 +28,7 @@ export default function Keyboard({ statuses, onKey, disabled, lang = 'tr', label
             <button
               key={k}
               type="button"
-              className={`key ${statuses[k] || ''} ${k.length > 1 ? 'wide' : ''}`}
+              className={`key ${statuses[k] || ''} ${k.length > 1 ? 'wide' : ''} ${k === 'ENTER' && [...enterLabel].length > 3 ? 'long' : ''}`}
               disabled={disabled}
               onClick={() => onKey(k)}
             >

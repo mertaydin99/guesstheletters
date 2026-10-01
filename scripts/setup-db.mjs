@@ -47,6 +47,8 @@ async function insertChunks(conn, sql, rows) {
 
 // Columns added after the first version. Databases created earlier get them here.
 const MIGRATIONS = [
+  ['users', 'is_bot', 'ALTER TABLE users ADD COLUMN is_bot TINYINT(1) NOT NULL DEFAULT 0'],
+  ['games', 'stage_started_at', 'ALTER TABLE games ADD COLUMN stage_started_at DATETIME NULL'],
   ['words', 'meaning_active', 'ALTER TABLE words ADD COLUMN meaning_active TINYINT(1) NOT NULL DEFAULT 0'],
   ['words', 'clue', 'ALTER TABLE words ADD COLUMN clue TEXT NULL'],
   ['rooms', 'mode', "ALTER TABLE rooms ADD COLUMN mode VARCHAR(10) NOT NULL DEFAULT 'classic'"],

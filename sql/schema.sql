@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
   created_at    DATETIME     NOT NULL,
   last_seen     DATETIME     NULL,             -- last time an app page of theirs checked in (online count)
   banned_at     DATETIME     NULL,             -- banned by an admin (reports): logged out, can't log in
+  is_bot        TINYINT(1)   NOT NULL DEFAULT 0, -- "Oyuncu bul" filled-in opponent (fillers.js): never logs in, no leaderboard
   UNIQUE KEY uq_users_email (email),
   KEY idx_users_last_seen (last_seen),
   UNIQUE KEY uq_users_username (username)
@@ -122,7 +123,8 @@ CREATE TABLE IF NOT EXISTS games (
   words_correct    TINYINT UNSIGNED NOT NULL DEFAULT 0,
   score            INT NOT NULL DEFAULT 0,
   time_bonus       INT NOT NULL DEFAULT 0,
-  round_id         INT UNSIGNED NULL,                   -- Word builder: the letters (letter_rounds.id)
+  round_id         INT UNSIGNED NULL,                   -- Word builder: letter_rounds.id · newer modes: mode_rounds.id
+  stage_started_at DATETIME NULL,                       -- Bir kelime bir işlem: when the current stage began
   started_at       DATETIME NOT NULL,
   finished_at      DATETIME NULL,
   UNIQUE KEY uq_games_room_user (room_id, user_id),
@@ -274,4 +276,52 @@ CREATE TABLE IF NOT EXISTS banned_accounts (
   banned_at  DATETIME NOT NULL,
   UNIQUE KEY uq_banned_email (email),
   KEY idx_banned_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- The content of a game of the newer modes, as JSON, shared by everyone in a room
+-- (games.round_id / rooms.round_id): Kelime Avı the grid, Kelime Kasırgası the rules,
+-- Bir kelime bir işlem the letters and numbers of every round.
+CREATE TABLE IF NOT EXISTS mode_rounds (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  mode       VARCHAR(10) NOT NULL,
+  lang       VARCHAR(2) NOT NULL DEFAULT 'tr',
+  data       MEDIUMTEXT NOT NULL,
+  created_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Bir kelime bir işlem: a player's answer to each stage (round_no 0-2, stage 'word' or 'calc').
+CREATE TABLE IF NOT EXISTS wordcalc_answers (
+  game_id    INT UNSIGNED NOT NULL,
+  round_no   TINYINT UNSIGNED NOT NULL,
+  stage      VARCHAR(4) NOT NULL,
+  word       VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL,
+  joker      VARCHAR(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL,
+  word_len   TINYINT UNSIGNED NOT NULL DEFAULT 0,   -- 0: no valid word
+  result     INT UNSIGNED NULL,                    -- numbers stage: the answer (NULL: none)
+  distance   INT UNSIGNED NULL,
+  ops        TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  steps      TEXT NULL,                            -- JSON, to show the player's working
+  points     SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (game_id, round_no, stage),
+  CONSTRAINT fk_wordcalc_answers_game FOREIGN KEY (game_id) REFERENCES games(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- "Oyuncu bul": the timeline of a filled-in opponent's game (fillers.js).
+CREATE TABLE IF NOT EXISTS filler_plans (
+  game_id INT UNSIGNED NOT NULL PRIMARY KEY,
+  plan    MEDIUMTEXT NOT NULL,
+  step    SMALLINT UNSIGNED NOT NULL DEFAULT 0,  -- events already applied
+  CONSTRAINT fk_filler_plans_game FOREIGN KEY (game_id) REFERENCES games(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Kelime Kasırgası, "Oyuncu bul": players tied on top after the 8 rounds play 10-second
+-- sudden-death rounds. The first round one of them answers and another doesn't decides it.
+CREATE TABLE IF NOT EXISTS tornado_overtime (
+  room_id        INT UNSIGNED NOT NULL PRIMARY KEY,
+  started_at     DATETIME NOT NULL,                       -- the first overtime round begins
+  players        VARCHAR(255) NOT NULL,                   -- JSON: game ids still in
+  next_round     TINYINT UNSIGNED NOT NULL DEFAULT 0,     -- the first round not settled yet
+  status         VARCHAR(8) NOT NULL DEFAULT 'on',        -- 'on' | 'done'
+  winner_game_id INT UNSIGNED NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
