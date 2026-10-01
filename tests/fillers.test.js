@@ -45,8 +45,38 @@ test('filled-in opponents play at the real players\' pace, a little slower', () 
   assert.ok(solved / N > 0.3 && solved / N < 0.55, `solved ${solved / N}`);
   // nobody has finished a word yet: slow, human-like default (over a minute)
   assert.ok(humanWordStats('classic', [{ position: 0, correct: 0, score: 0, elapsed: 10, finished: false }]).perWord >= 100);
-  // a slow player makes it slow too
-  assert.ok(humanWordStats('classic', [{ position: 0, correct: 0, score: 0, elapsed: 200, finished: false }]).perWord >= 250);
+  // a player who sits idle doesn't slow the opponents down
+  const idle = humanWordStats('classic', [{ position: 1, correct: 1, score: 200, elapsed: 400, finished: false }], { idleFor: 300, lastProgress: 100 });
+  assert.equal(idle.perWord, 100);
+  assert.equal(idle.relaxed, true);
+});
+
+test('filled-in opponents open the gap on an idle or weak player', () => {
+  const profile = { pace: 1, acc: 0.9, seed: 7 };
+  const good = { perWord: 60, rate: 0.7, leaderScore: 200, leaderPlaying: true, relaxed: false };
+  const relaxed = { ...good, relaxed: true };
+  let heldBack = 0;
+  let pulledAway = 0;
+  for (let i = 0; i < 400; i++) {
+    const p = { ...profile, seed: i };
+    heldBack += wordStep({ mode: 'classic', i: 0, length: 5, profile: p, stats: good, bot: { score: 900 } }).solved;
+    pulledAway += wordStep({ mode: 'classic', i: 0, length: 5, profile: p, stats: relaxed, bot: { score: 900 } }).solved;
+  }
+  assert.ok(heldBack < 60, `held back: ${heldBack}`);
+  assert.ok(pulledAway > 200, `pulls away: ${pulledAway}`);
+  // weak player (3 of 10 right) → relaxed
+  assert.equal(humanWordStats('classic', [{ position: 10, correct: 3, score: 100, elapsed: 600, finished: false }]).relaxed, true);
+  // timed modes: an idle player gets no "wait for them"
+  const humans = [{ words: 2, score: 40, elapsed: 120, finished: false }];
+  const busy = foundStep({ mode: 'letters', i: 3, profile, humans: [{ words: 6, score: 120, elapsed: 120, finished: false }], bot: { score: 500 }, activity: { idleFor: 5, lastProgress: 115 } });
+  assert.equal(busy.skip, true, 'ahead of an active player: waits');
+  const away = foundStep({ mode: 'letters', i: 3, profile, humans, bot: { score: 500 }, activity: { idleFor: 90, lastProgress: 30 } });
+  assert.equal(away.skip, false, 'idle player: keeps going');
+  // Bir kelime bir işlem: a 3-letter answer doesn't pull the opponent down to 3 letters
+  for (let k = 0; k < 50; k++) assert.ok(wordcalcStep({ r: 0, stage: 'word', profile: fillerProfile(), human: [{ seconds: 20, wordLen: 3 }] }).wordLen >= 3);
+  let sum = 0;
+  for (let k = 0; k < 400; k++) sum += wordcalcStep({ r: k % 3, stage: 'word', profile: fillerProfile(), human: [{ seconds: 20, wordLen: 3 }] }).wordLen;
+  assert.ok(sum / 400 > 4.5, `avg ${sum / 400}`);
 });
 
 test('filled-in opponents hold back when far ahead and catch up when far behind', () => {
