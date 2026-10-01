@@ -138,3 +138,35 @@ test('Wiktionary API check: accented words, language sections, errors', async ()
   const broken = async () => { throw new Error('network'); };
   assert.equal((await lookupWiktionary('es', 'casa', { fetchImpl: broken })).status, 'unavailable');
 });
+
+test('English Wiktionary: words of their own count, plain forms of another word don\'t', async () => {
+  const { lookupWiktionary, englishHasOwnMeaning } = await import('../lib/wiktionary.js');
+  const pages = {
+    house: '==English==\n===Etymology===\n...\n===Noun===\n{{en-noun}}\n# A [[building]] for people to live in.\n#: example\n\n==Dutch==\n# huis',
+    cats: '==English==\n===Noun===\n{{head|en|noun form}}\n# {{plural of|en|cat}}\n\n==French==\n# chats',
+    walked: '==English==\n===Verb===\n# {{inflection of|en|walk||simple|past|and|past|ptcp}}',
+    bigger: '==English==\n===Adjective===\n# {{comparative of|en|big}}',
+    running: '==English==\n===Verb===\n# {{present participle of|en|run}}\n===Noun===\n# The [[action]] of the verb \'\'to run\'\'.',
+    london: null,
+    thier: '==English==\n===Adjective===\n# {{misspelling of|en|their}}',
+    data: '==English==\n===Noun===\n# {{lb|en|uncountable}} [[information|Information]], especially in a scientific context.',
+    chat: '==French==\n===Noun===\n# cat',
+    paris: '==English==\n===Proper noun===\n# The capital of France.',
+  };
+  const fetchImpl = async (url) => {
+    const t = new URL(url).searchParams.get('titles');
+    const text = pages[t];
+    return { ok: true, json: async () => ({ query: { pages: [text ? { title: t, revisions: [{ slots: { main: { content: text } } }] } : { title: t, missing: true }] } }) };
+  };
+  const status = async (w) => (await lookupWiktionary('en', w, { fetchImpl })).status;
+  assert.equal(await status('house'), 'found');
+  assert.equal(await status('running'), 'found', 'a noun meaning of its own');
+  assert.equal(await status('data'), 'found', 'a label before the meaning');
+  for (const w of ['cats', 'walked', 'bigger', 'thier', 'london', 'chat', 'paris']) assert.equal(await status(w), 'not_found', w);
+  assert.equal(englishHasOwnMeaning('==English==\n===Noun===\n# {{plural of|en|cat}}\n==French==\n# un mot'), false, 'other languages\' sections don\'t count');
+  // one request only, to en.wiktionary.org
+  let calls = 0;
+  await lookupWiktionary('en', 'house', { fetchImpl: async (u) => { calls++; assert.ok(u.startsWith('https://en.wiktionary.org/w/api.php')); return fetchImpl(u); } });
+  assert.equal(calls, 1);
+  assert.equal((await lookupWiktionary('en', 'house', { fetchImpl: async () => ({ ok: false, status: 503 }) })).status, 'unavailable');
+});
