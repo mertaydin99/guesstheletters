@@ -37,11 +37,11 @@ test('filled-in opponents play at the real players\' pace, a little slower', () 
   const N = 2000;
   for (let k = 0; k < N; k++) {
     const st = wordStep({ mode: 'classic', i: k % 5, length: 5, profile: fillerProfile(), stats, bot: { score: 300 } });
-    assert.ok(st.seconds >= 90 * 0.9 * 0.75 - 0.01 && st.seconds <= 90 * 1.4 * 1.25 + 0.01, String(st.seconds));
+    assert.ok(st.seconds >= 90 * 1 * 0.75 - 0.01 && st.seconds <= 90 * 1.5 * 1.25 + 0.01, String(st.seconds));
     total += st.seconds;
     solved += st.solved;
   }
-  assert.ok(total / N > 90 && total / N < 120, `avg ${total / N}`);
+  assert.ok(total / N > 95 && total / N < 125, `avg ${total / N}`);
   assert.ok(solved / N > 0.3 && solved / N < 0.55, `solved ${solved / N}`);
   // nobody has finished a word yet: slow, human-like default (over a minute)
   assert.ok(humanWordStats('classic', [{ position: 0, correct: 0, score: 0, elapsed: 10, finished: false }]).perWord >= 100);
@@ -103,10 +103,10 @@ test('Bir kelime bir işlem: filled-in opponents answer inside the stage, near t
   for (let k = 0; k < 500; k++) {
     const profile = fillerProfile();
     const w = wordcalcStep({ r: k % 3, stage: 'word', profile, human: [{ seconds: 30, wordLen: 7 }] });
-    assert.ok(w.seconds >= 12 && w.seconds <= 57);
+    assert.ok(w.seconds >= 12 && w.seconds <= 117);
     assert.ok(w.wordLen >= 5 && w.wordLen <= 8);
     const c = wordcalcStep({ r: k % 3, stage: 'calc', profile, human: [] });
-    assert.ok(c.seconds >= 38 && c.seconds <= 57, 'nobody answered yet: late in the stage');
+    assert.ok(c.seconds >= 75 && c.seconds <= 117, 'nobody answered yet: late in the stage');
     assert.ok(c.distance >= 0 && c.ops >= 2 && c.ops <= 5);
   }
 });

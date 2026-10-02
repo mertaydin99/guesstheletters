@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS users (
   is_bot        TINYINT(1)   NOT NULL DEFAULT 0, -- "Oyuncu bul" filled-in opponent (fillers.js): never logs in, no leaderboard
   UNIQUE KEY uq_users_email (email),
   KEY idx_users_last_seen (last_seen),
+  KEY idx_users_bot (is_bot),
   UNIQUE KEY uq_users_username (username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -79,6 +80,8 @@ CREATE TABLE IF NOT EXISTS rooms (
   ends_at     DATETIME NOT NULL,
   UNIQUE KEY uq_rooms_code (code),
   KEY idx_rooms_match (matchmaking, phase, mode, lang),
+  KEY idx_rooms_ends (ends_at),
+  KEY idx_rooms_round (round_id),
   CONSTRAINT fk_rooms_host FOREIGN KEY (host_id) REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -130,6 +133,8 @@ CREATE TABLE IF NOT EXISTS games (
   UNIQUE KEY uq_games_room_user (room_id, user_id),
   KEY idx_games_leaderboard (status, finished_at),
   KEY idx_games_user (user_id, started_at),
+  KEY idx_games_cleanup (status, started_at),
+  KEY idx_games_round (round_id),
   CONSTRAINT fk_games_user FOREIGN KEY (user_id) REFERENCES users(id),
   CONSTRAINT fk_games_room FOREIGN KEY (room_id) REFERENCES rooms(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -333,4 +338,33 @@ CREATE TABLE IF NOT EXISTS rejected_words (
   word       VARCHAR(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
   checked_at DATETIME NOT NULL,
   PRIMARY KEY (lang, word)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Leaderboards: one row per finished game of a real player, kept for good. Games themselves (and
+-- their words, guesses, rooms…) are deleted a day after they finish (lib/cleanup.js); their result
+-- stays here. Filled-in "Oyuncu bul" opponents are never written here.
+CREATE TABLE IF NOT EXISTS scores (
+  game_id       INT UNSIGNED NOT NULL PRIMARY KEY,      -- the game it came from (that row is deleted later)
+  user_id       INT UNSIGNED NOT NULL,
+  mode          VARCHAR(10) NOT NULL,
+  lang          VARCHAR(2) NOT NULL,
+  type          ENUM('single','serial') NOT NULL,
+  word_length   TINYINT UNSIGNED NOT NULL,
+  score         INT NOT NULL,
+  words_correct SMALLINT UNSIGNED NOT NULL,
+  word_count    SMALLINT UNSIGNED NOT NULL,
+  finished_at   DATETIME NOT NULL,
+  KEY idx_scores_board (mode, lang, finished_at),
+  KEY idx_scores_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Secret words and phrases a player had lately (kind 'w' word, 'p' phrase), so the next games pick
+-- others for 30 days. Small rows, deleted after 30 days.
+CREATE TABLE IF NOT EXISTS seen_words (
+  user_id INT UNSIGNED NOT NULL,
+  kind    CHAR(1) NOT NULL,
+  item_id INT UNSIGNED NOT NULL,
+  seen_at DATETIME NOT NULL,
+  PRIMARY KEY (user_id, kind, item_id),
+  KEY idx_seen_words_at (seen_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

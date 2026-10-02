@@ -13,7 +13,7 @@ const SIGN = { '+': '+', '-': '−', '*': '×', '/': '÷' };
 
 /**
  * Bir kelime bir işlem: each round a word stage (8 letters + a joker letter, the longest word) and a
- * numbers stage (6 numbers, reach the target with + − × ÷), 60 seconds each.
+ * numbers stage (6 numbers, reach the target with + − × ÷), 2 minutes each.
  * Rendered by Game for games with mode 'wordcalc'.
  */
 export default function WordcalcGame({ game, inRoom, applyState, load, now, t, uiLang }) {

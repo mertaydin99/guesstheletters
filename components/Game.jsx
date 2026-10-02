@@ -277,7 +277,10 @@ export default function Game({ gameId, inRoom = false, onChange }) {
             {t(game.mode === 'idiom' ? 'idiomClue' : game.mode === 'proverb' ? 'proverbClue' : 'clueLabel', { n: activeLength })}
           </span>
           {isPhrase && activeWord.phrase && <p className="phrase">{activeWord.phrase}</p>}
-          <p>{activeWord.clue}</p>
+          {/* long meanings get a smaller font, so the clue never pushes the board off the screen */}
+          <p className={String(activeWord.clue ?? '').length > 140 ? 'clue-long' : String(activeWord.clue ?? '').length > 80 ? 'clue-mid' : ''}>
+            {activeWord.clue}
+          </p>
         </section>
       )}
 

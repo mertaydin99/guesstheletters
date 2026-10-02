@@ -20,9 +20,7 @@ import {
   MATCH_COUNTDOWN_SECONDS,
   MAX_ROOM_PLAYERS,
   OPPONENT_GUESS_MINUTES,
-  maxGuessesFor,
 } from '@/lib/scoring';
-import { LENGTHS } from '@/lib/turkish';
 import { waitingFor } from '@/lib/match-rules';
 import { SHOW_MATCHMAKING } from '@/lib/features';
 import Tutorial from './Tutorial';
@@ -36,7 +34,8 @@ const IDIOM = 'idiom'; // Deyim modu / Idiom mode
 const PROVERB = 'proverb'; // Atasözü modu / Proverb mode
 // Clue modes: the choice of `length` is the mode itself.
 const CLUE = [MEANING, IDIOM, PROVERB];
-const MIX = 'mix'; // Karışık: every word a random 4-8 letters
+const CLASSIC = 'classic'; // Klasik: the word length (4-8) is picked at random
+const OPPONENT = 'opponent'; // Rakibine sor (multiplayer): single (one rival's word) or serial (all)
 const WORDCALC = 'wordcalc'; // Bir kelime bir işlem: single or serial is chosen on step 3
 
 export default function Menu({ username }) {
@@ -64,7 +63,8 @@ export default function Menu({ username }) {
     if (again) window.history.replaceState({ glDepth: 0 }, '', window.location.pathname + window.location.hash);
     if (saved) {
       window.history.pushState({ glMode: saved.mode, glLength: null, glDepth: 1 }, '');
-      if (saved.mode === 'solo' && saved.length !== null && saved.length !== 'opponent') window.history.pushState({ glMode: saved.mode, glLength: saved.length, glDepth: 2 }, '');
+      // only today's step-2 cards (an old saved word length or "Karışık" is no longer a step)
+      if (saved.mode !== 'match' && typeof saved.length === 'string' && saved.length !== 'mix') window.history.pushState({ glMode: saved.mode, glLength: saved.length, glDepth: 2 }, '');
     }
     show(window.history.state);
     const onPop = (e) => show(e.state);
@@ -147,16 +147,15 @@ export default function Menu({ username }) {
     { value: 'multi', title: t('multi'), text: t('multiText', { max: MAX_ROOM_PLAYERS }) },
     { value: 'match', title: t('match'), text: t('matchText', { max: MAX_ROOM_PLAYERS }) },
   ].filter((m) => showMatch || m.value !== 'match');
-  const TYPES =
-    length === MIX
-      ? [
-          { value: 'single', title: t('typeSingle'), text: t('mixSingleText') },
-          { value: 'serial', title: t('typeSerial'), text: t('mixSerialText') },
-        ]
-      : [
-          { value: 'single', title: t('typeSingle'), text: t('typeSingleText', { n: maxGuessesFor('classic', length) }) },
-          { value: 'serial', title: t('typeSerial'), text: t('typeSerialText') },
-        ];
+  // Klasik: the length is picked at random (4-8), so the texts don't name a number of tries.
+  const TYPES = [
+    { value: 'single', title: t('typeSingle'), text: t('mixSingleText') },
+    { value: 'serial', title: t('typeSerial'), text: t('typeSerialText') },
+  ];
+  const OPPONENT_TYPES = [
+    { value: 'single', title: t('typeSingle'), text: t('opponentSingleText') },
+    { value: 'serial', title: t('typeSerial'), text: t('opponentSerialText') },
+  ];
   const WORDCALC_TYPES = [
     { value: 'single', title: t('typeSingle'), text: t('wordcalcSingleText') },
     { value: 'serial', title: t('typeSerial'), text: t('wordcalcSerialText') },
@@ -193,10 +192,11 @@ export default function Menu({ username }) {
     }
   }
 
-  const start = (type) =>
-    run(CLUE.includes(length) || length === WORDCALC ? { mode: length, type } : { mode: 'classic', length, type });
-  // Rakibine sor: the length is picked at random (no length step any more).
-  const startOpponent = () => run({ mode: 'opponent' });
+  // Single or serial was chosen: the mode is the card picked on step 2 (Klasik, a clue mode,
+  // Bir kelime bir işlem, Rakibine sor); word lengths are picked at random by the server.
+  const start = (type) => run({ mode: length, type });
+  // "Oyuncu bul": straight into the search (type and length random). Elsewhere: single / serial first.
+  const startOpponent = () => (mode === 'match' ? run({ mode: 'opponent' }) : goLength(OPPONENT));
   const startLiar = () => run({ mode: 'liar' });
   const startLetters = () => run({ mode: 'letters' });
 
@@ -205,7 +205,8 @@ export default function Menu({ username }) {
   // random); playing alone, the clue modes and Bir kelime bir işlem ask single/serial.
   function modeCards() {
     const solo = mode === 'solo';
-    const step3 = (value) => (solo ? () => goLength(value) : () => run({ mode: value }));
+    // single / serial is chosen next, except in "Oyuncu bul" (picked at random there)
+    const step3 = (value) => (mode === 'match' ? () => run({ mode: value }) : () => goLength(value));
     const multiOnly = (props) =>
       solo ? { ...props, disabled: true, tip: t('multiOnly'), note: <span className="muted">{t('multiOnlyHint')}</span> } : props;
     const cards = [
@@ -278,8 +279,8 @@ export default function Menu({ username }) {
 
       <ol className="steps">
         <li className={step === 1 ? 'current' : 'done'}>{t('stepMode')}</li>
-        <li className={step === 2 ? 'current' : step > 2 ? 'done' : ''}>{t(mode === 'solo' ? 'stepLengthOrMode' : 'stepGame')}</li>
-        {mode === 'solo' && <li className={step === 3 ? 'current' : ''}>{t('stepType')}</li>}
+        <li className={step === 2 ? 'current' : step > 2 ? 'done' : ''}>{t('stepGame')}</li>
+        {mode !== 'match' && <li className={step === 3 ? 'current' : ''}>{t('stepType')}</li>}
       </ol>
 
       {step === 1 && (
@@ -293,29 +294,18 @@ export default function Menu({ username }) {
         </div>
       )}
 
-      {step === 2 && mode !== 'solo' && (
-        // Multiplayer: only the mode is chosen; length and single/serial are picked when the game opens.
+      {step === 2 && (
+        // Klasik first, then the other modes. The word length is always picked at random (4-8);
+        // in "Oyuncu bul" single/serial too, elsewhere the player picks it on the next step.
         <div className="choices three">
-          <button className="choice classic-card" disabled={busy} onClick={() => run({ mode: 'classic' })}>
+          <button
+            className="choice classic-card"
+            disabled={busy}
+            onClick={() => (mode === 'match' ? run({ mode: 'classic' }) : goLength(CLASSIC))}
+          >
             <strong>{t('classicTitle')}</strong>
-            <span>{t('matchClassicText')}</span>
+            <span>{t(mode === 'match' ? 'matchClassicText' : 'classicText')}</span>
             {badge({ mode: 'classic' })}
-          </button>
-          {modeCards()}
-        </div>
-      )}
-
-      {step === 2 && mode === 'solo' && (
-        <div className="choices three">
-          {LENGTHS.map((n) => (
-            <button key={n} className="choice" onClick={() => goLength(n)}>
-              <strong>{t('nLetters', { n })}</strong>
-              <span>{t('maxPoints', { p: BASE_POINTS[n] })}</span>
-            </button>
-          ))}
-          <button className="choice mix-card" onClick={() => goLength(MIX)}>
-            <strong>{t('mixTitle')}</strong>
-            <span>{t('mixText')}</span>
           </button>
           {modeCards()}
         </div>
@@ -323,7 +313,7 @@ export default function Menu({ username }) {
 
       {step === 3 && (
         <div className="choices">
-          {(length === WORDCALC ? WORDCALC_TYPES : CLUE.includes(length) ? CLUE_TYPES : TYPES).map((c) => (
+          {(length === WORDCALC ? WORDCALC_TYPES : length === OPPONENT ? OPPONENT_TYPES : CLUE.includes(length) ? CLUE_TYPES : TYPES).map((c) => (
             <button key={c.value} className="choice" disabled={busy} onClick={() => start(c.value)}>
               <strong>{c.title}</strong>
               <span>{c.text}</span>

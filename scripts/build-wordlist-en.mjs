@@ -32,6 +32,7 @@
 //                              Without it, meanings are fetched from dictionaryapi.dev during play.
 //   --refresh                  download again even if a copy is saved in data/.cache
 
+import { MEANING_WORDS_PER_LANGUAGE, mostCommonOverall } from '../lib/clue-quality.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -140,7 +141,12 @@ async function main() {
   const meaning = pickEnglishAnswers({ dictionary, freqRank, lengths: MEANING_LENGTHS, perLength: meaningPerLength, blocklist, popular: meaningPopular });
   const seeds = pickEnglishAnswers({ dictionary, freqRank, lengths: [SEED_LENGTH], perLength: 2000, blocklist, popular })[SEED_LENGTH];
   // Meanings are fetched from dictionaryapi.dev during play (then stored), so the clue is empty here.
-  const meaningOut = Object.fromEntries(MEANING_LENGTHS.map((n) => [n, meaning[n].map((w) => [w, clueOf(w)])]));
+  // Only the most common over all lengths (MEANING_WORDS_PER_LANGUAGE, 2000) are kept.
+  const meaningOut = mostCommonOverall(
+    Object.fromEntries(MEANING_LENGTHS.map((n) => [n, meaning[n].map((w) => [w, clueOf(w)])])),
+    (w) => freqRank.get(w),
+    Number(args['meaning-total'] ?? MEANING_WORDS_PER_LANGUAGE),
+  );
   // Words accepted at once, without asking dictionaryapi.dev (needs WordNet for the head words).
   const strict = wordnet
     ? strictEnglishWords({ dictionary, lemmas: new Set(wordnet.entries.keys()), popular, freqRank, lengths: VALID_LENGTHS })
@@ -194,7 +200,7 @@ async function main() {
   console.log(`  total: ${total(answers)}`);
   console.log('Meaning-mode words:');
   for (const n of MEANING_LENGTHS) console.log(`  ${n} letters: ${meaning[n].length}`);
-  console.log(`  total: ${total(meaning)}`);
+  console.log(`  total: ${total(meaning)} → kept ${total(meaningOut)}, the most common`);
   console.log(`Word builder: ${seeds.length} common ${SEED_LENGTH}-letter words for the boards.`);
   if (phrases) console.log(`Idiom mode: ${phrases.idiom.length} idioms · Proverb mode: ${phrases.proverb.length} proverbs.`);
   console.log('\nWrote data/en/*.json and data/en/answer-words.txt.');

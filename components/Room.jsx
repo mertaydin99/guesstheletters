@@ -79,6 +79,8 @@ export default function Room({ code }) {
       setSkew(new Date(v.serverNow).getTime() - Date.now());
       setError(null);
     } catch (err) {
+      // The room was cleaned up after its game (lib/cleanup.js): keep showing the last results.
+      if (err.status === 404 && viewRef.current) return;
       setError(err.message);
     }
     schedule();

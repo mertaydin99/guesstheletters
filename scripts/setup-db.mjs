@@ -16,6 +16,7 @@ import { LENGTHS, isTurkishLetters, letterCount, normalizeWord } from '../lib/tu
 import { isLettersFor, normalizeFor } from '../lib/lang.js';
 import { hasProfanity, isOffensiveWord } from '../lib/profanity.js';
 import { removeUser } from '../lib/account.js';
+import { MEANING_WORDS_PER_LANGUAGE, isFitClue } from '../lib/clue-quality.js';
 
 /** Secret words, clues, boards and hidden idiom words never include swear words (lib/profanity.js). */
 const polite = (lang) => (w) => !isOffensiveWord(w, lang);
@@ -187,6 +188,61 @@ async function purgeBannedAccounts(conn) {
   if (users.length) console.log(`Deleted ${users.length} closed (banned) account(s) and their data.`);
 }
 
+/**
+ * Leaderboards come from the `scores` table now, and games are deleted minutes after they end
+ * (lib/cleanup.js). Before the first cleanup: copy every finished game of a real player into
+ * scores (so all past results stay on the boards) and the last 30 days' secret words into
+ * seen_words (so players don't get the same words again soon); then clean up old records.
+ */
+async function keepResultsAndClean(conn) {
+  // close games whose time ran out while nobody was looking, so their points are kept too
+  try {
+    const { finishOverdueGames } = await import('../lib/sweep.js');
+    let closed = 0;
+    for (let i = 0; i < 20; i++) {
+      const n = await finishOverdueGames();
+      closed += n;
+      if (n === 0) break;
+    }
+    if (closed) console.log(`Closed ${closed} game(s) whose time had run out.`);
+  } catch (err) {
+    console.warn('Closing overdue games skipped:', err.message);
+  }
+  const [res] = await conn.query(
+    `INSERT INTO scores (game_id, user_id, mode, lang, type, word_length, score, words_correct, word_count, finished_at)
+     SELECT g.id, g.user_id, g.mode, g.lang, g.type, g.word_length, g.score, g.words_correct, g.word_count, g.finished_at
+       FROM games g JOIN users u ON u.id = g.user_id
+      WHERE g.status = 'finished' AND g.finished_at IS NOT NULL AND u.is_bot = 0
+     ON DUPLICATE KEY UPDATE score = VALUES(score), words_correct = VALUES(words_correct),
+       word_count = VALUES(word_count), finished_at = VALUES(finished_at)`,
+  );
+  console.log(`Leaderboard results kept: ${res.affectedRows} row(s) written to scores.`);
+  const since = new Date(Date.now() - 30 * 86400000);
+  await conn.query(
+    `INSERT IGNORE INTO seen_words (user_id, kind, item_id, seen_at)
+     SELECT g.user_id, IF(gw.phrase_id IS NULL, 'w', 'p'), COALESCE(gw.phrase_id, gw.word_id), g.started_at
+       FROM game_words gw JOIN games g ON g.id = gw.game_id
+      WHERE g.started_at >= ? AND g.mode <> 'opponent'`,
+    [since],
+  );
+  const { cleanupDatabase } = await import('../lib/cleanup.js');
+  const { closePool } = await import('../lib/db.js');
+  try {
+    let total = {};
+    // a big backlog needs several runs (each one deletes in limited batches)
+    for (let i = 0; i < 20; i++) {
+      const done = await cleanupDatabase();
+      const n = Object.values(done).reduce((a, b) => a + b, 0);
+      for (const [k, v] of Object.entries(done)) total[k] = (total[k] ?? 0) + v;
+      if (n === 0) break;
+    }
+    const removed = Object.entries(total).filter(([, n]) => n > 0);
+    console.log(removed.length ? `Cleaned up old records: ${removed.map(([k, n]) => `${k} ${n}`).join(', ')}.` : 'Nothing old to clean up.');
+  } finally {
+    await closePool();
+  }
+}
+
 async function main() {
   const conn = await mysql.createConnection(connectionOptions({ multipleStatements: true }));
   console.log('Connected.');
@@ -216,7 +272,20 @@ async function main() {
     await conn.query('ALTER TABLE room_players ADD KEY idx_room_players_user (user_id)');
     console.log('Added index room_players(user_id).');
   }
+  for (const [table, index, ddl] of [
+    ['users', 'idx_users_bot', 'ALTER TABLE users ADD KEY idx_users_bot (is_bot)'],
+    ['rooms', 'idx_rooms_ends', 'ALTER TABLE rooms ADD KEY idx_rooms_ends (ends_at)'],
+    ['rooms', 'idx_rooms_round', 'ALTER TABLE rooms ADD KEY idx_rooms_round (round_id)'],
+    ['games', 'idx_games_cleanup', 'ALTER TABLE games ADD KEY idx_games_cleanup (status, started_at)'],
+    ['games', 'idx_games_round', 'ALTER TABLE games ADD KEY idx_games_round (round_id)'],
+  ]) {
+    if (!(await hasIndex(conn, table, index))) {
+      await conn.query(ddl);
+      console.log(`Added index ${table}.${index}.`);
+    }
+  }
   await purgeBannedAccounts(conn);
+  await keepResultsAndClean(conn);
   console.log('Tables are ready.');
 
   const valid = await readJson('data/valid-words.json');
@@ -260,7 +329,7 @@ async function main() {
   const meaning = await readJson('data/meaning-words.json');
   if (meaning) {
     await conn.query(`UPDATE words SET meaning_active = 0 WHERE lang = 'tr'`);
-    for (const [len, list] of Object.entries(meaning)) {
+    for (const [len, list] of Object.entries(fitMeaningLists(meaning, 'tr'))) {
       const n = Number(len);
       const rows = (list ?? [])
         .map(([w, clue]) => [normalizeWord(w), clue])
@@ -358,7 +427,7 @@ async function loadWiktionaryLanguage(conn, lang) {
   const meaning = await readJson(`${dir}/meaning-words.json`);
   if (meaning) {
     await conn.query('UPDATE words SET meaning_active = 0 WHERE lang = ?', [lang]);
-    for (const [len, list] of Object.entries(meaning)) {
+    for (const [len, list] of Object.entries(fitMeaningLists(meaning, lang))) {
       const n = Number(len);
       const rows = (list ?? [])
         .map(([w, clue]) => [norm(w), clue])
@@ -374,6 +443,23 @@ async function loadWiktionaryLanguage(conn, lang) {
   }
   await loadPhrases(conn, lang, `${dir}/phrases.json`, norm, (w) => isLettersFor(lang, w));
   await loadSeeds(conn, lang, `${dir}/letters-seeds.json`, norm);
+}
+
+/**
+ * Kelime anlamı lists as loaded: only meanings that fit (isFitClue: short, no stray numbers, not
+ * built on the answer's root, not referring back), and at most MEANING_WORDS_PER_LANGUAGE (2000)
+ * words. A list built before that limit (2000 per length, most frequent first) is cut down evenly,
+ * keeping the most frequent of each length.
+ */
+function fitMeaningLists(meaning, lang) {
+  const fit = Object.fromEntries(
+    Object.entries(meaning).map(([n, list]) => [n, (list ?? []).filter(([w, clue]) => clue == null || isFitClue(clue, w, lang))]),
+  );
+  const total = Object.values(fit).reduce((t, l) => t + l.length, 0);
+  if (total <= MEANING_WORDS_PER_LANGUAGE) return fit;
+  return Object.fromEntries(
+    Object.entries(fit).map(([n, l]) => [n, l.slice(0, Math.floor((MEANING_WORDS_PER_LANGUAGE * l.length) / total))]),
+  );
 }
 
 /** English word lists from data/en (built by "npm run words:build:en"). */
@@ -417,7 +503,7 @@ async function loadEnglish(conn) {
   }
   if (meaning) {
     await conn.query(`UPDATE words SET meaning_active = 0 WHERE lang = 'en'`);
-    for (const [len, list] of Object.entries(meaning)) {
+    for (const [len, list] of Object.entries(fitMeaningLists(meaning, 'en'))) {
       const n = Number(len);
       const rows = (list ?? []).map(([w, clue]) => [String(w).toLowerCase(), clue]).filter(([w]) => /^[a-z]+$/.test(w) && w.length === n && polite('en')(w));
       // Clues are filled in from dictionaryapi.dev the first time each word is played.

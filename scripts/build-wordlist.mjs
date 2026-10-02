@@ -9,7 +9,7 @@
 //                            Kelime türet: 3-10)
 //   data/letters-seeds.json  common 10-letter words → Kelime türet boards (shuffled letters)
 //   data/answer-words.json   common 4-8-letter words → random secret words (classic mode)
-//   data/meaning-words.json  common 4–8-letter words with their TDK meaning (Kelime anlamı modu)
+//   data/meaning-words.json  the 2000 most common 4–8-letter words with a good TDK meaning (Kelime anlamı modu)
 //   data/phrases.json        deyimler and atasözleri with a hidden word and their meaning (Deyim / Atasözü modes)
 //   data/answer-words.txt    both pools, one word per line, for a manual review
 //
@@ -19,7 +19,8 @@
 // Options:
 //   --per-length=2000          classic secret words per length (default 2000)
 //   --four-per-length=1000     4-letter classic secret words (default 1000, the most frequent)
-//   --meaning-per-length=2000  meaning-mode words per length, 4–8 letters (default 2000)
+//   --meaning-per-length=2000  meaning-mode words per length at most, 4–8 letters (default 2000)
+//   --meaning-total=2000       meaning-mode words in all, the most frequent over every length (default 2000)
 //   --seeds=2000               Kelime türet 10-letter board words (default 2000)
 //   --idioms=2000 --proverbs=1000   Deyim and Atasözü mode phrases (most common first)
 //   --tdk-file=path            use a saved copy instead of downloading (v12.gts.json.tar.gz from
@@ -44,8 +45,9 @@ import {
   parseWordLines,
   pickAnswers,
 } from '../lib/wordlist.js';
-import { isCommonEntry, pickClue } from '../lib/meaning.js';
+import { isCommonEntry, isDerivedWord, isForeignSpelling, pickClue } from '../lib/meaning.js';
 import { buildPhraseLists } from '../lib/phrases.js';
+import { MEANING_WORDS_PER_LANGUAGE, mostCommonOverall } from '../lib/clue-quality.js';
 import { LENGTHS, letterCount } from '../lib/turkish.js';
 
 const MEANING_LENGTHS = [4, 5, 6, 7, 8];
@@ -77,6 +79,7 @@ const perLength = Number(args['per-length'] ?? 2000);
 // 4-letter secret words: fewer, because past the ~1000 most frequent ones they get obscure (abak, acur).
 const fourPerLength = Number(args['four-per-length'] ?? 1000);
 const meaningPerLength = Number(args['meaning-per-length'] ?? 2000);
+const meaningTotal = Number(args['meaning-total'] ?? MEANING_WORDS_PER_LANGUAGE);
 const seedCount = Number(args.seeds ?? 2000);
 const idiomCount = Number(args.idioms ?? 2000);
 const proverbCount = Number(args.proverbs ?? 1000);
@@ -183,15 +186,36 @@ async function main() {
     if (valid[n]?.has(w) && !answers[n].includes(w)) answers[n].push(w);
   }
 
-  // 5. Meaning mode: common 4–8-letter words that have a usable clue (or no meaning data at all).
+  // 5. Meaning mode: common 4–8-letter words that have a usable clue (or no meaning data at all),
+  //    leaving out words made from another word with a deriving suffix (sakız → sakızlı: "Sakızı
+  //    olan") and foreign words written as in their language (dancing, hamburger). The most
+  //    frequent of the rest fill the 2000 places per length.
   const meaningCandidates = Object.fromEntries(MEANING_LENGTHS.map((n) => [n, new Set()]));
+  // every dictionary word of 2+ letters, to recognize roots (huy → huysuz, ev → evli)
+  const rootWords = new Set(groupRecords(records, [2, 3, 4, 5, 6, 7, 8, 9]).keys());
+  let derived = 0;
+  let foreign = 0;
   for (const [w, recs] of byWord) {
     const n = letterCount(w);
     if (!meaningCandidates[n]) continue;
-    if (hasMeanings && !pickClue(recs, w)) continue;
+    const clue = hasMeanings ? pickClue(recs, w) : null;
+    if (isDerivedWord(w, (root) => rootWords.has(root), clue ?? '')) {
+      derived++;
+      continue;
+    }
+    if (isForeignSpelling(recs, w)) {
+      foreign++;
+      continue;
+    }
+    if (hasMeanings && !clue) continue;
     meaningCandidates[n].add(w);
   }
-  const meaningPicked = pickAnswers(meaningCandidates, freqRank, meaningPerLength, blocklist, isCommon);
+  console.log(`Meaning mode: left out ${derived} derived words (sakızlı…) and ${foreign} foreign-spelled words (dancing…).`);
+  // the most frequent ones over all lengths (MEANING_WORDS_PER_LANGUAGE, 2000), so all of them are
+  // everyday words; --meaning-per-length still caps a single length
+  const meaningPicked = freqRank
+    ? mostCommonOverall(pickAnswers(meaningCandidates, freqRank, meaningPerLength, blocklist, isCommon), (w) => freqRank.get(w), meaningTotal)
+    : pickAnswers(meaningCandidates, freqRank, meaningPerLength, blocklist, isCommon);
   const meaningWords = Object.fromEntries(
     MEANING_LENGTHS.map((n) => [n, meaningPicked[n].map((w) => [w, hasMeanings ? pickClue(byWord.get(w), w) : null])]),
   );

@@ -136,7 +136,14 @@ export default function LiarRoom({ code, view, now, skew, refresh }) {
 
       <aside className="card chat">
         <h2>{t('chat')}</h2>
-        <Chat code={code} messages={liar.messages} canWrite={liar.joined} refresh={refresh} t={t} />
+        <Chat
+          code={code}
+          messages={liar.messages}
+          canWrite={liar.joined}
+          muted={Boolean(liar.me && !liar.me.alive && liar.phase !== 'over')}
+          refresh={refresh}
+          t={t}
+        />
       </aside>
     </>
   );
@@ -231,7 +238,7 @@ function Result({ result, lastEvent, t, lang }) {
   );
 }
 
-function Chat({ code, messages, canWrite, refresh, t }) {
+function Chat({ code, messages, canWrite, muted, refresh, t }) {
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
@@ -271,7 +278,9 @@ function Chat({ code, messages, canWrite, refresh, t }) {
         ))}
       </ul>
       <p className="muted small chat-rules">{t('chatRules')}</p>
-      {canWrite ? (
+      {canWrite && muted ? (
+        <p className="muted small">{t('outNoChat')}</p>
+      ) : canWrite ? (
         <form className="chat-form" onSubmit={send}>
           <input
             value={text}
