@@ -7,6 +7,8 @@ import ServiceWorker from '@/components/ServiceWorker';
 import BrandLink from '@/components/BrandLink';
 import AppBack, { BackButton } from '@/components/AppBack';
 import OnlineCount from '@/components/OnlineCount';
+import InviteWatcher from '@/components/InviteWatcher';
+import FriendsNav from '@/components/FriendsNav';
 import { LangProvider, LanguageSwitch } from '@/components/LangProvider';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
@@ -50,6 +52,7 @@ export default async function RootLayout({ children }) {
             <OnlineCount />
             <nav>
               <LanguageSwitch />
+              {user && <FriendsNav />}
               <Link href="/leaderboard" className="lb-link" aria-label={t(lang, 'leaderboardNav')} title={t(lang, 'leaderboardNav')}>
                 <svg className="lb-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
                   <path
@@ -81,7 +84,16 @@ export default async function RootLayout({ children }) {
             <Link href="/kurallar">{t(lang, 'rulesLink')}</Link>
             <span>·</span>
             <Link href="/hesap">{t(lang, 'account')}</Link>
+            {user && (
+              <>
+                <span>·</span>
+                <Link href="/arkadaslar">{t(lang, 'friends')}</Link>
+                <span>·</span>
+                <Link href="/geri-bildirim">{t(lang, 'feedbackLink')}</Link>
+              </>
+            )}
           </footer>
+          {user && <InviteWatcher />}
         </LangProvider>
         <ServiceWorker />
       </body>

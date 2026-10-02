@@ -8,6 +8,7 @@ import { langOf } from '@/lib/lang';
 import Keyboard from './Keyboard';
 import Tutorial, { HelpButton, useTutorial } from './Tutorial';
 import { useToast, useWordInput } from './useWordInput';
+import ShareResult from './ShareResult';
 
 /**
  * Kelime Avı / Word grid: a 10×10 grid of letters with words hidden in it (in straight lines, any
@@ -184,6 +185,7 @@ export default function GridGame({ game, inRoom, applyState, load, remaining, t,
             <Link href={`/leaderboard?mode=grid&lang=${wordLang}`} className="button">
               {t('leaderboard')}
             </Link>
+            <ShareResult game={game} stats={[{ value: found.length, label: t('colWords') }]} />
           </div>
         </div>
       )}

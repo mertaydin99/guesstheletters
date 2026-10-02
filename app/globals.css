@@ -972,3 +972,97 @@ input, select, textarea { font-size: max(16px, 1em); }
 /* In a game (guessing, word builder) the button stays at the top of the page instead of following,
    so it never covers the board */
 body:has(.game) .backbar { position: static; }
+
+/* ── Friends, invites, rematch ───────────────────────────────────────────── */
+.friend-add-row { display: flex; gap: 8px; margin-top: 6px; }
+.friend-add-row input { flex: 1; min-width: 0; }
+.friend-add-row button { flex-shrink: 0; }
+.friend-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.friend-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap; }
+.friend-list li:last-child { border-bottom: 0; }
+.friend-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.friend-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.friend-actions .button, .friend-actions button, .friend-list li > button { padding: 7px 12px; font-size: 0.92rem; }
+.presence { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex-shrink: 0; display: inline-block; }
+.presence.on { background: var(--correct); box-shadow: 0 0 0 3px rgba(46, 125, 107, 0.18); }
+.friend-invite > .link-button { font-weight: 700; }
+.invite-note { margin: 10px 0; padding: 12px 14px; border-left: 4px solid var(--accent); }
+.rematch { margin: 12px 0; }
+.rematch p { margin: 0 0 10px; }
+.menu-footer { flex-wrap: wrap; gap: 8px 16px; }
+
+/* Invite / friend-request pop-up (InviteWatcher) */
+.invite-backdrop { z-index: 80; animation: invite-fade 0.18s ease-out; }
+.invite-popup { max-width: 360px; text-align: center; align-items: stretch; gap: 10px; padding: 24px 22px 18px; animation: invite-pop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.invite-popup h2 { margin: 0; font-size: 1.35rem; }
+.invite-icon { font-size: 2.6rem; line-height: 1; margin: 0 auto 2px; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); }
+.invite-text { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.45; }
+@keyframes invite-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes invite-pop { from { opacity: 0; transform: scale(0.92) translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Friends in the top bar (FriendsNav) */
+.fr-link { display: inline-flex; align-items: center; gap: 13px; }
+.fr-icon-wrap { position: relative; display: inline-flex; }
+.fr-badge { position: absolute; top: -6px; right: -8px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--danger); color: #fff; font-size: 0.68rem; font-weight: 800; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px var(--bg, #f3ead8); }
+@media (max-width: 440px) {
+  .fr-label { display: none; }
+  .fr-icon { width: 26px; height: 26px; }
+}
+@media (max-width: 360px) {
+  .topbar nav { gap: 11px; }
+  .fr-icon, .lb-icon, .logout-icon { width: 24px; height: 24px; }
+}
+
+/* ── Share result, word feedback ─────────────────────────────────────────── */
+.share-saved { align-self: center; }
+.flag-button { background: none; border: 0; padding: 4px 6px; margin-left: 2px; color: var(--ink-soft); font-size: 1rem; line-height: 1; cursor: pointer; min-height: 0; box-shadow: none; }
+.flag-button:hover, .flag-button:focus-visible { color: var(--accent); }
+
+/* ── Admin statistics ────────────────────────────────────────────────────── */
+.admin-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.admin-tiles .card { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; }
+.admin-tiles strong { font-size: 1.6rem; font-family: var(--serif); }
+.admin-tiles span { color: var(--ink-soft); font-size: 0.85rem; }
+.table-scroll { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.admin-table th, .admin-table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.admin-table th:first-child, .admin-table td:first-child { text-align: left; }
+.admin-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+
+/* ── Mode pages for search engines (/play/…) ─────────────────────────────── */
+.seo-lead { font-size: 1.1rem; line-height: 1.55; }
+.seo-steps { padding-left: 20px; margin: 0; }
+.seo-steps li { margin-bottom: 10px; }
+.seo-steps p { margin: 4px 0 0; color: var(--ink-soft); }
+.seo-links { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.seo-home { margin-top: 18px; }
+.seo-home h2 { font-size: 1.05rem; margin: 0 0 4px; }
+@media (max-width: 340px) {
+  /* the smallest phones: four icons in the top bar */
+  .topbar { padding: 8px 10px; gap: 6px; }
+  .topbar nav { gap: 9px; }
+  .brand-card { font-size: 0.72rem; }
+  .lang-select { padding: 4px 18px 4px 6px; }
+  .lang-select .flag { width: 26px; height: 17px; }
+  .lang-select::after { right: 6px; }
+  .fr-icon, .lb-icon, .logout-icon { width: 23px; height: 23px; }
+}
+/* More room between the language picker, friends and leaderboard (they were too close). */
+.topbar nav { gap: 26px; }
+@media (max-width: 560px) { .topbar nav { gap: 20px; } }
+@media (max-width: 440px) { .topbar nav { gap: 22px; } }
+@media (max-width: 380px) { .topbar nav { gap: 17px; } }
+@media (max-width: 340px) {
+  .topbar nav { gap: 13px; }
+  .brand { max-width: 7.6rem; }
+  .brand-card { font-size: 0.66rem; }
+  .lang-select { padding: 3px 15px 3px 5px; }
+  .lang-select .flag { width: 24px; height: 16px; }
+  .lang-select::after { right: 5px; border-width: 4px; }
+}
+@media (max-width: 560px) {
+  /* icons only: the words no longer fit next to the language and the username */
+  .fr-label, .lb-label { display: none; }
+  .lb-icon { display: block; }
+}
+@media (max-width: 370px) { .topbar nav { gap: 15px; } }

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { NEW_GAME_HREF } from '@/lib/last-step';
 import { api, formatSeconds, gameLabel } from '@/lib/client';
 import { keyToLetter, langOf } from '@/lib/lang';
+import ShareResult from './ShareResult';
 
 /**
  * Kelime türet / Word builder: 10 letter tiles, build words by tapping or typing,
@@ -268,6 +269,7 @@ function LettersResults({ game, found, inRoom, t }) {
         <Link href={`/leaderboard?mode=letters&lang=${langOf(game.lang)}`} className="button">
           {t('leaderboard')}
         </Link>
+        <ShareResult game={game} stats={[{ value: found.length, label: t('colWords') }]} />
       </div>
     </div>
   );

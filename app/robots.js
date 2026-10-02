@@ -7,7 +7,7 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/yonetim', '/hesap', '/room/', '/game/'],
+        disallow: ['/api/', '/yonetim', '/hesap', '/room/', '/game/', '/arkadaslar', '/geri-bildirim'],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

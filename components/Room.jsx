@@ -9,6 +9,7 @@ import Game from './Game';
 import OpponentLobby from './OpponentLobby';
 import LiarRoom from './LiarRoom';
 import MatchLobby from './MatchLobby';
+import { FriendInvitePanel, RematchBox } from './RoomSocial';
 import { wordLangName } from '@/lib/i18n';
 import PlayerName from './PlayerName';
 import Tutorial, { HelpButton, useTutorial } from './Tutorial';
@@ -212,6 +213,8 @@ export default function Room({ code }) {
       {tutOpen && <Tutorial mode={tutMode} onClose={hideTut} />}
 
       {error && <p className="alert">{error}</p>}
+      {room.canRematch && <RematchBox code={code} rematchCode={room.rematchCode} />}
+      {!room.matchmaking && open && !room.canRematch && <FriendInvitePanel code={code} />}
 
       {match ? (
         <div className="room-body single">

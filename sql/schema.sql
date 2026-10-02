@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS users (
   UNIQUE KEY uq_users_email (email),
   KEY idx_users_last_seen (last_seen),
   KEY idx_users_bot (is_bot),
+  KEY idx_users_created (created_at),
   UNIQUE KEY uq_users_username (username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -76,6 +77,7 @@ CREATE TABLE IF NOT EXISTS rooms (
   matchmaking TINYINT(1) NOT NULL DEFAULT 0,          -- 1 = lobby match (strangers), 0 = invite link
   deadline_at DATETIME NULL,                          -- match: countdown end in the lobby, word-entry end (opponent)
   round_id    INT UNSIGNED NULL,                      -- Word builder: the room's letters (letter_rounds.id)
+  rematch_code CHAR(6) NULL,                          -- invite rooms: the "Rövanş" room opened after this one
   created_at  DATETIME NOT NULL,
   ends_at     DATETIME NOT NULL,
   UNIQUE KEY uq_rooms_code (code),
@@ -355,6 +357,7 @@ CREATE TABLE IF NOT EXISTS scores (
   word_count    SMALLINT UNSIGNED NOT NULL,
   finished_at   DATETIME NOT NULL,
   KEY idx_scores_board (mode, lang, finished_at),
+  KEY idx_scores_finished (finished_at),
   KEY idx_scores_user (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -367,4 +370,58 @@ CREATE TABLE IF NOT EXISTS seen_words (
   seen_at DATETIME NOT NULL,
   PRIMARY KEY (user_id, kind, item_id),
   KEY idx_seen_words_at (seen_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Friends: a request (status 'pending', user_id → friend_id) that the other player accepts
+-- ('accepted': one row per friendship, either direction). notified = 1 once the "friend request"
+-- message was shown to the other player. Kept until removed (or an account is deleted).
+CREATE TABLE IF NOT EXISTS friends (
+  user_id    INT UNSIGNED NOT NULL,
+  friend_id  INT UNSIGNED NOT NULL,
+  status     ENUM('pending','accepted') NOT NULL DEFAULT 'pending',
+  notified   TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (user_id, friend_id),
+  KEY idx_friends_friend (friend_id, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Game invites to a friend (kind 'invite') or to the players of a finished game (kind 'rematch').
+-- Shown once (seen = 1); deleted after a day by the cleanup (lib/cleanup.js).
+CREATE TABLE IF NOT EXISTS game_invites (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  from_id    INT UNSIGNED NOT NULL,
+  to_id      INT UNSIGNED NOT NULL,
+  room_code  CHAR(6) NOT NULL,
+  kind       VARCHAR(10) NOT NULL DEFAULT 'invite',
+  seen       TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL,
+  UNIQUE KEY uq_game_invites (from_id, to_id, room_code),
+  KEY idx_game_invites_to (to_id, seen, created_at),
+  KEY idx_game_invites_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Feedback from players: a problem with a word or its meaning (from the game's word list), or a
+-- general message (footer link). Reviewed in /yonetim. Kept until handled (then 90 days).
+CREATE TABLE IF NOT EXISTS feedback (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT UNSIGNED NULL,
+  kind       VARCHAR(16) NOT NULL,              -- wrong_word, wrong_meaning, offensive, bug, idea, other
+  lang       VARCHAR(2) NULL,
+  mode       VARCHAR(10) NULL,
+  word       VARCHAR(80) NULL,
+  clue       VARCHAR(400) NULL,
+  message    VARCHAR(600) NULL,
+  status     VARCHAR(10) NOT NULL DEFAULT 'open', -- 'open' or 'done'
+  created_at DATETIME NOT NULL,
+  handled_at DATETIME NULL,
+  KEY idx_feedback_status (status, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Daily counters for the admin statistics (things whose rows are deleted after the game, e.g. how many
+-- "Oyuncu bul" matches started and how many used filled-in opponents). One row per day and name.
+CREATE TABLE IF NOT EXISTS daily_stats (
+  day   DATE NOT NULL,
+  name  VARCHAR(32) NOT NULL,
+  value INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

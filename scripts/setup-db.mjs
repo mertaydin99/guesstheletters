@@ -73,6 +73,7 @@ const MIGRATIONS = [
   ['room_words', 'phrase_id', 'ALTER TABLE room_words ADD COLUMN phrase_id INT UNSIGNED NULL'],
   ['liar_state', 'imposter2_id', 'ALTER TABLE liar_state ADD COLUMN imposter2_id INT UNSIGNED NULL AFTER imposter_id'],
   ['phrases', 'lang', "ALTER TABLE phrases ADD COLUMN lang VARCHAR(2) NOT NULL DEFAULT 'tr' AFTER kind"],
+  ['rooms', 'rematch_code', 'ALTER TABLE rooms ADD COLUMN rematch_code CHAR(6) NULL AFTER round_id'],
 ];
 
 /**
@@ -278,6 +279,8 @@ async function main() {
     ['rooms', 'idx_rooms_round', 'ALTER TABLE rooms ADD KEY idx_rooms_round (round_id)'],
     ['games', 'idx_games_cleanup', 'ALTER TABLE games ADD KEY idx_games_cleanup (status, started_at)'],
     ['games', 'idx_games_round', 'ALTER TABLE games ADD KEY idx_games_round (round_id)'],
+    ['scores', 'idx_scores_finished', 'ALTER TABLE scores ADD KEY idx_scores_finished (finished_at)'],
+    ['users', 'idx_users_created', 'ALTER TABLE users ADD KEY idx_users_created (created_at)'],
   ]) {
     if (!(await hasIndex(conn, table, index))) {
       await conn.query(ddl);

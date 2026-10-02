@@ -5,6 +5,9 @@ import { t } from '@/lib/i18n';
 import AuthForm from '@/components/AuthForm';
 import Menu from '@/components/Menu';
 import { LanguageSwitch } from '@/components/LangProvider';
+import Link from 'next/link';
+import { SEO_MODES, seoSlug } from '@/lib/seo-pages';
+import { modeNameFor } from '@/lib/i18n';
 
 function safeNext(value) {
   return typeof value === 'string' && value.startsWith('/') && !value.startsWith('//') ? value : '/';
@@ -25,6 +28,17 @@ export default async function Home({ searchParams }) {
           <p className="muted">{t(lang, 'heroLogin')}</p>
         </section>
         <AuthForm next={next} />
+        {/* The game modes, each with its own page (lib/seo-pages.js) */}
+        <nav className="seo-home card" aria-label={t(lang, 'seoModesTitle')}>
+          <h2>{t(lang, 'seoModesTitle')}</h2>
+          <ul className="seo-links">
+            {SEO_MODES.map((m) => (
+              <li key={m}>
+                <Link href={`/play/${seoSlug(lang, m)}`}>{m === 'classic' ? t(lang, 'seoClassic') : modeNameFor(lang, m)}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </main>
     );
   }

@@ -18,6 +18,8 @@ import WordcalcGame from './WordcalcGame';
 const OWN_SCREEN = ['letters', 'grid', 'tornado', 'wordcalc'];
 import Tutorial, { HelpButton, useTutorial } from './Tutorial';
 import { tutorialModeOf } from '@/lib/tutorials';
+import ShareResult from './ShareResult';
+import { WordFeedback } from './Feedback';
 
 /**
  * One player's challenge: board, keyboard and results.
@@ -403,22 +405,34 @@ function Results({ game, elapsed, inRoom, t }) {
             <span className="muted">
               {w.solved ? t('solvedOnTry', { n: w.guessesUsed, p: w.points }) : w.allRevealed ? t('allLettersRow') : t('notFound')}
             </span>
+            {w.answer && game.mode !== 'opponent' && (
+              <WordFeedback word={w.answer} clue={w.phrase || w.clue || null} mode={game.mode} lang={game.lang} />
+            )}
             {w.phrase && <span className="clue-line phrase">{fillPhrase(w.phrase, w.answer, game.lang)}</span>}
             {w.clue && <span className="clue-line">{w.clue}</span>}
             {w.author && <span className="clue-line">{t('authorWord', { name: w.author })}</span>}
           </li>
         ))}
       </ul>
-      {!inRoom && (
-        <div className="actions">
-          <Link href={NEW_GAME_HREF} className="button primary">
-            {t('newGame')}
-          </Link>
-          <Link href={`/leaderboard${board.toString() ? `?${board}` : ''}`} className="button">
-            {t('leaderboard')}
-          </Link>
-        </div>
-      )}
+      <div className="actions">
+        {!inRoom && (
+          <>
+            <Link href={NEW_GAME_HREF} className="button primary">
+              {t('newGame')}
+            </Link>
+            <Link href={`/leaderboard${board.toString() ? `?${board}` : ''}`} className="button">
+              {t('leaderboard')}
+            </Link>
+          </>
+        )}
+        <ShareResult
+          game={game}
+          stats={[
+            { value: `${game.wordsCorrect}/${game.wordCount}`, label: t('statCorrect') },
+            { value: formatSeconds(elapsed), label: t('statTime') },
+          ]}
+        />
+      </div>
     </div>
   );
 }

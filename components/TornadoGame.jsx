@@ -9,6 +9,7 @@ import Keyboard from './Keyboard';
 import Tutorial, { HelpButton, useTutorial } from './Tutorial';
 import { useToast, useWordInput } from './useWordInput';
 import { TORNADO_OT_BONUS as OT_BONUS, TORNADO_OT_ROUNDS as OT_ROUNDS } from '@/lib/scoring';
+import ShareResult from './ShareResult';
 
 /** A rule in words: its parts joined ("Starts with E · 5 letters · No A"). */
 export function ruleText(rule, t) {
@@ -211,6 +212,7 @@ export default function TornadoGame({ game, inRoom, applyState, load, remaining,
             <Link href={`/leaderboard?mode=tornado&lang=${wordLang}`} className="button">
               {t('leaderboard')}
             </Link>
+            <ShareResult game={game} stats={[{ value: game.found?.length ?? 0, label: t('colWords') }]} />
           </div>
         </div>
       )}

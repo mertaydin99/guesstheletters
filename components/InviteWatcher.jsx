@@ -1,0 +1,99 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { api } from '@/lib/client';
+import { modeNameFor } from '@/lib/i18n';
+import { useLang } from './LangProvider';
+
+const EVERY_MS = 20 * 1000;
+const MAX_QUEUE = 5;
+
+/**
+ * For logged-in players, on every page: checks in every 20 seconds while the page is visible
+ * (this also shows them as online to their friends). Game invites, rematch invites and friend
+ * requests open as a pop-up in the middle of the screen, one at a time. The number of friend
+ * requests waiting goes to the top bar's friends icon (FriendsNav) as a 'kelime:friends' event.
+ */
+export default function InviteWatcher() {
+  const { lang, t } = useLang();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [queue, setQueue] = useState([]);
+  const timer = useRef(null);
+  const nextId = useRef(1);
+  const primary = useRef(null);
+
+  const check = useCallback(async () => {
+    clearTimeout(timer.current);
+    if (document.visibilityState !== 'visible') return;
+    try {
+      const data = await api('/api/friends/poll', { method: 'POST' });
+      window.dispatchEvent(new CustomEvent('kelime:friends', { detail: { pending: data.pending ?? 0 } }));
+      const fresh = [
+        ...(data.invites ?? []).map((i) => ({ type: i.kind === 'rematch' ? 'rematch' : 'invite', ...i })),
+        ...(data.requests ?? []).map((name) => ({ type: 'request', from: name })),
+      ];
+      if (fresh.length) {
+        setQueue((list) => [...list, ...fresh.map((x) => ({ ...x, id: nextId.current++ }))].slice(-MAX_QUEUE));
+      }
+    } catch {
+      // offline for a moment, or logged out: try again later
+    }
+    timer.current = setTimeout(check, EVERY_MS);
+  }, []);
+
+  useEffect(() => {
+    check();
+    const onVisible = () => document.visibilityState === 'visible' && check();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearTimeout(timer.current);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [check]);
+
+  // An invite to the room the player is already in needs no pop-up.
+  const current = queue.find((x) => !(x.code && pathname === `/room/${x.code}`)) ?? null;
+  const close = useCallback((id) => setQueue((list) => list.filter((x) => x.id !== id)), []);
+
+  useEffect(() => {
+    if (!current) return undefined;
+    primary.current?.focus();
+    const onKey = (e) => e.key === 'Escape' && close(current.id);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [current, close]);
+
+  if (!current) return null;
+  const x = current;
+  const go = (href) => {
+    close(x.id);
+    router.push(href);
+  };
+  const isRequest = x.type === 'request';
+  const title = isRequest ? t('friendRequestTitle') : t(x.type === 'rematch' ? 'rematchTitle' : 'inviteTitle');
+  const text = isRequest
+    ? t('friendRequestToast', { name: x.from })
+    : t(x.type === 'rematch' ? 'rematchToast' : 'inviteToast', { name: x.from, mode: modeNameFor(lang, x.mode) });
+  const more = queue.length - 1;
+
+  return (
+    <div className="modal-backdrop invite-backdrop" role="presentation" onClick={() => close(x.id)}>
+      <div className="modal card invite-popup" role="alertdialog" aria-modal="true" aria-labelledby="invite-title" onClick={(e) => e.stopPropagation()}>
+        <div className="invite-icon" aria-hidden="true">
+          {isRequest ? '👋' : x.type === 'rematch' ? '🔁' : '🎮'}
+        </div>
+        <h2 id="invite-title">{title}</h2>
+        <p className="invite-text">{text}</p>
+        <button ref={primary} type="button" className="primary big full" onClick={() => go(isRequest ? '/arkadaslar' : `/room/${x.code}`)}>
+          {isRequest ? t('friendRequestSee') : t('inviteJoin')}
+        </button>
+        <button type="button" className="full" onClick={() => close(x.id)}>
+          {t('inviteLater')}
+        </button>
+        {more > 0 && <p className="muted small center">{t('inviteMore', { n: more })}</p>}
+      </div>
+    </div>
+  );
+}

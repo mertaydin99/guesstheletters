@@ -7,8 +7,8 @@ import { REPORT_REASONS, NOTE_MAX } from '@/lib/moderation-rules';
 import { useLang } from './LangProvider';
 
 /**
- * Another player's name. Tapping it opens a small panel to report the player (or the chat message
- * next to it) and to block them. Your own name is plain text.
+ * Another player's name. Tapping it opens a small panel to add them as a friend, report the player
+ * (or the chat message next to it) and block them. Your own name is plain text.
  */
 export default function PlayerName({ username, isMe = false, messageId = null, body = null, className = '' }) {
   const [open, setOpen] = useState(false);
@@ -51,6 +51,19 @@ function PlayerDialog({ username, messageId, body, onClose }) {
     }
   }
 
+  async function addFriend() {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await api('/api/friends', { method: 'POST', body: { action: 'request', username } });
+      setDone(t(res.result === 'accepted' ? 'friendAccepted' : 'friendRequestSent', { name: username }));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function block() {
     setBusy(true);
     setError(null);
@@ -82,6 +95,9 @@ function PlayerDialog({ username, messageId, body, onClose }) {
           </>
         ) : (
           <>
+            <button type="button" className="primary full" onClick={addFriend} disabled={busy}>
+              {t('friendAddButton')}
+            </button>
             {body && (
               <figure className="reported-message">
                 <figcaption className="muted small">{t('reportMessage')}</figcaption>

@@ -8,6 +8,7 @@ import { keyToLetter, keyboardRows, langOf } from '@/lib/lang';
 import { applyOp } from '@/lib/wordcalc-rules';
 import Tutorial, { HelpButton, useTutorial } from './Tutorial';
 import { useToast } from './useWordInput';
+import ShareResult from './ShareResult';
 
 const SIGN = { '+': '+', '-': '−', '*': '×', '/': '÷' };
 
@@ -365,6 +366,7 @@ function Results({ game, inRoom, t, lang }) {
         <Link href={`/leaderboard?mode=wordcalc&lang=${lang}`} className="button">
           {t('leaderboard')}
         </Link>
+        <ShareResult game={game} stats={[{ value: game.history?.length ?? 0, label: t('wcRounds') }]} />
       </div>
     </div>
   );

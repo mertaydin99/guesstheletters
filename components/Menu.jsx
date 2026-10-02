@@ -46,6 +46,7 @@ export default function Menu({ username }) {
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
   const [tourOpen, setTourOpen] = useState(false); // "How to play": every mode
+  const [inviteFor, setInviteFor] = useState(null); // from the friends page: invite this friend to the new room
 
   // Each menu step is an entry in the browser's history, so the phone's back button (website and
   // app) and the browser's back arrow go to the previous step instead of leaving the site.
@@ -58,10 +59,16 @@ export default function Menu({ username }) {
     };
     // "Yeni oyun" after a game (lib/last-step.js): open the step the game was started from. The
     // steps before it are put in the history, so Back still walks through them.
-    const again = new URLSearchParams(window.location.search).get('again') === '1';
+    const params = new URLSearchParams(window.location.search);
+    const again = params.get('again') === '1';
+    const friend = params.get('invite');
     const saved = again ? lastStep() : null;
-    if (again) window.history.replaceState({ glDepth: 0 }, '', window.location.pathname + window.location.hash);
-    if (saved) {
+    if (again || friend) window.history.replaceState({ glDepth: 0 }, '', window.location.pathname + window.location.hash);
+    if (friend) {
+      // "Davet et" on the friends page: straight to "Arkadaşlarınla oyna"; the new room invites them
+      setInviteFor(friend.slice(0, 20));
+      window.history.pushState({ glMode: 'multi', glLength: null, glDepth: 1 }, '');
+    } else if (saved) {
       window.history.pushState({ glMode: saved.mode, glLength: null, glDepth: 1 }, '');
       // only today's step-2 cards (an old saved word length or "Karışık" is no longer a step)
       if (saved.mode !== 'match' && typeof saved.length === 'string' && saved.length !== 'mix') window.history.pushState({ glMode: saved.mode, glLength: saved.length, glDepth: 2 }, '');
@@ -184,7 +191,7 @@ export default function Menu({ username }) {
         router.push(`/room/${code}`);
       } else {
         const { code } = await api('/api/rooms', { method: 'POST', body: withLang });
-        router.push(`/room/${code}`);
+        router.push(inviteFor ? `/room/${code}?invite=${encodeURIComponent(inviteFor)}` : `/room/${code}`);
       }
     } catch (err) {
       setError(err.message);
@@ -277,6 +284,8 @@ export default function Menu({ username }) {
         <LanguageSwitch big />
       </div>
 
+      {inviteFor && mode === 'multi' && <p className="invite-note card">{t('inviteChooseGame', { name: inviteFor })}</p>}
+
       <ol className="steps">
         <li className={step === 1 ? 'current' : 'done'}>{t('stepMode')}</li>
         <li className={step === 2 ? 'current' : step > 2 ? 'done' : ''}>{t('stepGame')}</li>
@@ -331,6 +340,7 @@ export default function Menu({ username }) {
           {t('howToPlay')}
         </button>
         <Link href="/leaderboard">{t('leaderboardLink')}</Link>
+        <Link href="/arkadaslar">{t('friendsLink')}</Link>
       </div>
 
       <details className="rules">
