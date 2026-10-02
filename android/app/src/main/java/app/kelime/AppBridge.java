@@ -46,4 +46,20 @@ final class AppBridge {
     public void openNotificationSettings() {
         activity.runOnUiThread(activity::openNotificationSettings);
     }
+
+    /**
+     * "Oyuncu bul" lobby: the player is (or isn't any more) waiting for a match. While waiting, leaving
+     * the app keeps their place for up to ~3 minutes (MatchWait). Texts in the player's language;
+     * `path` is the lobby page (/room/CODE) a tapped notification opens.
+     */
+    @JavascriptInterface
+    public void matchWaiting(boolean waiting, String title, String text, String stopTitle, String stopText, String path) {
+        activity.runOnUiThread(() -> activity.matchWaiting(waiting, title, text, stopTitle, stopText, path));
+    }
+
+    /** The match started: a "Match found!" notification if the app isn't on screen. */
+    @JavascriptInterface
+    public void matchFound(String title, String text, String path) {
+        activity.runOnUiThread(() -> activity.matchFound(title, text, path));
+    }
 }

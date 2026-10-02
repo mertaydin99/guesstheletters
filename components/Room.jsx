@@ -15,7 +15,7 @@ import Tutorial, { HelpButton, useTutorial } from './Tutorial';
 import { tutorialModeOf } from '@/lib/tutorials';
 import { useLang } from './LangProvider';
 import { nextPollDelay, viewSignature } from '@/lib/poll';
-import { appShare, inApp } from '@/lib/app-bridge';
+import { appMatch, appShare, inApp } from '@/lib/app-bridge';
 
 // Standings show the number of words found (not "correct of N") in these modes.
 const WORD_COUNT_MODES = ['letters', 'grid', 'tornado'];
@@ -103,6 +103,30 @@ export default function Room({ code }) {
     // Runs once per room (not on every render), so it never starts extra checks.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
+
+  // Android app: while the player waits in an "Oyuncu bul" lobby, leaving the app keeps their place
+  // for about 3 minutes, and a notification says when the match starts (lib/app-bridge.js).
+  const lobbyWaiting = Boolean(view?.match && view.match.joined && view.room?.status === 'open');
+  const matchStarted = Boolean(view && !view.match && view.room?.matchmaking && view.room.phase !== 'lobby');
+  const wasWaitingRef = useRef(false);
+  useEffect(() => {
+    const app = appMatch();
+    if (!app) return;
+    const path = `/room/${code}`;
+    if (lobbyWaiting) {
+      app.waiting(true, { title: t('matchWaitTitle'), text: t('matchWaitText'), stopTitle: t('matchStopTitle'), stopText: t('matchStopText'), path });
+    } else if (wasWaitingRef.current) {
+      if (matchStarted) app.found({ title: t('matchFoundTitle'), text: t('matchFoundText'), path });
+      else app.waiting(false);
+    }
+    wasWaitingRef.current = lobbyWaiting;
+  }, [lobbyWaiting, matchStarted, code, t]);
+  useEffect(
+    () => () => {
+      if (wasWaitingRef.current) appMatch()?.waiting(false);
+    },
+    [],
+  );
 
   async function join() {
     setJoining(true);

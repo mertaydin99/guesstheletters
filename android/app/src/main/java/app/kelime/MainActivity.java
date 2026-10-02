@@ -29,7 +29,8 @@ import android.window.OnBackInvokedDispatcher;
  * WebView, behind a splash screen (the logo as letter cards) until the game has loaded.
  * The site talks to the app through window.KelimeApp (AppBridge): invite links open Android's
  * share sheet, and a daily reminder can be turned on (Reminders: made on the phone itself, no server
- * or Google service). A tapped notification may carry a page to open (the "url" extra).
+ * or Google service). A tapped notification may carry a page to open (the "url" extra), and an
+ * invite link tapped in another app (https://…/room/CODE, an Android App Link) opens that room.
  */
 public class MainActivity extends Activity {
 
@@ -45,6 +46,11 @@ public class MainActivity extends Activity {
     private int sitePort;
     private View splash;
     private long startedAt;
+    private boolean onScreen;
+    private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable stopWaiting = () -> {
+        if (!MatchWait.waiting(this)) MatchWait.stop(this);
+    };
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -126,9 +132,23 @@ public class MainActivity extends Activity {
         Reminders.schedule(this);
     }
 
-    /** A tapped notification opens the game page it points to (only pages of the game itself). */
+    /**
+     * The page to open: an invite link tapped elsewhere (only links of the game's own site), or the
+     * game page a tapped notification points to.
+     */
     private String pageFromIntent(Intent intent) {
-        String path = intent != null ? intent.getStringExtra("url") : null;
+        if (intent == null) return null;
+        Uri link = intent.getData();
+        if (Intent.ACTION_VIEW.equals(intent.getAction()) && link != null) {
+            String path = link.getEncodedPath();
+            boolean sameSite = "https".equals(link.getScheme()) && siteHost != null && siteHost.equalsIgnoreCase(link.getHost());
+            if (sameSite && path != null && path.startsWith("/room/")) {
+                String query = link.getEncodedQuery();
+                return siteUrl + path + (query != null ? "?" + query : "");
+            }
+            return null;
+        }
+        String path = intent.getStringExtra("url");
         if (path == null || !path.startsWith("/") || path.startsWith("//")) return null;
         return siteUrl + path;
     }
@@ -239,6 +259,29 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ── "Oyuncu bul" lobby in the background (MatchWait) ──────────────────────────────────
+
+    void matchWaiting(boolean waiting, String title, String text, String stopTitle, String stopText, String path) {
+        MatchWait.setWaiting(this, waiting, title, text, stopTitle, stopText, path);
+        handler.removeCallbacks(stopWaiting);
+        if (!waiting) {
+            // a moment's grace: the page may just be moving to a fuller lobby (and wait again there)
+            handler.postDelayed(stopWaiting, 4000);
+            return;
+        }
+        // The "Match found" notification needs the notification permission: ask once (Android 13+).
+        if (onScreen && Build.VERSION.SDK_INT >= 33 && !Reminders.permitted(this) && !Reminders.asked(this)) {
+            Reminders.markAsked(this);
+            requestPermissions(new String[] {Reminders.PERMISSION}, REQUEST_NOTIFICATIONS);
+        }
+    }
+
+    void matchFound(String title, String text, String path) {
+        MatchWait.setWaiting(this, false, null, null, null, null, null);
+        if (onScreen) MatchWait.stop(this);
+        else MatchWait.found(this, title, text, path);
+    }
+
     // ── Navigation ────────────────────────────────────────────────────────────────────────
 
     private boolean isOwnSite(Uri uri) {
@@ -294,7 +337,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        onScreen = true;
         webView.onResume();
+        MatchWait.stop(this); // back on screen: the page checks in by itself
         Reminders.markPlayedToday(this); // no reminder needed today
         // Back from the phone's settings: the page may need to update its reminder switch.
         tellPage();
@@ -302,6 +347,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        onScreen = false;
+        MatchWait.start(this); // waiting in a lobby: keep the place while the app is away (≈3 min)
         CookieManager.getInstance().flush(); // stay logged in
         webView.onPause();
         super.onPause();
@@ -315,6 +362,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        handler.removeCallbacksAndMessages(null);
+        MatchWait.stop(this);
         webView.removeJavascriptInterface("KelimeApp");
         webView.destroy();
         super.onDestroy();

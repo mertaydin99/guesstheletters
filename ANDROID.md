@@ -193,6 +193,39 @@ before publishing:
   2. **Generate Signed App Bundle** with the **same keystore**.
   3. Upload it to Production (or a test track first).
 
+## Invite links open in the app (Android App Links)
+
+Room links (`https://guessletters.com/room/CODE`) open straight in the app when it's installed;
+without the app they open in the browser as before. Android only does this after checking that the
+site allows the app, through `https://guessletters.com/.well-known/assetlinks.json` (made by the
+website from `.env`):
+
+1. Play Console → your app → **Test and release → App integrity → App signing**. Copy the
+   **SHA-256 certificate fingerprint** of the *App signing key certificate* (and, if you also install
+   your own signed builds, the *Upload key certificate*).
+2. On the server, add to `.env` (comma between two fingerprints), then restart the site:
+   `ANDROID_CERT_SHA256=AA:BB:CC:…`
+3. Open `https://guessletters.com/.well-known/assetlinks.json` in a browser: it must show your package
+   `com.guessletters` and the fingerprint(s). (If aaPanel answers 404 here, its site config has a
+   `.well-known` rule for SSL certificates that serves files from disk: put the same JSON in the site
+   root's `.well-known/assetlinks.json`, or let that location pass to the Node app.)
+4. Install the new app version. Android checks the file once after install/update; then tapping an
+   invite link in WhatsApp etc. opens the app on that room. Test: *Settings → Apps → GuessLetters →
+   Open by default* should list guessletters.com as verified.
+
+Using another domain? Change `android:host` in `AndroidManifest.xml` and `site_url` in
+`res/values/config.xml`.
+
+## Match-found notification ("Oyuncu bul")
+
+When a player waits in an Oyuncu bul lobby and switches to another app, the app keeps their place
+for about 3 minutes (a quiet "Searching for players…" notification). If the game starts in that
+time, a "Match found!" notification opens it; if the 3 minutes run out, a notification says the
+search stopped. This uses Android's *short service* (`MatchWait.java`, permission
+`FOREGROUND_SERVICE`), which is limited to about 3 minutes. If Play Console asks about foreground
+services for this version, the type is **short service**: it keeps a multiplayer lobby place while
+the player briefly leaves the app.
+
 ## Troubleshooting
 
 - **Gradle sync fails:** use the latest Android Studio and accept its upgrade suggestions. If it still fails, send me the red error text.

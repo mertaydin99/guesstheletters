@@ -7,3 +7,4 @@
 # Started by Android through the manifest.
 -keep class app.kelime.ReminderReceiver { *; }
 -keep class app.kelime.KelimeApplication { *; }
+-keep class app.kelime.MatchWait { *; }

@@ -9,4 +9,8 @@
     <string name="channel_daily">Daily reminder</string>
     <string name="reminder_title">Today’s words are waiting</string>
     <string name="reminder_body">Play a round and get your name on the daily board!</string>
+    <string name="channel_match_wait">Searching for players</string>
+    <string name="channel_match_alert">Match found</string>
+    <string name="match_wait_title">Searching for players…</string>
+    <string name="match_stop_title">Match search stopped</string>
 </resources>

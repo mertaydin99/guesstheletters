@@ -8,4 +8,8 @@
     <string name="channel_daily">Günlük hatırlatma</string>
     <string name="reminder_title">Bugünün kelimeleri seni bekliyor</string>
     <string name="reminder_body">Bir tur oynayıp günlük tabloda yerini al!</string>
+    <string name="channel_match_wait">Oyuncu aranıyor</string>
+    <string name="channel_match_alert">Eşleşme bulundu</string>
+    <string name="match_wait_title">Oyuncu aranıyor…</string>
+    <string name="match_stop_title">Eşleşme araması durdu</string>
 </resources>

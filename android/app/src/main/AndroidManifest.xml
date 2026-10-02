@@ -6,6 +6,9 @@
     <!-- Daily reminder, created on the phone itself (Reminders.java): no server, no Google service. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- "Oyuncu bul" lobby: keeps the player's place for up to ~3 minutes after they leave the app
+         (MatchWait, Android's "short service" type: no extra Play Console declaration). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <application
         android:name=".KelimeApplication"
@@ -29,7 +32,24 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Invite links (https://guessletters.com/room/CODE) open in the app when it's installed;
+                 without the app they open in the browser as usual. Android checks that the site
+                 allows it: /.well-known/assetlinks.json (app/.well-known, ANDROID_CERT_SHA256 in .env).
+                 Another domain: change the host here and site_url in res/values/config.xml. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="guessletters.com" />
+                <data android:pathPrefix="/room/" />
+            </intent-filter>
         </activity>
+
+        <service
+            android:name=".MatchWait"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
 
         <!-- The daily reminders (12:00 and 18:00): the alarms, and setting them again after a restart or a time zone change. -->
         <receiver
