@@ -159,3 +159,22 @@ Players keep their accounts, passwords and scores; everyone just logs in once mo
   run `docker compose run --rm app npm run words:build:de -- --dump-file=data/.cache/de-extract.jsonl.gz`.
 - **Out of memory during a build:** use a 4 GB VPS for the build, or add swap:
   `fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile`.
+
+## More players: PM2 cluster mode (optional)
+
+One Node.js process uses one CPU core. `ecosystem.config.cjs` runs one copy of the site per core
+(at most 4) on port 3000, so nginx needs no change. Each copy opens up to `DB_POOL_SIZE` (default 20)
+database connections; 4 × 20 = 80 stays under MySQL's default limit of 151. The 5-minute cleanup runs
+in only one copy at a time (a MySQL lock).
+
+    npm install -g pm2
+    # stop the site in aaPanel → Website → Node project → Stop, and turn off its auto-start,
+    # so it doesn't take port 3000 again
+    cd /www/wwwroot/kelime
+    pm2 start ecosystem.config.cjs
+    pm2 save
+    pm2 startup        # run the command it prints, so the site starts again after a reboot
+
+Updating later: unzip, `npm install`, `npm run db:setup`, `npm run build`, then `pm2 reload guessletters`
+(copies restart one by one, the site stays up). Logs: `pm2 logs guessletters`. Status: `pm2 status`.
+Back to aaPanel's runner: `pm2 delete guessletters && pm2 save`, then Start the project in aaPanel.

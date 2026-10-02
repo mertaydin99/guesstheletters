@@ -6,11 +6,12 @@ import { api } from '@/lib/client';
 import { modeNameFor } from '@/lib/i18n';
 import { useLang } from './LangProvider';
 
-const EVERY_MS = 20 * 1000;
+const EVERY_MS = 45 * 1000;
 const MAX_QUEUE = 5;
 
 /**
- * For logged-in players, on every page: checks in every 20 seconds while the page is visible
+ * For logged-in players, on every page except during a game (game and room pages: the game has the
+ * player's attention, and it keeps the server quieter): checks in every 45 seconds while the page is visible
  * (this also shows them as online to their friends). Game invites, rematch invites and friend
  * requests open as a pop-up in the middle of the screen, one at a time. The number of friend
  * requests waiting goes to the top bar's friends icon (FriendsNav) as a 'kelime:friends' event.
@@ -23,10 +24,14 @@ export default function InviteWatcher() {
   const timer = useRef(null);
   const nextId = useRef(1);
   const primary = useRef(null);
+  // Paused on a game or room page; checks again as soon as the player leaves it.
+  const paused = /^\/(game|room)\//.test(pathname ?? '');
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
 
   const check = useCallback(async () => {
     clearTimeout(timer.current);
-    if (document.visibilityState !== 'visible') return;
+    if (pausedRef.current || document.visibilityState !== 'visible') return;
     try {
       const data = await api('/api/friends/poll', { method: 'POST' });
       window.dispatchEvent(new CustomEvent('kelime:friends', { detail: { pending: data.pending ?? 0 } }));
@@ -43,8 +48,13 @@ export default function InviteWatcher() {
     timer.current = setTimeout(check, EVERY_MS);
   }, []);
 
+  // the page changed: leaving a game checks right away; entering one stops the checks
   useEffect(() => {
-    check();
+    if (paused) clearTimeout(timer.current);
+    else check();
+  }, [paused, check]);
+
+  useEffect(() => {
     const onVisible = () => document.visibilityState === 'visible' && check();
     document.addEventListener('visibilitychange', onVisible);
     return () => {

@@ -64,8 +64,8 @@ export function WordFeedback({ word, clue, mode, lang }) {
 
   return (
     <>
-      <button type="button" className="flag-button" onClick={() => setOpen(true)} title={t('feedbackWordTitle')} aria-label={t('feedbackWordTitle')}>
-        ⚑
+      <button type="button" className="flag-button" onClick={() => setOpen(true)} title={t('feedbackWordTitle')}>
+        <span aria-hidden="true">⚑</span> {t('feedbackReport')}
       </button>
       {open && (
         <div className="modal-backdrop" role="presentation" onClick={() => setOpen(false)}>
