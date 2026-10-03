@@ -190,7 +190,7 @@ npm run db:setup
   and 2,000 each for 5-8 letters (about 1,600 for 4 letters, where common words run out) in Kelime anlamı modu. Read `data/en/answer-words.txt`, add anything you don't like
   to the blocklist, re-run the build and `npm run db:setup`.
 - Rakibine sor: a word a player writes must be a real English word (same check as guesses).
-- **More idioms and proverbs:** `npm run words:build:en-phrases` adds English Wiktionary's idiomatic phrases and
+- **More idioms and proverbs:** `npm run words:build:en-phrases` (English: up to 2000 idioms of common words, at least 1000) adds English Wiktionary's idiomatic phrases and
   proverbs (made of everyday words, widely translated first) to the WordNet idioms and MAPS proverbs, up to 1500
   idioms and 700 proverbs.
 

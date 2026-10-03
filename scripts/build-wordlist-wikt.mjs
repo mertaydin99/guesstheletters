@@ -9,7 +9,9 @@
 //   Wiktionary data by kaikki.org (wiktextract, CC BY-SA 4.0): https://kaikki.org/dictionary/rawdata.html
 //     de/fr/es/it: the whole edition of that language's Wiktionary ({lang}-extract.jsonl.gz: German
 //     295 MB, French 700 MB, Spanish 97 MB, Italian 42 MB). Only entries of the language itself are used.
-//     en: English Wiktionary's phrase, prepositional-phrase, verb and proverb lists (verbs: 420 MB).
+//     en: English Wiktionary's phrase, prepositional-phrase, verb, adjective, adverb, interjection and
+//     proverb lists (verbs: 420 MB, adjectives ~300 MB): idioms are the multi-word entries tagged
+//     idiomatic / figurative.
 //   Word frequencies (OpenSubtitles 2018): https://github.com/hermitdave/FrequencyWords
 //
 // Writes data/<lang>/:
@@ -26,7 +28,7 @@
 //   --per-length=2000          classic secret words per length (4 letters: --four-per-length=1000)
 //   --meaning-per-length=2000  meaning-mode words per length
 //   --max-rank=60000           only words among the N most frequent (smaller = more common)
-//   --idioms=1500 --proverbs=700
+//   --idioms=1500 --proverbs=700   (English: --idioms=2000 and at least --min-idioms=1000)
 //   --dump-file=path           a saved Wiktionary file instead of downloading (.jsonl or .jsonl.gz)
 //   --freq-file=path           a saved frequency list instead of downloading
 //   --refresh                  download again even if a copy is saved in data/.cache
@@ -40,7 +42,7 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { normalizeFor } from '../lib/lang.js';
-import { createCollector, parseFrequency, pickMeanings, pickPhrases, pickWords, validWords } from '../lib/wiktextract.js';
+import { createCollector, parseFrequency, pickMeanings, pickPhrases, pickPhrasesAtLeast, pickWords, validWords } from '../lib/wiktextract.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cacheDir = path.join(root, 'data', '.cache');
@@ -65,7 +67,7 @@ const num = (k, d) => Number(args[k] ?? d);
 
 const DUMP_URLS =
   lang === 'en'
-    ? ['phrase', 'prep_phrase', 'proverb', 'verb'].map(
+    ? ['phrase', 'prep_phrase', 'proverb', 'verb', 'adj', 'adv', 'intj'].map(
         (pos) => `https://kaikki.org/dictionary/English/pos-${pos}/kaikki.org-dictionary-English-by-pos-${pos}.jsonl`,
       )
     : [`https://kaikki.org/dictionary/downloads/${lang}/${lang}-extract.jsonl.gz`];
@@ -152,16 +154,23 @@ async function main() {
   let proverbs = pickPhrases(collector, freqRank, { kind: 'proverb', max: num('proverbs', 700), ...phraseOpts });
 
   if (lang === 'en') {
+    // English idioms: up to 2000 made of common words; at least 1000, widening "common" if needed.
+    const maxIdioms = num('idioms', 2000);
+    const minIdioms = num('min-idioms', 1000);
+    const picked = pickPhrasesAtLeast(collector, freqRank, { kind: 'idiom', max: maxIdioms, min: minIdioms, ...phraseOpts });
+    idioms = picked.rows;
+    console.log(`English idioms from Wiktionary: ${idioms.length} (words among the ${Number.isFinite(picked.commonRank) ? picked.commonRank.toLocaleString('en') : 'all'} most frequent)`);
     // English: add to the existing lists (WordNet idioms, MAPS proverbs) instead of replacing them.
     const old = JSON.parse(await fsp.readFile(path.join(outDir, 'phrases.json'), 'utf8').catch(() => '{}'));
     const merge = (fresh, previous = [], max) => {
       const seen = new Set(fresh.map((r) => r[0].toLowerCase()));
       return [...fresh, ...previous.filter((r) => !seen.has(String(r[0]).toLowerCase()))].slice(0, max);
     };
-    idioms = merge(idioms, old.idiom, num('idioms', 1500));
+    idioms = merge(idioms, old.idiom, maxIdioms);
     proverbs = merge(proverbs, old.proverb, num('proverbs', 700));
     await fsp.writeFile(path.join(outDir, 'phrases.json'), JSON.stringify({ idiom: idioms, proverb: proverbs }, null, 1));
     console.log(`\nIdiom mode: ${idioms.length} idioms · Proverb mode: ${proverbs.length} proverbs.`);
+    if (idioms.length < minIdioms) console.warn(`WARNING: only ${idioms.length} English idioms (${minIdioms} wanted).`);
     console.log('Wrote data/en/phrases.json. Run "npm run db:setup" to load it.');
     return;
   }
