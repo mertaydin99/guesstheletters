@@ -63,6 +63,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
+  overflow-x: clip; /* a too-wide element can never make the whole page scroll sideways on phones */
   min-height: 100vh;
   color: var(--ink);
   font-family: var(--sans);
@@ -232,7 +233,8 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
 @keyframes success-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 .tabs { display: flex; gap: 6px; margin-bottom: 16px; }
-.tabs button { flex: 1; box-shadow: none; }
+.tabs button { flex: 1; min-width: 0; box-shadow: none; }
+@media (max-width: 400px) { .tabs button { padding-left: 6px; padding-right: 6px; font-size: 0.9rem; white-space: normal; } }
 .tabs button.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 .hero { text-align: center; margin: 12px 0 22px; }
@@ -437,8 +439,8 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
 .invite input { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; }
 .invite button { white-space: nowrap; }
 .room-status { display: flex; gap: 14px; align-items: center; }
-.room-body { display: grid; grid-template-columns: 1fr 320px; gap: 16px; align-items: start; }
-.room-body.single { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; }
+.room-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.room-body.single { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin: 0 auto; }
 .standings table, .table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 th, td { text-align: left; padding: 8px 6px; border-bottom: 1px dashed var(--line); }
 th { color: var(--ink-soft); font-weight: 600; font-family: var(--serif); }
@@ -447,7 +449,7 @@ tr.me td { background: var(--accent-soft); }
 .leaderboard h1 { text-align: center; }
 .leaderboard .filters { display: flex; gap: 8px; }
 .leaderboard .filters select { margin: 0 0 8px; }
-@media (max-width: 800px) { .room-body { grid-template-columns: 1fr; } }
+@media (max-width: 800px) { .room-body { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) {
   .choices, .choices.three { grid-template-columns: 1fr; }
   .key { height: 52px; font-size: 0.95rem; }
@@ -690,7 +692,7 @@ button.chip:disabled { opacity: 1; cursor: default; }
 /* Wide screens: the grid on the left, typing on the right, so the whole game fits without scrolling. */
 @media (min-width: 900px) {
   .grid-game:has(.game-dock) {
-    display: grid; grid-template-columns: min(470px, calc(100dvh - 190px)) 430px; column-gap: 32px; row-gap: 12px;
+    display: grid; grid-template-columns: min(470px, calc(100svh - 190px)) 430px; column-gap: 32px; row-gap: 12px;
     justify-content: center; align-content: start; max-width: 960px;
   }
   .grid-game:has(.game-dock) > .game-head { grid-column: 1 / -1; justify-self: center; }
@@ -718,12 +720,12 @@ button.chip:disabled { opacity: 1; cursor: default; }
      (the keyboard stays at the bottom; on short screens the page scrolls a little). */
   .page:has(> .grid-game) { padding-left: 6px; padding-right: 6px; }
   .wgrid {
-    width: min(100%, calc(100dvh - 426px - var(--kb-extra, 0px) - var(--kb-enter, 0px)));
+    width: min(100%, calc(100svh - 426px - var(--kb-extra, 0px) - var(--kb-enter, 0px)));
     gap: 2px; padding: 3px; align-self: center;
   }
   /* in a room the header is scrolled away (GridGame), so the grid has the site's header height more */
   .room .grid-game { scroll-margin-top: calc(var(--topbar-h, 60px) + 6px); } /* below the site's sticky header */
-  .room .grid-game .wgrid { width: min(100%, calc(100dvh - 400px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
+  .room .grid-game .wgrid { width: min(100%, calc(100svh - 400px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
   .wcell { border-radius: 4px; font-size: clamp(1.05rem, 5.6vw, 1.5rem); }
   .ltiles.wc-letters { grid-template-columns: repeat(5, 1fr); }
   .wc-target strong { font-size: 2.2rem; }
@@ -733,7 +735,8 @@ button.chip:disabled { opacity: 1; cursor: default; }
 
 /* ── Footer, account and policy pages ────────────────────────────────────── */
 .footer {
-  display: flex; gap: 8px; justify-content: center; padding: 18px 16px 28px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; justify-content: center; padding: 18px 16px 28px;
+  max-width: 100%;
   color: var(--ink-soft); font-size: 0.85rem; border-top: 3px double var(--line); margin-top: 10px;
 }
 .footer a { color: var(--ink-soft); }
@@ -866,7 +869,7 @@ input, select, textarea { font-size: max(16px, 1em); }
    stays visible when the board is taller than the screen. */
 @media (max-width: 560px) {
   .page:has(> .game) { padding-bottom: 12px; }
-  .page > .game { min-height: calc(100dvh - 96px); }
+  .page > .game { min-height: calc(100svh - 96px); }
   .game > .keyboard, .game > .game-dock {
     margin-top: auto; position: sticky; bottom: 0; z-index: 5;
     padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); background: var(--paper);
@@ -879,11 +882,11 @@ input, select, textarea { font-size: max(16px, 1em); }
   /* --kb-extra: keyboards with rows of accented letters (French: two, Spanish/Italian: one) */
   .game:has(.krow.accents) { --kb-extra: 44px; }
   .game:has(.krow.accents + .krow.accents) { --kb-extra: 70px; }
-  .game { gap: 8px; --board-max: calc(100dvh - 390px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
-  .game.clue-game { --board-max: calc(100dvh - 520px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
-  .game.clue-game:has(.phrase-clue) { --board-max: calc(100dvh - 550px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
-  .game.clue-game:has(.hint-row) { --board-max: calc(100dvh - 585px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
-  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100dvh - 615px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game { gap: 8px; --board-max: calc(100svh - 390px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game.clue-game { --board-max: calc(100svh - 520px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game.clue-game:has(.phrase-clue) { --board-max: calc(100svh - 550px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game.clue-game:has(.hint-row) { --board-max: calc(100svh - 585px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100svh - 615px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
   /* "Harf al" in one row in every language: tries on the left (short text), the button on the
      right with its cost on a second line. */
   .hint-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; width: 100%; }
@@ -976,7 +979,7 @@ input, select, textarea { font-size: max(16px, 1em); }
 @media (max-width: 560px) {
   .backbar { padding: 8px 12px 0; }
   .back-button { min-height: 46px; font-size: 1rem; }
-  body:has(.backbar) .page > .game { min-height: calc(100dvh - var(--topbar-h, 56px) - 72px); }
+  body:has(.backbar) .page > .game { min-height: calc(100svh - var(--topbar-h, 56px) - 72px); }
 }
 /* In a game (guessing, word builder) the button stays at the top of the page instead of following,
    so it never covers the board */
@@ -1132,12 +1135,18 @@ body:has(.game) .backbar { position: static; }
 .ad-button.ad-guess { width: 100%; margin-bottom: 8px; }
 .hint-bar:has(.ad-button) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
 @media (max-width: 380px) { .ad-button { padding: 6px 8px; font-size: 0.85rem; } }
+/* Narrow phones: tries on their own line, the two buttons side by side below, never wider than the screen */
+@media (max-width: 420px) {
+  .hint-bar:has(.ad-button) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 6px; }
+  .hint-bar:has(.ad-button) .tries { grid-column: 1 / -1; text-align: center; }
+  .hint-bar:has(.ad-button) .ad-button, .hint-bar:has(.ad-button) .hint-button { width: 100%; min-width: 0; white-space: normal; text-align: center; }
+}
 .remove-ads .primary { width: 100%; }
 
 /* Kelime Avı on shorter phones: a slightly lower keyboard, so the full-width grid still fits. */
 @media (max-width: 560px) and (max-height: 800px) {
-  .grid-game .wgrid { width: min(100%, calc(100dvh - 396px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
-  .room .grid-game .wgrid { width: min(100%, calc(100dvh - 370px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
+  .grid-game .wgrid { width: min(100%, calc(100svh - 396px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
+  .room .grid-game .wgrid { width: min(100%, calc(100svh - 370px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
   .grid-game .keyboard .key { height: 40px; }
   .grid-game .keyboard .krow.accents .key { height: 32px; }
   .grid-game .keyboard .krow .key.enter-bar { height: 34px; }
