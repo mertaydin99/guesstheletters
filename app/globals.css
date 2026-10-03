@@ -882,11 +882,11 @@ input, select, textarea { font-size: max(16px, 1em); }
   /* --kb-extra: keyboards with rows of accented letters (French: two, Spanish/Italian: one) */
   .game:has(.krow.accents) { --kb-extra: 44px; }
   .game:has(.krow.accents + .krow.accents) { --kb-extra: 52px; }
-  .game { gap: 8px; --board-max: calc(100svh - 350px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
-  .game.clue-game { --board-max: calc(100svh - 495px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px)); }
-  .game.clue-game:has(.phrase-clue) { --board-max: calc(100svh - 525px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px)); }
-  .game.clue-game:has(.hint-row) { --board-max: calc(100svh - 560px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px)); }
-  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100svh - 590px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px)); }
+  .game { gap: 8px; --board-max: calc(100svh - 350px - var(--kb-extra, 0px) - var(--kb-enter, 0px) + var(--chrome-save, 0px)); }
+  .game.clue-game { --board-max: calc(100svh - 495px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game.clue-game:has(.phrase-clue) { --board-max: calc(100svh - 525px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game.clue-game:has(.hint-row) { --board-max: calc(100svh - 560px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100svh - 590px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
   /* "Harf al" in one row in every language: tries on the left (short text), the button on the
      right with its cost on a second line. */
   .hint-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; width: 100%; }
@@ -900,11 +900,11 @@ input, select, textarea { font-size: max(16px, 1em); }
   .hint-button small { font-size: 0.72rem; }
   .board {
     gap: 5px;
-    width: min(100%, calc(var(--cols) * 76px), calc(var(--cols) * (var(--board-max) / var(--rows) - 5px) * 0.86));
+    width: min(100%, calc(var(--cols) * 80px), calc(var(--cols) * (var(--board-max) / var(--rows) - 5px)));
     min-width: min(100%, calc(var(--cols) * 26px));
   }
   .board .row { gap: 5px; }
-  .board .tile { font-size: clamp(1.05rem, 6vw, 2.1rem); border-radius: 7px; }
+  .board .tile { aspect-ratio: 1; font-size: clamp(1.1rem, 6.4vw, 2.2rem); border-radius: 7px; } /* square on phones: wider tiles */
   .game-head { gap: 4px; }
   .game-head .pill { font-size: 0.78rem; padding: 2px 8px; }
   .game-head .help-button { width: 30px; height: 30px; font-size: 0.95rem; }
@@ -1156,4 +1156,32 @@ body:has(.game) .backbar { position: static; }
   .grid-game .keyboard .krow .key.enter-bar { height: 34px; }
   .grid-game .winput { min-height: 40px; }
   .grid-game .wfound-line { font-size: 0.85rem; }
+}
+
+
+/* Phones, a game played alone: a slimmer top (the logo on one small line, the back button a round
+   arrow next to the game's title pills), so the board's tiles get that height. */
+@media (max-width: 560px) {
+  body:has(.page > .game) .topbar { padding-top: 5px; padding-bottom: 5px; }
+  body:has(.page > .game) .brand { flex-wrap: nowrap; max-width: none; gap: 4px; }
+  body:has(.page > .game) .brand-word { gap: 1px; }
+  body:has(.page > .game) .brand-card { width: 1.1em; height: 1.35em; font-size: 0.68rem; border-radius: 3px; box-shadow: 0 1px 0 var(--card-shadow); }
+  body:has(.page > .game) .backbar { position: absolute; left: 8px; top: calc(var(--topbar-h, 44px) + 6px); padding: 0; z-index: 26; }
+  body:has(.page > .game) .back-button { min-height: 0; padding: 2px; gap: 0; font-size: 0; }
+  body:has(.page > .game) .back-arrow { width: 32px; height: 32px; }
+  body:has(.page > .game) .page:has(> .game) { padding-top: 6px; }
+  body:has(.page > .game) .page > .game > .game-head { padding-left: 42px; padding-right: 42px; }
+  .page > .game { --chrome-save: 56px; }
+  .page > .game.clue-game { --chrome-save: 44px; }
+}
+@media (max-width: 400px) {
+  body:has(.page > .game) .topbar { gap: 6px; padding-left: 8px; padding-right: 8px; }
+  body:has(.page > .game) .topbar nav { gap: 12px; }
+  body:has(.page > .game) .brand-card { font-size: 0.6rem; }
+}
+@media (max-width: 340px) {
+  body:has(.page > .game) .brand-word { flex-wrap: nowrap; }
+  body:has(.page > .game) .brand { flex-wrap: wrap; max-width: 6.5rem; row-gap: 2px; } /* clues vary in length: a little more room */
+  .page:has(> .game:not(.grid-game)) { padding-left: 8px; padding-right: 8px; }
+  body:has(.backbar) .page > .game { min-height: calc(100svh - var(--topbar-h, 44px) - 20px); }
 }
