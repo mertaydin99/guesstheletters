@@ -23,3 +23,11 @@ test('grammar words and English past forms are not secret words', async () => {
   for (const [w, l] of [['için', 'tr'], ['çünkü', 'tr'], ['nicht', 'de'], ['pourquoi', 'fr'], ['porque', 'es'], ['perché', 'it']]) assert.ok(isFunctionWord(w, l), w);
   for (const [w, l] of [['kalem', 'tr'], ['doğru', 'tr'], ['haus', 'de'], ['maison', 'fr'], ['casa', 'es'], ['casa', 'it']]) assert.ok(!isFunctionWord(w, l), w);
 });
+
+test('TDK: a word spelled as in the language it came from is foreign (spam, chat), an adapted one is not', async () => {
+  const { isForeignSpelling } = await import('../lib/meaning.js');
+  assert.ok(isForeignSpelling([{ lisan: 'İngilizce spam' }], 'spam'));
+  assert.ok(isForeignSpelling([{ lisan: 'İngilizce chat' }], 'chat'));
+  assert.ok(!isForeignSpelling([{ lisan: 'Fransızca garage' }], 'garaj'));
+  assert.ok(!isForeignSpelling([{ lisan: 'Arapça ḳalem' }], 'kalem'));
+});
