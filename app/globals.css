@@ -714,7 +714,7 @@ button.chip:disabled { opacity: 1; cursor: default; }
 .demo-calc .wc-num { min-width: 40px; height: 38px; font-size: 1rem; }
 .demo-grid { width: min(100%, 220px); }
 @media (max-width: 560px) {
-  .wgrid { width: min(100%, calc(100dvh - 424px)); gap: 2px; padding: 4px; }
+  .wgrid { width: min(100%, calc(100dvh - 424px - var(--kb-enter, 0px))); gap: 2px; padding: 4px; }
   .wcell { border-radius: 4px; }
   .ltiles.wc-letters { grid-template-columns: repeat(5, 1fr); }
   .wc-target strong { font-size: 2.2rem; }
@@ -870,11 +870,11 @@ input, select, textarea { font-size: max(16px, 1em); }
   /* --kb-extra: keyboards with rows of accented letters (French: two, Spanish/Italian: one) */
   .game:has(.krow.accents) { --kb-extra: 44px; }
   .game:has(.krow.accents + .krow.accents) { --kb-extra: 70px; }
-  .game { gap: 8px; --board-max: calc(100dvh - 390px - var(--kb-extra, 0px)); }
-  .game.clue-game { --board-max: calc(100dvh - 520px - var(--kb-extra, 0px)); }
-  .game.clue-game:has(.phrase-clue) { --board-max: calc(100dvh - 550px - var(--kb-extra, 0px)); }
-  .game.clue-game:has(.hint-row) { --board-max: calc(100dvh - 585px - var(--kb-extra, 0px)); }
-  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100dvh - 615px - var(--kb-extra, 0px)); }
+  .game { gap: 8px; --board-max: calc(100dvh - 390px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game.clue-game { --board-max: calc(100dvh - 520px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game.clue-game:has(.phrase-clue) { --board-max: calc(100dvh - 550px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game.clue-game:has(.hint-row) { --board-max: calc(100dvh - 585px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100dvh - 615px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
   /* "Harf al" in one row in every language: tries on the left (short text), the button on the
      right with its cost on a second line. */
   .hint-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; width: 100%; }
@@ -1076,3 +1076,40 @@ body:has(.game) .backbar { position: static; }
   .lb-icon { display: block; }
 }
 @media (max-width: 370px) { .topbar nav { gap: 15px; } }
+
+/* ── Keyboard: equal letter keys, ⌫ at the end of the last row, a long "Enter" bar at the bottom ── */
+.keyboard { --kgap: 5px; --kw: calc((100% - (var(--kcols, 10) - 1) * var(--kgap)) / var(--kcols, 10)); }
+.keyboard .krow { padding: 0 !important; gap: var(--kgap); } /* equal keys: no indented rows any more */
+.keyboard .krow .key { flex: 0 0 var(--kw); }
+.keyboard .krow .key.back { flex: 0 0 calc(var(--kw) * 1.5); font-size: 1.15rem; }
+.keyboard .enter-row { margin-top: 2px; }
+.keyboard .krow .key.enter-bar {
+  flex: 0 0 min(66%, 360px); height: 50px;
+  font-family: var(--sans); font-size: 1rem; font-weight: 800; letter-spacing: 0.04em;
+  background: var(--paper-deep);
+}
+@media (max-width: 480px) {
+  .keyboard { --kgap: 4px; }
+  .keyboard .krow .key.enter-bar { height: 44px; font-size: 0.95rem; }
+}
+@media (max-width: 560px) {
+  .game:has(.enter-row), .grid-game:has(.enter-row) { --kb-enter: 44px; }
+  .keyboard .krow .key.enter-bar { height: 38px; }
+  /* French: two rows of accents as well, so a lower bar and lower accent keys */
+  .game:has(.krow.accents + .krow.accents) { --kb-enter: 38px; }
+  .keyboard:has(.krow.accents + .krow.accents) .krow .key.enter-bar { height: 34px; }
+  .keyboard:has(.krow.accents + .krow.accents) .krow.accents .key { height: 31px; }
+  .keyboard:has(.krow.accents + .krow.accents) .key { height: 40px; }
+  .keyboard:has(.krow.accents + .krow.accents) { gap: 5px; }
+}
+@media (max-width: 560px) and (max-height: 720px) {
+  /* short phone screens: a little lower keys, so clue modes still fit with the Enter bar */
+  .game .keyboard .key { height: 42px; }
+  .game .keyboard .krow.accents .key { height: 32px; }
+  .game .keyboard .krow .key.enter-bar { height: 34px; }
+  .game:has(.enter-row) { --kb-enter: 30px; }
+  .game:has(.krow.accents + .krow.accents) { --kb-enter: 26px; }
+  .game .keyboard:has(.krow.accents + .krow.accents) .key { height: 38px; }
+  .game .keyboard:has(.krow.accents + .krow.accents) .krow.accents .key { height: 29px; }
+  .game .keyboard:has(.krow.accents + .krow.accents) .krow .key.enter-bar { height: 32px; }
+}

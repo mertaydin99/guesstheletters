@@ -108,26 +108,24 @@ test('Oyuncu bul: players choose only the mode; length and single/serial are ran
   assert.ok(hasType('wordcalc') && !hasType('grid'));
 });
 
-test('Oyuncu bul tiers: same mode for 30 s, then any mode; fillers from 50 s', async () => {
+test('Oyuncu bul: every mode of the language from the start (own mode first); fillers from 30 s', async () => {
   const { matchTier, pickFallback, distance } = await import('../lib/match-rules.js');
   const { MATCH_ANY_MODE_SECONDS, MATCH_FILL_SECONDS, MATCH_COUNTDOWN_SECONDS } = await import('../lib/scoring.js');
-  assert.equal(MATCH_ANY_MODE_SECONDS, 30);
-  assert.equal(MATCH_FILL_SECONDS, 50);
+  assert.equal(MATCH_ANY_MODE_SECONDS, 0);
+  assert.equal(MATCH_FILL_SECONDS, 30);
   assert.equal(MATCH_COUNTDOWN_SECONDS, 15);
   const now = new Date('2026-10-01T12:00:00Z');
   const ago = (s) => new Date(now.getTime() - s * 1000);
-  assert.equal(matchTier({ createdAt: ago(29) }, now), 0);
-  assert.equal(matchTier({ createdAt: ago(30) }, now), 1);
+  assert.equal(matchTier({ createdAt: ago(0) }, now), 1, 'other modes count from the first second');
   // same mode, different length/type: the same queue
   assert.equal(distance({ mode: 'classic', length: 5, type: 'single' }, { mode: 'classic', length: 8, type: 'serial' }), 0);
   assert.equal(distance({ mode: 'classic' }, { mode: 'liar' }), 1);
   const liar = { id: 3, count: 2, createdAt: ago(2), mode: 'liar' };
   const grid = { id: 4, count: 1, createdAt: ago(2), mode: 'grid' };
-  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(20), mode: 'classic' }, [liar, grid], now), null);
-  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(31), mode: 'classic' }, [grid, liar], now)?.id, 3); // fullest
-  // two lone long-waiters of different modes: only the newer one moves
-  const a = { id: 5, count: 1, createdAt: ago(80), mode: 'meaning' };
-  const b = { id: 6, count: 1, createdAt: ago(70), mode: 'classic' };
+  assert.equal(pickFallback({ id: 1, count: 1, createdAt: ago(5), mode: 'classic' }, [grid, liar], now)?.id, 3, 'fullest other lobby, right away');
+  // two lone players of different modes: only the newer one moves (they end up together)
+  const a = { id: 5, count: 1, createdAt: ago(10), mode: 'meaning' };
+  const b = { id: 6, count: 1, createdAt: ago(4), mode: 'classic' };
   assert.equal(pickFallback(a, [b], now), null);
   assert.equal(pickFallback(b, [a], now)?.id, 5);
 });

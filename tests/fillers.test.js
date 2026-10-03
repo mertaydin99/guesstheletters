@@ -6,11 +6,12 @@ import { isOffensiveUsername } from '../lib/profanity.js';
 const USERNAME_RE = /^[\p{L}\p{N}_.-]{3,20}$/u;
 const ago = (s) => new Date(Date.now() - s * 1000);
 
-test('filled-in opponents join after 50 s, only next to one real player, and more than one may come', () => {
-  const room = (id, extra = {}) => ({ id, mode: 'classic', phase: 'lobby', matchmaking: 1, created_at: ago(55), deadline_at: null, ...extra });
+test('filled-in opponents join after 30 s, only next to one real player, and more than one may come', () => {
+  const room = (id, extra = {}) => ({ id, mode: 'classic', phase: 'lobby', matchmaking: 1, created_at: ago(35), deadline_at: null, ...extra });
   const one = { total: 1, humans: 1, bots: 0, lastBotAt: null };
   assert.equal(needsFiller(room(3), one), true);
-  assert.equal(needsFiller(room(3, { created_at: ago(30) }), one), false, 'not before 50 s');
+  assert.equal(needsFiller(room(3, { created_at: ago(29) }), one), false, 'not before 30 s');
+  assert.equal(needsFiller(room(3, { created_at: ago(30) }), one), true, 'from 30 s');
   assert.equal(needsFiller(room(3, { mode: 'liar' }), one), false, 'never in Yalancıyı bul');
   assert.equal(needsFiller(room(3), { total: 2, humans: 2, bots: 0 }), false, 'two real players: no bots');
   // room 5: up to 4 players → a second and third bot may join, a few seconds apart
