@@ -881,12 +881,12 @@ input, select, textarea { font-size: max(16px, 1em); }
 @media (max-width: 560px) {
   /* --kb-extra: keyboards with rows of accented letters (French: two, Spanish/Italian: one) */
   .game:has(.krow.accents) { --kb-extra: 44px; }
-  .game:has(.krow.accents + .krow.accents) { --kb-extra: 70px; }
-  .game { gap: 8px; --board-max: calc(100svh - 390px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
-  .game.clue-game { --board-max: calc(100svh - 520px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
-  .game.clue-game:has(.phrase-clue) { --board-max: calc(100svh - 550px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
-  .game.clue-game:has(.hint-row) { --board-max: calc(100svh - 585px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
-  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100svh - 615px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game:has(.krow.accents + .krow.accents) { --kb-extra: 52px; }
+  .game { gap: 8px; --board-max: calc(100svh - 350px - var(--kb-extra, 0px) - var(--kb-enter, 0px)); }
+  .game.clue-game { --board-max: calc(100svh - 495px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px)); }
+  .game.clue-game:has(.phrase-clue) { --board-max: calc(100svh - 525px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px)); }
+  .game.clue-game:has(.hint-row) { --board-max: calc(100svh - 560px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px)); }
+  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100svh - 590px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px)); }
   /* "Harf al" in one row in every language: tries on the left (short text), the button on the
      right with its cost on a second line. */
   .hint-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; width: 100%; }
@@ -900,11 +900,11 @@ input, select, textarea { font-size: max(16px, 1em); }
   .hint-button small { font-size: 0.72rem; }
   .board {
     gap: 5px;
-    width: min(100%, calc(var(--cols) * 64px), calc(var(--cols) * (var(--board-max) / var(--rows) - 5px) * 0.86));
+    width: min(100%, calc(var(--cols) * 76px), calc(var(--cols) * (var(--board-max) / var(--rows) - 5px) * 0.86));
     min-width: min(100%, calc(var(--cols) * 26px));
   }
   .board .row { gap: 5px; }
-  .board .tile { font-size: clamp(1.05rem, 5.4vw, 1.9rem); border-radius: 7px; }
+  .board .tile { font-size: clamp(1.05rem, 6vw, 2.1rem); border-radius: 7px; }
   .game-head { gap: 4px; }
   .game-head .pill { font-size: 0.78rem; padding: 2px 8px; }
   .game-head .help-button { width: 30px; height: 30px; font-size: 0.95rem; }
@@ -1139,7 +1139,11 @@ body:has(.game) .backbar { position: static; }
 @media (max-width: 420px) {
   .hint-bar:has(.ad-button) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 6px; }
   .hint-bar:has(.ad-button) .tries { grid-column: 1 / -1; text-align: center; }
-  .hint-bar:has(.ad-button) .ad-button, .hint-bar:has(.ad-button) .hint-button { width: 100%; min-width: 0; white-space: normal; text-align: center; }
+  .game:has(.hint-bar .ad-button) { --ad-extra: 26px; } /* the tries line above the two buttons */
+  .hint-bar:has(.ad-button) .ad-button, .hint-bar:has(.ad-button) .hint-button {
+    width: 100%; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 0.85rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+  }
 }
 .remove-ads .primary { width: 100%; }
 
