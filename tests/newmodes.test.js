@@ -6,7 +6,7 @@ import {
 } from '../lib/tornado-rules.js';
 import { TORNADO_OT_ROUNDS, TORNADO_ROUNDS } from '../lib/scoring.js';
 import {
-  applySteps, calcPoints, canMakeWithJoker, makeLetters, makeNumbers, roomCalcScores, roomWordScores, stageOf,
+  applySteps, calcPoints, canMakeWithJoker, makeLetters, makeNumbers, oneStepReaches, roomCalcScores, roomWordScores, stageOf,
 } from '../lib/wordcalc-rules.js';
 import { frequentLetters } from '../lib/letters-rules.js';
 
@@ -114,6 +114,12 @@ test('bir kelime bir işlem: letters, joker, steps, target, scoring', () => {
     assert.ok(numbers.filter((n) => n >= 10).length >= 1 && numbers.filter((n) => n < 10).length >= 4);
     assert.ok(target >= 100 && target <= 9999);
     assert.equal(solution.at(-1).r, target);
+  }
+  // never a target two numbers make in one operation (100 × 5 = 500 with 100 and 5 on the board)
+  assert.ok(oneStepReaches([100, 5, 3, 2, 7, 1], 500));
+  for (let seed = 1; seed < 400; seed++) {
+    const { numbers, target } = makeNumbers(seeded(seed));
+    assert.ok(!oneStepReaches(numbers, target), `seed ${seed}: ${numbers} → ${target}`);
   }
   assert.ok(canMakeWithJoker('kalem', ['k', 'a', 'l', 'e', 'x', 'y', 'z', 'q'], 'm'));
   assert.ok(!canMakeWithJoker('kalemm', ['k', 'a', 'l', 'e', 'x', 'y', 'z', 'q'], 'm'));

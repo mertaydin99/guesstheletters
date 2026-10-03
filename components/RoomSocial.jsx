@@ -40,11 +40,16 @@ export function FriendInvitePanel({ code }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The friends list (who's online) while it's open: now, then every 15 seconds.
   useEffect(() => {
-    if (!open) return;
-    api('/api/friends')
-      .then((d) => setFriends(d.friends))
-      .catch((err) => setError(err.message));
+    if (!open) return undefined;
+    const load = () =>
+      api('/api/friends')
+        .then((d) => setFriends(d.friends))
+        .catch((err) => setError(err.message));
+    load();
+    const timer = setInterval(() => document.visibilityState === 'visible' && load(), 15 * 1000);
+    return () => clearInterval(timer);
   }, [open]);
 
   return (

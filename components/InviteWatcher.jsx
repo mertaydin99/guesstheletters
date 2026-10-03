@@ -6,12 +6,12 @@ import { api } from '@/lib/client';
 import { modeNameFor } from '@/lib/i18n';
 import { useLang } from './LangProvider';
 
-const EVERY_MS = 45 * 1000;
+const EVERY_MS = 15 * 1000;
 const MAX_QUEUE = 5;
 
 /**
- * For logged-in players, on every page except during a game (game and room pages: the game has the
- * player's attention, and it keeps the server quieter): checks in every 45 seconds while the page is visible
+ * For logged-in players, on every page except while a game is being played (the game has the
+ * player's attention, and it keeps the server quieter): checks in every 15 seconds while the page is visible
  * (this also shows them as online to their friends). Game invites, rematch invites and friend
  * requests open as a pop-up in the middle of the screen, one at a time. The number of friend
  * requests waiting goes to the top bar's friends icon (FriendsNav) as a 'kelime:friends' event.
@@ -24,8 +24,15 @@ export default function InviteWatcher() {
   const timer = useRef(null);
   const nextId = useRef(1);
   const primary = useRef(null);
-  // Paused on a game or room page; checks again as soon as the player leaves it.
-  const paused = /^\/(game|room)\//.test(pathname ?? '');
+  // Paused while a game is being played (a game page, or a room where I'm playing: the room tells
+  // with a 'kelime:busy' event); checks again as soon as the game is over or the player leaves.
+  const [roomBusy, setRoomBusy] = useState(false);
+  useEffect(() => {
+    const on = (e) => setRoomBusy(Boolean(e.detail?.busy));
+    window.addEventListener('kelime:busy', on);
+    return () => window.removeEventListener('kelime:busy', on);
+  }, []);
+  const paused = /^\/game\//.test(pathname ?? '') || (/^\/room\//.test(pathname ?? '') && roomBusy);
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
 

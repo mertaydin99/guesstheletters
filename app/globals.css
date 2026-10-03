@@ -714,8 +714,11 @@ button.chip:disabled { opacity: 1; cursor: default; }
 .demo-calc .wc-num { min-width: 40px; height: 38px; font-size: 1rem; }
 .demo-grid { width: min(100%, 220px); }
 @media (max-width: 560px) {
-  .wgrid { width: min(100%, calc(100dvh - 424px - var(--kb-enter, 0px))); gap: 2px; padding: 4px; }
-  .wcell { border-radius: 4px; }
+  /* Kelime Avı: the grid takes the full width of the phone, so the letters are big enough to read
+     (the keyboard stays at the bottom; on short screens the page scrolls a little). */
+  .page:has(> .grid-game) { padding-left: 6px; padding-right: 6px; }
+  .wgrid { width: 100%; gap: 2px; padding: 3px; }
+  .wcell { border-radius: 4px; font-size: clamp(1.05rem, 5.6vw, 1.5rem); }
   .ltiles.wc-letters { grid-template-columns: repeat(5, 1fr); }
   .wc-target strong { font-size: 2.2rem; }
   .wc-num { min-width: 50px; height: 46px; font-size: 1.2rem; }
@@ -1124,3 +1127,12 @@ body:has(.game) .backbar { position: static; }
 .hint-bar:has(.ad-button) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
 @media (max-width: 380px) { .ad-button { padding: 6px 8px; font-size: 0.85rem; } }
 .remove-ads .primary { width: 100%; }
+
+/* Kelime Avı on shorter phones: a slightly lower keyboard, so the full-width grid still fits. */
+@media (max-width: 560px) and (max-height: 800px) {
+  .grid-game .keyboard .key { height: 40px; }
+  .grid-game .keyboard .krow.accents .key { height: 32px; }
+  .grid-game .keyboard .krow .key.enter-bar { height: 34px; }
+  .grid-game .winput { min-height: 40px; }
+  .grid-game .wfound-line { font-size: 0.85rem; }
+}

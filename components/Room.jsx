@@ -51,6 +51,11 @@ export default function Room({ code }) {
   const signatureRef = useRef('');
   const unchangedRef = useRef(0);
   const refreshRef = useRef(null);
+  // Answers can come back out of order (a slow check started before a guess, the check right
+  // after it): only the newest request's answer is shown, so old standings never come back.
+  const seqRef = useRef(0);
+  const shownSeqRef = useRef(0);
+  const finalCheckRef = useRef(false);
   const routerRef = useRef(router);
   routerRef.current = router;
 
@@ -60,13 +65,24 @@ export default function Room({ code }) {
       unchanged: unchangedRef.current,
       visible: document.visibilityState === 'visible',
     });
-    if (delay !== null) timerRef.current = setTimeout(() => refreshRef.current?.(), delay);
+    if (delay !== null) {
+      finalCheckRef.current = false;
+      timerRef.current = setTimeout(() => refreshRef.current?.(), delay);
+    } else if (!finalCheckRef.current && document.visibilityState === 'visible') {
+      // Everyone is done: one last check a moment later picks up points settled at the very end
+      // (Bir kelime bir işlem room scoring, Kasırga overtime, Rakibine sor author points).
+      finalCheckRef.current = true;
+      timerRef.current = setTimeout(() => refreshRef.current?.(), 2500);
+    }
   }, []);
 
   const refresh = useCallback(async () => {
     clearTimeout(timerRef.current);
+    const seq = ++seqRef.current;
     try {
       const v = await api(`/api/rooms/${code}`);
+      if (seq < shownSeqRef.current) return; // a newer answer is already shown
+      shownSeqRef.current = seq;
       if (v.movedTo) {
         // Joined a fuller lobby with the same settings.
         routerRef.current.replace(`/room/${v.movedTo}`);
@@ -129,6 +145,16 @@ export default function Room({ code }) {
     [],
   );
 
+  // Invite pop-ups (InviteWatcher) pause only while I'm actually playing here; in a lobby, while
+  // watching the others or after the game (rematch!) they keep coming.
+  const busy = Boolean(
+    view && (view.players?.some((p) => p.isMe && p.status === 'playing') || ['round', 'vote'].includes(view.liar?.phase)),
+  );
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('kelime:busy', { detail: { busy } }));
+  }, [busy]);
+  useEffect(() => () => window.dispatchEvent(new CustomEvent('kelime:busy', { detail: { busy: false } })), []);
+
   async function join() {
     setJoining(true);
     try {
@@ -173,6 +199,7 @@ export default function Room({ code }) {
   }
 
   const { room, players, myGameId, match } = view;
+  const myScore = players.find((p) => p.isMe)?.score;
   const remaining = Math.max(0, (new Date(room.endsAt).getTime() - (now + skew)) / 1000);
   const open = room.status === 'open' && remaining > 0;
 
@@ -231,8 +258,14 @@ export default function Room({ code }) {
             <Game
               gameId={myGameId}
               inRoom
-              // Standings catch up on the next check; refresh at once only when my game ends.
-              onChange={(state) => state.status === 'finished' && refresh()}
+              roomScore={myScore}
+              // Standings catch up on the next check; refresh at once when my game ends (and once
+              // more a moment later, for the points other players' finishing may still add).
+              onChange={(state) => {
+                if (state.status !== 'finished') return;
+                refresh();
+                setTimeout(() => refreshRef.current?.(), 2500);
+              }}
             />
           ) : room.mode === 'opponent' && open ? (
             <OpponentLobby code={code} view={view} refresh={refresh} now={now} skew={skew} />

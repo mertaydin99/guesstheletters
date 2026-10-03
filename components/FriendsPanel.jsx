@@ -25,8 +25,19 @@ export default function FriendsPanel() {
 
   useEffect(() => {
     load();
-    const timer = setInterval(() => document.visibilityState === 'visible' && load(), 30 * 1000);
-    return () => clearInterval(timer);
+    const timer = setInterval(() => document.visibilityState === 'visible' && load(), 15 * 1000);
+    // a new request just came in (InviteWatcher): show it in the list at once
+    let pending = null;
+    const onFriends = (e) => {
+      const n = e.detail?.pending ?? 0;
+      if (pending !== null && n !== pending) load();
+      pending = n;
+    };
+    window.addEventListener('kelime:friends', onFriends);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('kelime:friends', onFriends);
+    };
   }, [load]);
 
   async function act(action, username, doneText) {

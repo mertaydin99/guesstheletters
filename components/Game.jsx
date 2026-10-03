@@ -26,7 +26,7 @@ import { appAds } from '@/lib/app-bridge';
  * One player's challenge: board, keyboard and results.
  * Used on its own (/game/[id]) and inside a multiplayer room (inRoom).
  */
-export default function Game({ gameId, inRoom = false, onChange }) {
+export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
   const { lang: uiLang, t } = useLang();
   const [game, setGame] = useState(null);
   const [loadError, setLoadError] = useState(null);
@@ -67,6 +67,15 @@ export default function Game({ gameId, inRoom = false, onChange }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  // In a room, points can still change after my game ends (Bir kelime bir işlem is scored for the
+  // whole room at the end, Kasırga overtime, Rakibine sor author points). When the standings show a
+  // different total for me, read my game again so the end screen shows the same points.
+  const finished = game?.status === 'finished';
+  const myScore = game?.score;
+  useEffect(() => {
+    if (inRoom && finished && roomScore != null && roomScore !== myScore) load();
+  }, [inRoom, finished, roomScore, myScore, load]);
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
