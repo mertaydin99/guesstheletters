@@ -31,3 +31,10 @@ test('TDK: a word spelled as in the language it came from is foreign (spam, chat
   assert.ok(!isForeignSpelling([{ lisan: 'Fransızca garage' }], 'garaj'));
   assert.ok(!isForeignSpelling([{ lisan: 'Arapça ḳalem' }], 'kalem'));
 });
+
+test('secret words per length: fewer for 4, 7 and 8 letters; English keeps a longer tail', async () => {
+  const { secretWordsFor } = await import('../lib/word-counts.js');
+  assert.deepEqual([4, 5, 6, 7, 8].map((n) => secretWordsFor(n)), [1000, 1500, 1500, 1250, 1000]);
+  assert.equal(secretWordsFor(4, undefined, 'en'), 1400);
+  assert.equal(secretWordsFor(5, '1800'), 1800);
+});

@@ -25,7 +25,8 @@
 //
 // Options:
 //   --lang=de|fr|es|it|en      which language (required)
-//   --per-length=2000          classic secret words per length (4 letters: --four-per-length=1000)
+//   --per-length=N             classic secret words per length (default: lib/word-counts.js,
+//                              4: 1000, 5–6: 1500, 7: 1250, 8: 1000; 4 letters: --four-per-length)
 //   --meaning-per-length=2000  meaning-mode words per length
 //   --max-rank=60000           only words among the N most frequent (smaller = more common)
 //   --idioms=1500 --proverbs=700   (English: --idioms=2000 and at least --min-idioms=1000)
@@ -43,6 +44,7 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { normalizeFor } from '../lib/lang.js';
 import { createCollector, parseFrequency, pickMeanings, pickPhrases, pickPhrasesAtLeast, pickWords, validWords } from '../lib/wiktextract.js';
+import { secretWordsFor } from '../lib/word-counts.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cacheDir = path.join(root, 'data', '.cache');
@@ -176,8 +178,13 @@ async function main() {
   }
 
   const perLength = num('per-length', 2000);
-  const answers = pickWords(collector, freqRank, { lengths: CLASSIC_LENGTHS, perLength, maxRank, blocklist });
-  answers[4] = pickWords(collector, freqRank, { lengths: [4], perLength: num('four-per-length', 1000), maxRank, blocklist })[4];
+  // Per length: SECRET_WORDS_PER_LENGTH (lib/word-counts.js) — 4: 1000, 5–6: 1500, 7: 1250, 8: 1000.
+  const answers = Object.fromEntries(
+    CLASSIC_LENGTHS.map((n) => [
+      n,
+      pickWords(collector, freqRank, { lengths: [n], perLength: n === 4 ? secretWordsFor(4, args['four-per-length']) : secretWordsFor(n, args['per-length']), maxRank, blocklist })[n],
+    ]),
+  );
   const meaning = pickMeanings(collector, freqRank, {
     lengths: CLASSIC_LENGTHS,
     perLength: num('meaning-per-length', 2000),

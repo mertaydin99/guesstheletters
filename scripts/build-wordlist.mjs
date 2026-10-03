@@ -17,8 +17,9 @@
 // at least one meaning TDK doesn't mark as archaic (eskimiş), dialect (halk ağzında) or slang.
 //
 // Options:
-//   --per-length=2000          classic secret words per length (default 2000)
-//   --four-per-length=1000     4-letter classic secret words (default 1000, the most frequent)
+//   --per-length=N             classic secret words per length (default: lib/word-counts.js,
+//                              4: 1000, 5–6: 1500, 7: 1250, 8: 1000)
+//   --four-per-length=N        4-letter classic secret words (default 1000, the most frequent)
 //   --meaning-per-length=2000  meaning-mode words per length at most, 4–8 letters (default 2000)
 //   --meaning-total=2000       meaning-mode words in all, the most frequent over every length (default 2000)
 //   --seeds=2000               Kelime türet 10-letter board words (default 2000)
@@ -48,6 +49,7 @@ import {
 import { isCommonEntry, isDerivedWord, isForeignSpelling, pickClue } from '../lib/meaning.js';
 import { buildPhraseLists } from '../lib/phrases.js';
 import { looksForeignWord } from '../lib/foreign-words.js';
+import { secretWordsFor } from '../lib/word-counts.js';
 import { MEANING_WORDS_PER_LANGUAGE, mostCommonOverall } from '../lib/clue-quality.js';
 import { LENGTHS, letterCount } from '../lib/turkish.js';
 
@@ -182,8 +184,13 @@ async function main() {
   // 4. Classic mode: common 4-8-letter words.
   // Secret words are 4-8 letters; 3, 9 and 10-letter words are only accepted guesses (Kelime türet).
   const classicValid = Object.fromEntries(LENGTHS.map((n) => [n, valid[n]]));
-  const answers = pickAnswers(classicValid, freqRank, perLength, blocklist, isCommon);
-  if (classicValid[4]) answers[4] = pickAnswers({ 4: classicValid[4] }, freqRank, fourPerLength, blocklist, isCommon)[4];
+  // Per length: SECRET_WORDS_PER_LENGTH (lib/word-counts.js) — 4: 1000, 5–6: 1500, 7: 1250, 8: 1000.
+  const answers = Object.fromEntries(
+    LENGTHS.filter((n) => classicValid[n]).map((n) => [
+      n,
+      pickAnswers({ [n]: classicValid[n] }, freqRank, n === 4 ? secretWordsFor(4, args['four-per-length']) : secretWordsFor(n, args['per-length']), blocklist, isCommon)[n],
+    ]),
+  );
   for (const w of extra) {
     const n = letterCount(w);
     if (valid[n]?.has(w) && !answers[n].includes(w)) answers[n].push(w);
