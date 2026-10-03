@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { NEW_GAME_HREF } from '@/lib/last-step';
 import { api, formatSeconds, gameLabel } from '@/lib/client';
@@ -23,6 +23,14 @@ export default function GridGame({ game, inRoom, applyState, load, remaining, t,
   const [shake, setShake] = useState(false);
   const [lastPath, setLastPath] = useState([]);
   const [toast, flash] = useToast();
+  // In a room on a phone: scroll the room's header away once, so the whole grid and the keyboard fit.
+  const rootRef = useRef(null);
+  useEffect(() => {
+    if (!inRoom || !playing || window.innerWidth > 560) return;
+    rootRef.current?.scrollIntoView({ block: 'start' });
+    // once, when the game opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inRoom]);
 
   const submit = useCallback(
     async (word) => {
@@ -69,7 +77,7 @@ export default function GridGame({ game, inRoom, applyState, load, remaining, t,
   }
 
   return (
-    <div className="game grid-game">
+    <div className="game grid-game" ref={rootRef}>
       <div className="game-head">
         <span className="pill">
           {game.lang !== uiLang ? `${String(game.lang).toUpperCase()} · ` : ''}

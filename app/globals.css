@@ -717,7 +717,13 @@ button.chip:disabled { opacity: 1; cursor: default; }
   /* Kelime Avı: the grid takes the full width of the phone, so the letters are big enough to read
      (the keyboard stays at the bottom; on short screens the page scrolls a little). */
   .page:has(> .grid-game) { padding-left: 6px; padding-right: 6px; }
-  .wgrid { width: 100%; gap: 2px; padding: 3px; }
+  .wgrid {
+    width: min(100%, calc(100dvh - 426px - var(--kb-extra, 0px) - var(--kb-enter, 0px)));
+    gap: 2px; padding: 3px; align-self: center;
+  }
+  /* in a room the header is scrolled away (GridGame), so the grid has the site's header height more */
+  .room .grid-game { scroll-margin-top: calc(var(--topbar-h, 60px) + 6px); } /* below the site's sticky header */
+  .room .grid-game .wgrid { width: min(100%, calc(100dvh - 400px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
   .wcell { border-radius: 4px; font-size: clamp(1.05rem, 5.6vw, 1.5rem); }
   .ltiles.wc-letters { grid-template-columns: repeat(5, 1fr); }
   .wc-target strong { font-size: 2.2rem; }
@@ -1130,6 +1136,8 @@ body:has(.game) .backbar { position: static; }
 
 /* Kelime Avı on shorter phones: a slightly lower keyboard, so the full-width grid still fits. */
 @media (max-width: 560px) and (max-height: 800px) {
+  .grid-game .wgrid { width: min(100%, calc(100dvh - 396px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
+  .room .grid-game .wgrid { width: min(100%, calc(100dvh - 370px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
   .grid-game .keyboard .key { height: 40px; }
   .grid-game .keyboard .krow.accents .key { height: 32px; }
   .grid-game .keyboard .krow .key.enter-bar { height: 34px; }

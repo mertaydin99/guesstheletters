@@ -30,8 +30,8 @@ export function ruleText(rule, t) {
 }
 
 /**
- * Kelime Kasırgası / Word Tornado: 8 rounds of 15 seconds, a new rule every round; type words that
- * follow it. In "Oyuncu bul", players tied on top play 10-second overtime rounds (game.phase
+ * Kelime Kasırgası / Word Tornado: 8 rounds of 20 seconds, a new rule every round; type words that
+ * follow it. In "Oyuncu bul", players tied on top play 20-second overtime rounds (game.phase
  * 'overtime'; 'wait' while the result of the 8 rounds is worked out). Rendered by Game for games
  * with mode 'tornado'.
  */
@@ -73,7 +73,7 @@ export default function TornadoGame({ game, inRoom, applyState, load, remaining,
   );
   const input = useWordInput({ lang: wordLang, enabled: playing && !busy, maxLength: game.maxLength ?? 10, submit });
 
-  // The next rule shows up on its own: reload when the round's 15 seconds are over.
+  // The next rule shows up on its own: reload when the round's 20 seconds are over.
   const roundEnd = inOvertime ? ot.roundEndsAt : game.roundEndsAt;
   const roundLeft = roundEnd ? Math.max(0, (new Date(roundEnd).getTime() - now) / 1000) : null;
   const roundSeconds = inOvertime ? ot.roundSeconds : game.roundSeconds;

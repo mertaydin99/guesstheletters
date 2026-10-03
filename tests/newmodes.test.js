@@ -85,9 +85,9 @@ test('tornado: random rules = a length (4-10) + 1-2 more parts, never contradict
   assert.equal(tornadoPoints(combo, 'ekmek'), 40 * 2); // length + 2 more parts: ×2
   assert.ok(ruleOk({ parts: [{ k: 'two', l: 'e' }] }, 'ekmek'));
   const t0 = new Date('2026-10-01T10:00:00Z');
-  assert.equal(roundAt(t0, t0.getTime() + 14_900), 0);
-  assert.equal(roundAt(t0, t0.getTime() + 15_000), 1);
-  assert.equal(roundAt(t0, t0.getTime() + 125_000), 8);
+  assert.equal(roundAt(t0, t0.getTime() + 19_900), 0);
+  assert.equal(roundAt(t0, t0.getTime() + 20_000), 1);
+  assert.equal(roundAt(t0, t0.getTime() + 165_000), 8);
 });
 
 test('tornado overtime: the first round one answers and another misses decides it', () => {
@@ -100,8 +100,8 @@ test('tornado overtime: the first round one answers and another misses decides i
   assert.deepEqual(settleOvertimeRound([1, 2, 3], [1, 3]), { remaining: [1, 3], out: [2], winner: null });
   const t0 = new Date('2026-10-01T10:02:03Z');
   assert.equal(otRoundAt(t0, t0.getTime() - 500), -1);
-  assert.equal(otRoundAt(t0, t0.getTime() + 9_999), 0);
-  assert.equal(otRoundAt(t0, t0.getTime() + 10_000), 1);
+  assert.equal(otRoundAt(t0, t0.getTime() + 19_999), 0);
+  assert.equal(otRoundAt(t0, t0.getTime() + 20_000), 1);
 });
 
 test('bir kelime bir işlem: letters, joker, steps, target, scoring', () => {
