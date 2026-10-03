@@ -47,6 +47,7 @@ import {
 } from '../lib/wordlist.js';
 import { isCommonEntry, isDerivedWord, isForeignSpelling, pickClue } from '../lib/meaning.js';
 import { buildPhraseLists } from '../lib/phrases.js';
+import { looksForeignWord } from '../lib/foreign-words.js';
 import { MEANING_WORDS_PER_LANGUAGE, mostCommonOverall } from '../lib/clue-quality.js';
 import { LENGTHS, letterCount } from '../lib/turkish.js';
 
@@ -174,7 +175,9 @@ async function main() {
   // 3. Blocklist (offensive or unwanted words) and allowlist (extra secret words).
   const blocklist = await readOptional(path.join(dataDir, 'blocklist.txt'));
   const extra = await readOptional(path.join(dataDir, 'extra-answers.txt'));
-  const isCommon = (w) => isCommonEntry(byWord.get(w));
+  // Secret words and Kelime türet boards: common, and not a foreign word written as in its language
+  // (TDK marks "chat" as English chat; ch / ck / q / w / x never occur in Turkish words).
+  const isCommon = (w) => isCommonEntry(byWord.get(w)) && !isForeignSpelling(byWord.get(w), w) && !looksForeignWord(w, 'tr');
 
   // 4. Classic mode: common 4-8-letter words.
   // Secret words are 4-8 letters; 3, 9 and 10-letter words are only accepted guesses (Kelime türet).

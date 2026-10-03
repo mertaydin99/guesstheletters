@@ -51,6 +51,7 @@ export default function Leaderboard({ initialMode = 'classic', initialLang = nul
 
   const langName = wordLangName(uiLang, wordLang);
 
+  const showCorrect = !['letters', 'grid', 'tornado', 'wordcalc'].includes(mode);
   return (
     <div className="leaderboard">
       <h1>{t('leaderboard')}</h1>
@@ -100,6 +101,8 @@ export default function Leaderboard({ initialMode = 'classic', initialLang = nul
         {t(mode === 'classic' ? 'lbClassicNote' : 'lbModeNote')}
       </p>
 
+      {/* Kelime türet, Kelime avı, Kasırga, Bir kelime bir işlem: every word typed counts, so "correct"
+          would always be N/N; their boards show games and points only. */}
       {error && <p className="alert">{error}</p>}
       {!data && !error && <p className="muted center">{t('loading')}</p>}
       {data && data.rows.length === 0 && <p className="muted center">{t('lbEmpty')}</p>}
@@ -110,7 +113,7 @@ export default function Leaderboard({ initialMode = 'classic', initialLang = nul
               <th>#</th>
               <th>{t('colPlayer')}</th>
               <th>{t('colGames')}</th>
-              <th>{t(mode === 'liar' ? 'colWins' : ['letters', 'grid', 'tornado'].includes(mode) ? 'colWords' : 'colCorrect')}</th>
+              {showCorrect && <th>{t(mode === 'liar' ? 'colWins' : 'colCorrect')}</th>}
               <th>{t('colPoints')}</th>
             </tr>
           </thead>
@@ -122,7 +125,7 @@ export default function Leaderboard({ initialMode = 'classic', initialLang = nul
                   <PlayerName username={r.username} isMe={r.isMe} />
                 </td>
                 <td>{r.games}</td>
-                <td>{mode === 'letters' ? r.wordsCorrect : `${r.wordsCorrect}/${r.wordsTotal}`}</td>
+                {showCorrect && <td>{`${r.wordsCorrect}/${r.wordsTotal}`}</td>}
                 <td>
                   <strong>{r.score}</strong>
                 </td>

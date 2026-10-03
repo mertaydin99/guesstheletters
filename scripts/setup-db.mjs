@@ -15,11 +15,15 @@ import { connectionOptions } from '../lib/db-config.js';
 import { LENGTHS, isTurkishLetters, letterCount, normalizeWord } from '../lib/turkish.js';
 import { isLettersFor, normalizeFor } from '../lib/lang.js';
 import { hasProfanity, isOffensiveWord } from '../lib/profanity.js';
+import { looksForeignWord } from '../lib/foreign-words.js';
+import { isFunctionWord } from '../lib/function-words.js';
 import { removeUser } from '../lib/account.js';
 import { MEANING_WORDS_PER_LANGUAGE, isFitClue } from '../lib/clue-quality.js';
 
 /** Secret words, clues, boards and hidden idiom words never include swear words (lib/profanity.js). */
-const polite = (lang) => (w) => !isOffensiveWord(w, lang);
+// Secret words: never offensive, never a foreign word written as in its language ("chat" in Turkish),
+// never a grammar word (what, they, from) or, in English, a past form (went, took).
+const polite = (lang) => (w) => !isOffensiveWord(w, lang) && !looksForeignWord(w, lang) && !isFunctionWord(w, lang);
 
 const WIKT_LANGS = { de: 'German', fr: 'French', es: 'Spanish', it: 'Italian' };
 

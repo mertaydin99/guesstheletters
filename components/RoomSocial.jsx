@@ -12,7 +12,7 @@ import { useLang } from './LangProvider';
  */
 export function FriendInvitePanel({ code }) {
   const { t } = useLang();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [friends, setFriends] = useState(null);
   const [sent, setSent] = useState({}); // username → true
   const [note, setNote] = useState(null);
