@@ -12,4 +12,6 @@
     <string name="channel_match_alert">Eşleşme bulundu</string>
     <string name="match_wait_title">Oyuncu aranıyor…</string>
     <string name="match_stop_title">Eşleşme araması durdu</string>
+    <string name="billing_pending">Ödeme bekleniyor: tamamlanınca reklamlar kalkar.</string>
+    <string name="billing_unavailable">Google Play satın alma şu an kullanılamıyor. Daha sonra tekrar dene.</string>
 </resources>

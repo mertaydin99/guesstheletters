@@ -7,6 +7,7 @@ import DeleteAccount from '@/components/DeleteAccount';
 import ChangePassword from '@/components/ChangePassword';
 import BlockedList from '@/components/BlockedList';
 import ReminderSettings from '@/components/ReminderSettings';
+import { RemoveAdsCard } from '@/components/AppAds';
 
 export async function generateMetadata() {
   const lang = await getLang();
@@ -43,6 +44,7 @@ export default async function AccountPage() {
           <strong>{t(lang, 'emailLabel')}</strong> {account.email}
         </p>
       </div>
+      <RemoveAdsCard />
       <ChangePassword />
       <ReminderSettings />
       <BlockedList />

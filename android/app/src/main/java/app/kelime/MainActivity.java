@@ -31,6 +31,8 @@ import android.window.OnBackInvokedDispatcher;
  * share sheet, and a daily reminder can be turned on (Reminders: made on the phone itself, no server
  * or Google service). A tapped notification may carry a page to open (the "url" extra), and an
  * invite link tapped in another app (https://…/room/CODE, an Android App Link) opens that room.
+ * Ads: rewarded ads the player asks for, and a full-screen ad every 3rd game unless they bought
+ * "Reklamları kaldır" (Ads, Billing).
  */
 public class MainActivity extends Activity {
 
@@ -48,6 +50,8 @@ public class MainActivity extends Activity {
     private long startedAt;
     private boolean onScreen;
     private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private Ads ads;
+    private Billing billing;
     private final Runnable stopWaiting = () -> {
         if (!MatchWait.waiting(this)) MatchWait.stop(this);
     };
@@ -127,6 +131,12 @@ public class MainActivity extends Activity {
         } else if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
             webView.loadUrl(siteUrl + "/");
         }
+
+        // Ads (rewarded on request, full-screen every 3rd game) and "Reklamları kaldır".
+        billing = new Billing(this);
+        billing.start();
+        ads = new Ads(this);
+        ads.start();
 
         // Keep the daily reminder's alarm set (Android drops alarms when the app is force-stopped).
         Reminders.schedule(this);
@@ -259,6 +269,27 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ── Ads ───────────────────────────────────────────────────────────────────────────────
+
+    Ads ads() {
+        return ads;
+    }
+
+    Billing billing() {
+        return billing;
+    }
+
+    void adFreeChanged() {
+        if (ads != null) ads.adFreeChanged();
+    }
+
+    /** Run a bit of script on the page (main thread). */
+    void runJs(String script) {
+        runOnUiThread(() -> {
+            if (webView != null) webView.evaluateJavascript(script, null);
+        });
+    }
+
     // ── "Oyuncu bul" lobby in the background (MatchWait) ──────────────────────────────────
 
     void matchWaiting(boolean waiting, String title, String text, String stopTitle, String stopText, String path) {
@@ -341,6 +372,7 @@ public class MainActivity extends Activity {
         webView.onResume();
         MatchWait.stop(this); // back on screen: the page checks in by itself
         Reminders.markPlayedToday(this); // no reminder needed today
+        if (billing != null) billing.restore(); // a purchase may have finished while away
         // Back from the phone's settings: the page may need to update its reminder switch.
         tellPage();
     }
@@ -364,6 +396,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
         MatchWait.stop(this);
+        if (billing != null) billing.destroy();
         webView.removeJavascriptInterface("KelimeApp");
         webView.destroy();
         super.onDestroy();

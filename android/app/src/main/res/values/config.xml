@@ -5,4 +5,12 @@
          The debug build uses src/debug/res/values/config.xml instead (your computer while testing). -->
     <string name="site_url" translatable="false">https://guessletters.com</string>
 
+    <!-- AdMob (ANDROID.md → "Reklamlar"). These are Google's TEST ids: they always show test ads.
+         Before the Play release, put in your own from apps.admob.com:
+           admob_app_id           App settings → App ID              (ca-app-pub-…~…)
+           admob_rewarded_id      Ad units → the rewarded unit       (ca-app-pub-…/…)
+           admob_interstitial_id  Ad units → the interstitial unit   (ca-app-pub-…/…) -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_rewarded_id" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+    <string name="admob_interstitial_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
 </resources>

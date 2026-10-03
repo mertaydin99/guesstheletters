@@ -46,6 +46,11 @@
             </intent-filter>
         </activity>
 
+        <!-- AdMob: the app id from res/values/config.xml (ANDROID.md → "Reklamlar"). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="@string/admob_app_id" />
+
         <service
             android:name=".MatchWait"
             android:exported="false"

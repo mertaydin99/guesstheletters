@@ -1113,3 +1113,14 @@ body:has(.game) .backbar { position: static; }
   .game .keyboard:has(.krow.accents + .krow.accents) .krow.accents .key { height: 29px; }
   .game .keyboard:has(.krow.accents + .krow.accents) .krow .key.enter-bar { height: 32px; }
 }
+
+/* Rewarded ads (Android app): next to "Harf al", and "+1 guess" above the keyboard */
+.ad-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 6px 12px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+  background: var(--card); border: 1.5px dashed var(--accent); color: var(--accent); white-space: nowrap;
+}
+.ad-button.ad-guess { width: 100%; margin-bottom: 8px; }
+.hint-bar:has(.ad-button) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
+@media (max-width: 380px) { .ad-button { padding: 6px 8px; font-size: 0.85rem; } }
+.remove-ads .primary { width: 100%; }

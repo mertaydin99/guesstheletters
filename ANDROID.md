@@ -11,7 +11,8 @@
     (name, icon, Android code, `site_url`).
 - **Testing against your computer:** the debug build (Run ▶ in Android Studio) opens the game running on your
   computer (`http://10.0.2.2:3000` in the emulator). The release build for Google Play always opens your domain.
-- **No ads and no purchases.** The app is free and has neither.
+- **Ads (app only, from 1.5.0):** a full-screen ad every 3rd game, optional rewarded ads (a free letter or one
+  more guess), and a one-time "Reklamları kaldır" purchase. The website has no ads. See *Ads and "Reklamları kaldır"* below.
 
 **Costs:**
 
@@ -131,21 +132,21 @@ No payments profile is needed, because the app sells nothing.
   > kelimede farklı bir uzunlukla oyna. Kelime anlamı, Deyim ve Atasözü modlarında anlamdan yola çıkarak gizli
   > kelimeyi bul, gerekirse harf al. Kelime türet modunda 10 harften 3 dakikada kelimeler türet. Arkadaşlarını davet
   > et ya da lobide çevrimiçi oyuncularla eşleş: Rakibine sor ve Yalancıyı bul modlarıyla birlikte oyna. Her mod için
-  > günlük, haftalık ve tüm zamanlar liderlik tabloları; Türkçe, İngilizce, Almanca, Fransızca, İspanyolca ve İtalyanca. Reklamsız ve ücretsiz.
+  > günlük, haftalık ve tüm zamanlar liderlik tabloları; Türkçe, İngilizce, Almanca, Fransızca, İspanyolca ve İtalyanca. Ücretsiz.
 - **Full description (EN):**
   > Find new words every day! Guess the secret 4 to 8-letter word, or play Mixed mode with a different length every
   > word. In Word meaning, Idiom and Proverb modes find the hidden word from its meaning, and buy a letter when you're
   > stuck. Build words from 10 letters in 3 minutes in Word builder. Invite friends or get matched with online
   > players, and play Ask your opponent and Find the liar together. Daily, weekly and all-time leaderboards for every
-  > mode, in Turkish, English, German, French, Spanish and Italian. Free, with no ads.
+  > mode, in Turkish, English, German, French, Spanish and Italian. Free to play.
 
 **Policy and programs → App content:**
 
 - **Privacy policy:** `https://your-domain.com/gizlilik`.
-- **Ads:** **No, my app does not contain ads**.
+- **Ads:** **Yes, my app contains ads** (from version 1.5.0).
 - **App access:** "All or some functionality is restricted", then give a test login.
   Create an account on the site, e.g. `playreview@…` with a password, and enter it here.
-- **Advertising ID:** **No**.
+- **Advertising ID:** **Yes** → purpose **Advertising or marketing** (the AdMob library adds the `AD_ID` permission).
 - **Notifications:** the app only shows its own daily reminder, made on the phone (no push service, no server).
   The Android 13+ permission is asked when the player turns the reminder on.
 - **Content rating:** fill in the questionnaire.
@@ -153,7 +154,7 @@ No payments profile is needed, because the app sells nothing.
   - "Users can interact", because of the Yalancıyı bul chat. The app has what Google asks for with user content:
     reporting of messages and players, blocking, community rules (`/kurallar`, accepted at sign-up) and a
     moderation page (`/yonetim`, set `ADMIN_USERNAMES` on the server). Mention these in the review notes.
-  - "Digital purchases": no.
+  - "Digital purchases": **yes** ("Reklamları kaldır").
 - **Target audience:** 13–15, 16–17, 18+ (not children).
 - **Data safety:**
 
@@ -163,6 +164,11 @@ No payments profile is needed, because the app sells nothing.
   | User IDs (username) | Yes | No | Account management, App functionality |
   | App activity: in-app actions (games, guesses, scores, last seen time) | Yes | No | App functionality |
   | Messages: other in-app messages (Yalancıyı bul chat) | Yes | No | App functionality |
+  | Device or other IDs (advertising ID) | Yes | Yes (Google AdMob) | Advertising or marketing, Fraud prevention |
+  | Approximate location (from IP, AdMob) | Yes | Yes (Google AdMob) | Advertising or marketing |
+  | App interactions with ads | Yes | Yes (Google AdMob) | Advertising or marketing, Analytics |
+  | Diagnostics (crash logs of the ads library) | Yes | Yes (Google AdMob) | Analytics |
+  | Financial info: purchase history ("Reklamları kaldır") | Yes | No | App functionality |
 
   - Encrypted in transit: **Yes**.
   - Users can request deletion: **Yes**.
@@ -226,8 +232,68 @@ search stopped. This uses Android's *short service* (`MatchWait.java`, permissio
 services for this version, the type is **short service**: it keeps a multiplayer lobby place while
 the player briefly leaves the app.
 
+## Ads and "Reklamları kaldır"
+
+**How it works**
+
+- **Rewarded ads** (the player chooses): in Kelime anlamı, Deyim and Atasözü a free letter with no point
+  penalty (never the last hidden letter); in Klasik and Karışık one more guess per word (shown when 2 tries are
+  left). Only in single-player games, no daily limit.
+- **Safe rewards:** Google tells the server the ad was watched (*server-side verification*,
+  `https://guessletters.com/api/ads/ssv`). Only then the server gives the reward.
+- **Full-screen ad** every 3rd finished game, when the player leaves the game page. After it, a pop-up offers
+  "Reklamları kaldır".
+- **"Reklamları kaldır"** (product id `remove_ads`): a one-time purchase that removes the full-screen ads
+  only. It belongs to the Google Play account, so it comes back on a new phone or after reinstalling.
+- **Consent:** Google's consent message is shown first in the EU/UK. "Reklam gizlilik ayarları" on the Hesap
+  page lets the player change it.
+- **Code:** `Ads.java`, `Billing.java`; the ids are in `res/values/config.xml`.
+
+**1. AdMob** (apps.admob.com, sign in with the Google account you want paid to)
+
+1. **Apps → Add app** → Android → "Is it listed on Google Play?" → Yes → find GuessLetters.
+2. **Ad units → Add ad unit → Rewarded**:
+   - Name: `Ödüllü`.
+   - Reward settings: amount 1, item `reward`.
+   - **Server-side verification** → callback URL `https://guessletters.com/api/ads/ssv` → **Verify URL** (must
+     show success) → Save.
+3. **Ad units → Add ad unit → Interstitial**, name `Tam ekran`.
+4. **Privacy & messaging → GDPR → Create message** → choose the app, your privacy policy URL
+   `https://guessletters.com/gizlilik`, languages (at least Turkish and English) → Publish.
+5. Put your ids into `android/app/src/main/res/values/config.xml`:
+   - `admob_app_id` (App settings, with `~`)
+   - `admob_rewarded_id` and `admob_interstitial_id` (with `/`)
+
+   Until then the app shows Google's **test ads**, which is right for testing. Never tap your own real ads; use
+   **Settings → Test devices** in AdMob to add your phone.
+6. **app-ads.txt:** AdMob → Apps → your app → *app-ads.txt* shows one line like
+   `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`. Put it in the server's `.env`:
+   `ADMOB_APP_ADS_TXT=google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
+   then `pm2 reload guessletters`, and check `https://guessletters.com/app-ads.txt`. The Play Console "Website"
+   field of your store listing must be `https://guessletters.com`.
+
+**2. Play Console**
+
+1. **Settings → Payments profile:** set it up (needed to sell anything).
+2. Upload version 1.5.0 (internal test is enough for this step). Then **Monetize with Play → Products →
+   One-time products → Create**:
+   - Product ID `remove_ads` (exactly)
+   - Name "Reklamları kaldır", description
+   - Price **120 TRY**; let Google convert it for other countries.
+   - **Activate** it.
+3. **Settings → License testing:** add your Gmail. Your test purchases are free and are refunded by themselves.
+4. **App content:** update Ads, Advertising ID, Data safety, and "Digital purchases" in the content rating (see section 7).
+
+**3. Server:** nothing more than the usual update. `ADS_REQUIRE_VERIFICATION` stays `true`. Set it to `false`
+only for a quick test without the AdMob callback.
+
 ## Troubleshooting
 
+- **"Şu anda reklam yok" all the time:** a new AdMob account or app can take a few hours to show real ads;
+  test ids always work. A free letter that never arrives means the SSV callback URL isn't saved in the rewarded
+  ad unit (the server waits for Google's confirmation).
+- **"Reklamları kaldır" button shows no price:** the `remove_ads` product isn't active yet, or this build wasn't
+  installed from Google Play (test track / internal app sharing).
 - **Gradle sync fails:** use the latest Android Studio and accept its upgrade suggestions. If it still fails, send me the red error text.
 - **No "Oyuncu bul" or online count in the app:** pull down to reload or restart the app; make sure the website is deployed with this version.
 - **Logged out after closing the app:** make sure `site_url` is your exact address (https in the release app). Cookies are kept between sessions.

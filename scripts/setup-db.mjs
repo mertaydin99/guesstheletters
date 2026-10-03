@@ -74,6 +74,8 @@ const MIGRATIONS = [
   ['liar_state', 'imposter2_id', 'ALTER TABLE liar_state ADD COLUMN imposter2_id INT UNSIGNED NULL AFTER imposter_id'],
   ['phrases', 'lang', "ALTER TABLE phrases ADD COLUMN lang VARCHAR(2) NOT NULL DEFAULT 'tr' AFTER kind"],
   ['rooms', 'rematch_code', 'ALTER TABLE rooms ADD COLUMN rematch_code CHAR(6) NULL AFTER round_id'],
+  ['game_words', 'free_revealed', 'ALTER TABLE game_words ADD COLUMN free_revealed TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER revealed'],
+  ['game_words', 'extra_guesses', 'ALTER TABLE game_words ADD COLUMN extra_guesses TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER free_revealed'],
 ];
 
 /**

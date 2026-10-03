@@ -62,4 +62,52 @@ final class AppBridge {
     public void matchFound(String title, String text, String path) {
         activity.runOnUiThread(() -> activity.matchFound(title, text, path));
     }
+
+    // ── Ads (Ads, Billing) ────────────────────────────────────────────────────────────────
+
+    /** A rewarded ad for the server's token; the answer comes back through window.__kelimeAd. */
+    @JavascriptInterface
+    public void showRewarded(String token) {
+        activity.runOnUiThread(() -> activity.ads().showRewarded(token));
+    }
+
+    /** A game ended (counts towards the full-screen ad every 3rd game). */
+    @JavascriptInterface
+    public void gameFinished(String gameId) {
+        activity.runOnUiThread(() -> activity.ads().gameFinished(gameId));
+    }
+
+    /** The player left a game page: a moment where a full-screen ad may be shown. */
+    @JavascriptInterface
+    public void breakPoint() {
+        activity.runOnUiThread(() -> activity.ads().breakPoint());
+    }
+
+    /** "Reklamları kaldır" bought (with this Google Play account). */
+    @JavascriptInterface
+    public boolean adFree() {
+        return Billing.adFree(activity);
+    }
+
+    /** Its price from Google Play ("" until known). */
+    @JavascriptInterface
+    public String removeAdsPrice() {
+        return activity.billing().price();
+    }
+
+    @JavascriptInterface
+    public void buyRemoveAds() {
+        activity.runOnUiThread(() -> activity.billing().buy());
+    }
+
+    /** Where the consent message is required (EU/UK …), the player must be able to change it. */
+    @JavascriptInterface
+    public boolean adPrivacyRequired() {
+        return activity.ads().privacyOptionsRequired();
+    }
+
+    @JavascriptInterface
+    public void adPrivacyOptions() {
+        activity.runOnUiThread(() -> activity.ads().showPrivacyOptions());
+    }
 }

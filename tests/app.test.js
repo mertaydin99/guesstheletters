@@ -36,3 +36,23 @@ test('appMatch: only in an app version that has it; passes the texts on', async 
     ['waiting', false, '', '', '', '', ''],
   ]);
 });
+
+test('appAds: only in an app version with ads; rewarded resolves from the app callback', async () => {
+  const { appAds } = await import('../lib/app-bridge.js');
+  assert.equal(appAds({}), null);
+  assert.equal(appAds({ KelimeApp: { share() {} } }), null);
+  const win = {};
+  win.KelimeApp = {
+    share() {},
+    showRewarded: (token) => setTimeout(() => win.__kelimeAd(token, 'earned'), 5),
+    gameFinished: () => {},
+    breakPoint: () => {},
+    adFree: () => true,
+    removeAdsPrice: () => '₺120,00',
+    buyRemoveAds: () => {},
+  };
+  const ads = appAds(win);
+  assert.equal(await ads.rewarded('t1'), 'earned');
+  assert.equal(ads.adFree(), true);
+  assert.equal(ads.price(), '₺120,00');
+});

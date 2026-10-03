@@ -20,6 +20,7 @@ import Tutorial, { HelpButton, useTutorial } from './Tutorial';
 import { tutorialModeOf } from '@/lib/tutorials';
 import ShareResult from './ShareResult';
 import { WordFeedback } from './Feedback';
+import { appAds } from '@/lib/app-bridge';
 
 /**
  * One player's challenge: board, keyboard and results.
@@ -41,6 +42,9 @@ export default function Game({ gameId, inRoom = false, onChange }) {
   const [tutOpen, showTut, hideTut] = useTutorial(tutMode, !inRoom && !OWN_SCREEN.includes(game?.mode));
   const toastTimer = useRef(null);
   const onChangeRef = useRef(onChange);
+  // Android app with ads (1.5.0+): rewarded ads for a free letter or one more guess.
+  const [ads, setAds] = useState(null);
+  useEffect(() => setAds(appAds()), []);
 
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -145,6 +149,46 @@ export default function Game({ gameId, inRoom = false, onChange }) {
       setBusy(false);
     }
   }, [canType, activeWord, game, gameId, applyState, flash, load]);
+
+  // Rewarded ad: a free letter ('hint', no point penalty) or one more guess ('guess'). The reward
+  // is given once Google has confirmed the ad was watched (lib/ads.js), so it may take a moment.
+  const watchAd = useCallback(
+    async (kind) => {
+      if (!ads || !canType) return;
+      setBusy(true);
+      try {
+        const { token } = await api(`/api/games/${gameId}/ad`, { method: 'POST', body: { action: 'start', kind } });
+        const result = await ads.rewarded(token);
+        if (result !== 'earned') {
+          if (result !== 'closed') flash(t('adUnavailable'));
+          return;
+        }
+        flash(t('adChecking'), 15000);
+        for (let i = 0; i < 20; i++) {
+          const out = await api(`/api/games/${gameId}/ad`, { method: 'POST', body: { action: 'claim', token } });
+          if (out.pending) {
+            await new Promise((r) => setTimeout(r, 1500));
+            continue;
+          }
+          if (out.state) applyState(out.state);
+          flash(out.given ? t(kind === 'hint' ? 'adHintGiven' : 'adGuessGiven') : t('adNoReward'));
+          return;
+        }
+        flash(t('adNoReward'));
+      } catch (err) {
+        flash(err.message);
+        if (err.status === 409) load();
+      } finally {
+        setBusy(false);
+      }
+    },
+    [ads, canType, gameId, applyState, flash, load, t],
+  );
+
+  // A finished game counts toward the app's "full-screen ad every 3rd game" (shown at the next break).
+  useEffect(() => {
+    if (ads && game?.status === 'finished') ads.gameFinished(game.id);
+  }, [ads, game?.status, game?.id]);
 
   const nextWord = useCallback(() => {
     clearTimeout(toastTimer.current);
@@ -340,6 +384,11 @@ export default function Game({ gameId, inRoom = false, onChange }) {
                 <span className="long">{t('triesHint', { n: triesLeft })}</span>
                 <span className="short">{t('triesShort', { n: triesLeft })}</span>
               </p>
+              {ads && activeWord?.canAdHint && (
+                <button type="button" className="ad-button" onClick={() => watchAd('hint')} title={t('adHintTitle')}>
+                  <span aria-hidden="true">🎬</span> {t('adHintShort')}
+                </button>
+              )}
               <button
                 type="button"
                 className="hint-button"
@@ -356,6 +405,11 @@ export default function Game({ gameId, inRoom = false, onChange }) {
                 )}
               </button>
             </div>
+          )}
+          {!isMeaning && canType && ads && activeWord?.canAdGuess && triesLeft <= 2 && (
+            <button type="button" className="ad-button ad-guess" onClick={() => watchAd('guess')}>
+              <span aria-hidden="true">🎬</span> {t('adGuess')}
+            </button>
           )}
           <Keyboard
             statuses={statuses}

@@ -13,4 +13,6 @@
     <string name="channel_match_alert">Match found</string>
     <string name="match_wait_title">Searching for players…</string>
     <string name="match_stop_title">Match search stopped</string>
+    <string name="billing_pending">Payment pending: ads are removed once it’s complete.</string>
+    <string name="billing_unavailable">Google Play purchase isn’t available right now. Try again later.</string>
 </resources>

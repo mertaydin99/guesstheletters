@@ -9,6 +9,7 @@ import AppBack, { BackButton } from '@/components/AppBack';
 import OnlineCount from '@/components/OnlineCount';
 import InviteWatcher from '@/components/InviteWatcher';
 import FriendsNav from '@/components/FriendsNav';
+import AppAds from '@/components/AppAds';
 import { LangProvider, LanguageSwitch } from '@/components/LangProvider';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
@@ -94,6 +95,7 @@ export default async function RootLayout({ children }) {
             )}
           </footer>
           {user && <InviteWatcher />}
+          {user && <AppAds />}
         </LangProvider>
         <ServiceWorker />
       </body>

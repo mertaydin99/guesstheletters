@@ -8,3 +8,7 @@
 -keep class app.kelime.ReminderReceiver { *; }
 -keep class app.kelime.KelimeApplication { *; }
 -keep class app.kelime.MatchWait { *; }
+
+# Ads and Google Play purchases (the libraries bring their own rules; these keep our classes readable in crash reports).
+-keep class app.kelime.Ads { *; }
+-keep class app.kelime.Billing { *; }

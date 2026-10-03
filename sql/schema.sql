@@ -151,6 +151,8 @@ CREATE TABLE IF NOT EXISTS game_words (
   author_id    INT UNSIGNED NULL, -- Rakibine sor modu: the player who submitted this word
   phrase_id    INT UNSIGNED NULL, -- Deyim / Atasözü modes: the phrase (word_id = its hidden word)
   revealed     VARCHAR(40) NULL,  -- "Harf al": letter positions shown so far, e.g. "0,3"
+  free_revealed TINYINT UNSIGNED NOT NULL DEFAULT 0, -- of those, given for a watched ad (no point penalty)
+  extra_guesses TINYINT UNSIGNED NOT NULL DEFAULT 0, -- one more guess for a watched ad (Android app)
   PRIMARY KEY (game_id, position),
   KEY idx_game_words_word (word_id),
   CONSTRAINT fk_game_words_game FOREIGN KEY (game_id) REFERENCES games(id),
@@ -424,4 +426,21 @@ CREATE TABLE IF NOT EXISTS daily_stats (
   name  VARCHAR(32) NOT NULL,
   value INT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY (day, name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Rewarded ads (Android app): a player asks to watch an ad for a free letter or one more guess; the
+-- reward is given once Google confirms the ad was watched (server-side verification, lib/ads.js).
+-- Deleted after a day by the cleanup.
+CREATE TABLE IF NOT EXISTS ad_rewards (
+  token          CHAR(32) NOT NULL PRIMARY KEY,
+  user_id        INT UNSIGNED NOT NULL,
+  game_id        INT UNSIGNED NOT NULL,
+  position       TINYINT UNSIGNED NOT NULL,
+  kind           VARCHAR(8) NOT NULL,              -- 'hint' or 'guess'
+  status         VARCHAR(10) NOT NULL DEFAULT 'pending', -- pending → verified → used
+  transaction_id VARCHAR(80) NULL,
+  created_at     DATETIME NOT NULL,
+  verified_at    DATETIME NULL,
+  UNIQUE KEY uq_ad_rewards_tx (transaction_id),
+  KEY idx_ad_rewards_at (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

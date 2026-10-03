@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 // Privacy policy. Set CONTACT_EMAIL in the server's .env file so players can reach you.
 // Update the date below when you change the text.
-const UPDATED = { tr: '28 Eylül 2026', en: '28 September 2026' };
+const UPDATED = { tr: '3 Ekim 2026', en: '3 October 2026' };
 
 export default async function PrivacyPage() {
   const lang = await getLang();
@@ -45,7 +45,7 @@ export default async function PrivacyPage() {
         </li>
         <li>
           <strong>Çerezler:</strong> giriş yaptığınızı hatırlamak için bir oturum çerezi ve seçtiğiniz dili
-          hatırlamak için bir dil çerezi kullanılır. Reklam veya takip çerezi kullanılmaz.
+          hatırlamak için bir dil çerezi kullanılır. Web sitesinde reklam veya takip çerezi kullanılmaz.
         </li>
       </ul>
 
@@ -59,8 +59,25 @@ export default async function PrivacyPage() {
         </li>
       </ul>
       <p>
-        E-posta adresinize doğrulama veya pazarlama e-postası gönderilmez. Verileriniz satılmaz, kiralanmaz ve reklam
-        amacıyla kullanılmaz.
+        E-posta adresinize doğrulama veya pazarlama e-postası gönderilmez. Hesap ve oyun verileriniz satılmaz,
+        kiralanmaz ve reklam amacıyla kullanılmaz.
+      </p>
+
+      <h2>Android uygulamasında reklamlar ve satın alma</h2>
+      <p>
+        Web sitesinde reklam yoktur. Android uygulaması Google AdMob ile reklam gösterir: her 3 oyunda bir tam ekran
+        reklam ve sizin seçtiğiniz ödüllü reklamlar (ücretsiz harf veya ek tahmin). AdMob, reklamları göstermek, ölçmek
+        ve kötüye kullanımı önlemek için cihazınızın reklam kimliğini, IP adresinizi (yaklaşık konum), cihaz bilgilerini
+        ve reklamlarla etkileşimlerinizi toplayabilir; bu veriler{' '}
+        <a href="https://policies.google.com/technologies/partner-sites">Google&apos;ın gizlilik politikasına</a> göre
+        işlenir. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre&apos;de uygulama önce izninizi sorar; seçiminizi{' '}
+        <Link href="/hesap">Hesap</Link> sayfasındaki &quot;Reklam gizlilik ayarları&quot;ndan değiştirebilirsiniz.
+        Reklam kimliğinizi telefonunuzun ayarlarından sıfırlayabilir veya silebilirsiniz.
+      </p>
+      <p>
+        Ödüllü bir reklamın sonuna kadar izlendiğini Google sunucumuza bildirir; bunun için reklamla birlikte yalnızca
+        rastgele bir kod gönderilir, kullanıcı adınız veya e-posta adresiniz gönderilmez. &quot;Reklamları kaldır&quot;
+        satın alması Google Play üzerinden yapılır ve Google Play hesabınıza bağlıdır; ödeme bilgilerinizi biz görmeyiz.
       </p>
 
       <h2>Hizmet sağlayıcılar</h2>
@@ -80,6 +97,10 @@ export default async function PrivacyPage() {
         <li>
           <strong>Vikisözlük (Wiktionary):</strong> Almanca, Fransızca, İspanyolca ve İtalyanca oyunlarda, kelime
           listemizde olmayan bir tahmin o dilin Vikisözlük sitesinde aranır. Yalnızca kelime gönderilir.
+        </li>
+        <li>
+          <strong>Google AdMob ve Google Play (yalnızca Android uygulaması):</strong> reklamlar ve &quot;Reklamları
+          kaldır&quot; satın alması için; ayrıntılar yukarıda.
         </li>
       </ul>
 
@@ -155,7 +176,7 @@ function PrivacyEn({ contact }) {
         </li>
         <li>
           <strong>Cookies:</strong> one session cookie to remember that you are logged in, and one cookie to remember
-          your language. No advertising or tracking cookies are used.
+          your language. The website uses no advertising or tracking cookies.
         </li>
       </ul>
 
@@ -169,7 +190,25 @@ function PrivacyEn({ contact }) {
         </li>
       </ul>
       <p>
-        No verification or marketing emails are sent. Your data is not sold, rented or used for advertising.
+        No verification or marketing emails are sent. Your account and game data is not sold, rented or used for
+        advertising.
+      </p>
+
+      <h2>Ads and purchases in the Android app</h2>
+      <p>
+        The website has no ads. The Android app shows ads through Google AdMob: a full-screen ad every 3rd game, and
+        rewarded ads you choose to watch (a free letter or an extra guess). To show and measure ads and prevent fraud,
+        AdMob may collect your device&apos;s advertising ID, IP address (approximate location), device information and
+        your interactions with ads, processed under{' '}
+        <a href="https://policies.google.com/technologies/partner-sites">Google&apos;s privacy policy</a>. In the
+        European Economic Area, the UK and Switzerland the app asks for your consent first; you can change your choice
+        under &quot;Ad privacy settings&quot; on the <Link href="/hesap">Account</Link> page. You can reset or delete
+        your advertising ID in your phone&apos;s settings.
+      </p>
+      <p>
+        When a rewarded ad is watched to the end, Google tells our server; only a random code is sent with the ad, not
+        your username or email address. The &quot;Remove ads&quot; purchase is made through Google Play and belongs to
+        your Google Play account; we never see your payment details.
       </p>
 
       <h2>Service providers</h2>
@@ -189,6 +228,10 @@ function PrivacyEn({ contact }) {
         <li>
           <strong>Wiktionary:</strong> in German, French, Spanish and Italian games, a guess that is not in our word
           list is looked up on that language&apos;s Wiktionary. Only the word is sent.
+        </li>
+        <li>
+          <strong>Google AdMob and Google Play (Android app only):</strong> for ads and the &quot;Remove ads&quot;
+          purchase; see above.
         </li>
       </ul>
 
