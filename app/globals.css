@@ -998,6 +998,10 @@ body:has(.game) .backbar { position: static; }
 .presence { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex-shrink: 0; display: inline-block; }
 .presence.on { background: var(--correct); box-shadow: 0 0 0 3px rgba(46, 125, 107, 0.18); }
 .friend-invite > .link-button { font-weight: 700; }
+/* Many friends: the list (online ones first) scrolls inside the panel, about five rows high, so the
+   room below stays in view */
+.friend-invite .friend-list { max-height: 15.5rem; overflow-y: auto; overscroll-behavior: contain; }
+.friend-invite .friend-search { width: 100%; margin: 8px 0 4px; }
 .invite-note { margin: 10px 0; padding: 12px 14px; border-left: 4px solid var(--accent); }
 .rematch { margin: 12px 0; }
 .rematch p { margin: 0 0 10px; }

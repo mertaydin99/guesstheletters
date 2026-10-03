@@ -15,6 +15,7 @@ export function FriendInvitePanel({ code }) {
   const [open, setOpen] = useState(true);
   const [friends, setFriends] = useState(null);
   const [sent, setSent] = useState({}); // username → true
+  const [search, setSearch] = useState('');
   const [note, setNote] = useState(null);
   const [error, setError] = useState(null);
 
@@ -52,6 +53,9 @@ export function FriendInvitePanel({ code }) {
     return () => clearInterval(timer);
   }, [open]);
 
+  const query = search.trim().toLocaleLowerCase('tr-TR');
+  const shown = (friends ?? []).filter((f) => !query || f.username.toLocaleLowerCase('tr-TR').includes(query));
+
   return (
     <section className="card friend-invite">
       <button type="button" className="link-button" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
@@ -67,8 +71,22 @@ export function FriendInvitePanel({ code }) {
             {t('inviteNoFriends')} <a href="/arkadaslar">{t('friends')}</a>
           </p>
         ) : (
+          <>
+          {/* many friends: a search box above the list */}
+          {friends.length > 5 && (
+            <input
+              type="search"
+              className="friend-search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t('friendSearch')}
+              aria-label={t('friendSearch')}
+              autoComplete="off"
+            />
+          )}
+          {shown.length === 0 && <p className="muted small">{t('friendSearchNone')}</p>}
           <ul className="friend-list">
-            {friends.map((f) => (
+            {shown.map((f) => (
               <li key={f.username}>
                 <span className="friend-name">
                   <span className={`presence ${f.online ? 'on' : ''}`} aria-hidden="true" />
@@ -80,6 +98,7 @@ export function FriendInvitePanel({ code }) {
               </li>
             ))}
           </ul>
+          </>
         ))}
     </section>
   );
