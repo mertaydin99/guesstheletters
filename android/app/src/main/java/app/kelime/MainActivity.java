@@ -69,6 +69,10 @@ public class MainActivity extends Activity {
         buildSplashCards();
         findViewById(R.id.retry).setOnClickListener(v -> retry());
 
+        // Light / dark: the phone's setting, then the player's saved choice (set again by the page).
+        phoneIsDark = phoneDark(getResources().getConfiguration());
+        applyLook(savedLook());
+
         siteUrl = getString(R.string.site_url).trim().replaceAll("/+$", "");
         Uri site = Uri.parse(siteUrl);
         siteHost = site.getHost();
@@ -267,6 +271,58 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException ignored) {
             // no app can share text
         }
+    }
+
+    // ── Look: light / dark (the website's "Görünüm" setting) ─────────────────────────────
+
+    private static final String PREFS_LOOK = "look";
+
+    /** "auto" follows the phone; "light" / "dark" are the player's choice (kept for the next start). */
+    void setTheme(String mode) {
+        String m = "light".equals(mode) || "dark".equals(mode) ? mode : "auto";
+        getSharedPreferences(PREFS_LOOK, MODE_PRIVATE).edit().putString("mode", m).apply();
+        applyLook(m);
+    }
+
+    private String savedLook() {
+        return getSharedPreferences(PREFS_LOOK, MODE_PRIVATE).getString("mode", "auto");
+    }
+
+    boolean isNightMode() {
+        String m = savedLook();
+        if ("dark".equals(m)) return true;
+        if ("light".equals(m)) return false;
+        return phoneIsDark;
+    }
+
+    /** The phone's own dark setting. */
+    private boolean phoneIsDark;
+
+    private static boolean phoneDark(android.content.res.Configuration c) {
+        return (c.uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    /** The phone switched dark mode while the app is open: follow it when the look is "auto". */
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        boolean dark = phoneDark(newConfig);
+        if (dark == phoneIsDark) return;
+        phoneIsDark = dark;
+        applyLook(savedLook());
+        runJs("window.__kelimeThemeChanged && window.__kelimeThemeChanged()");
+    }
+
+    private void applyLook(String mode) {
+        boolean dark = "dark".equals(mode) || (!"light".equals(mode) && phoneIsDark);
+        int bg = dark ? 0xFF1E1A16 : 0xFFF3EAD8;
+        getWindow().setStatusBarColor(bg);
+        getWindow().setNavigationBarColor(bg);
+        View decor = getWindow().getDecorView();
+        int flags = decor.getSystemUiVisibility();
+        int light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+        decor.setSystemUiVisibility(dark ? flags & ~light : flags | light);
+        if (splash != null) splash.setBackgroundColor(bg);
     }
 
     // ── Ads ───────────────────────────────────────────────────────────────────────────────

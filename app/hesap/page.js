@@ -8,6 +8,10 @@ import ChangePassword from '@/components/ChangePassword';
 import BlockedList from '@/components/BlockedList';
 import ReminderSettings from '@/components/ReminderSettings';
 import { RemoveAdsCard } from '@/components/AppAds';
+import ThemeSwitch from '@/components/ThemeSwitch';
+import Medal from '@/components/Medal';
+import { achievementCount } from '@/lib/achievements';
+import { ACHIEVEMENTS } from '@/lib/achievements-catalog';
 
 export async function generateMetadata() {
   const lang = await getLang();
@@ -19,6 +23,7 @@ export async function generateMetadata() {
 export default async function AccountPage() {
   const [user, lang] = await Promise.all([getUser(), getLang()]);
   const account = user ? await getAccount(user.id) : null;
+  const achieved = account ? await achievementCount(user.id).catch(() => 0) : 0;
 
   if (!account) {
     return (
@@ -44,7 +49,16 @@ export default async function AccountPage() {
           <strong>{t(lang, 'emailLabel')}</strong> {account.email}
         </p>
       </div>
+      <Link href="/basarimlar" className="card ach-account-link">
+        <Medal tier={3} size={40} />
+        <span>
+          <strong>{t(lang, 'achievements')}</strong>
+          <span className="muted">{t(lang, 'achCount', { done: achieved, total: ACHIEVEMENTS.length })}</span>
+        </span>
+        <span aria-hidden="true">›</span>
+      </Link>
       <RemoveAdsCard />
+      <ThemeSwitch />
       <ChangePassword />
       <ReminderSettings />
       <BlockedList />

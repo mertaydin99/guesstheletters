@@ -32,7 +32,9 @@ export default function Leaderboard({ initialMode = 'classic', initialLang = nul
   const [period, setPeriod] = useState('daily');
   const [length, setLength] = useState('');
   const [type, setType] = useState('');
+  const [friendsOnly, setFriendsOnly] = useState(false);
   const [data, setData] = useState(null);
+  const [canFilter, setCanFilter] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -40,14 +42,15 @@ export default function Leaderboard({ initialMode = 'classic', initialLang = nul
     const qs = new URLSearchParams({ period, mode, lang: wordLang });
     if (length && (mode === 'classic' || (mode === 'opponent' && length !== 'mix'))) qs.set('length', length);
     if (type && ['classic', 'meaning', 'idiom', 'proverb'].includes(mode)) qs.set('type', type);
+    if (friendsOnly) qs.set('friends', '1');
     setData(null);
     api(`/api/leaderboard?${qs}`)
-      .then((d) => !cancelled && (setData(d), setError(null)))
+      .then((d) => !cancelled && (setData(d), setCanFilter(Boolean(d.canFilterFriends)), setError(null)))
       .catch((e) => !cancelled && setError(e.message));
     return () => {
       cancelled = true;
     };
-  }, [mode, period, length, type, wordLang]);
+  }, [mode, period, length, type, wordLang, friendsOnly]);
 
   const langName = wordLangName(uiLang, wordLang);
 
@@ -76,6 +79,16 @@ export default function Leaderboard({ initialMode = 'classic', initialLang = nul
           </button>
         ))}
       </div>
+      {canFilter && (
+        <div className="tabs who-tabs" role="radiogroup" aria-label={t('lbWho')}>
+          <button type="button" role="radio" aria-checked={!friendsOnly} className={!friendsOnly ? 'active' : ''} onClick={() => setFriendsOnly(false)}>
+            {t('lbEveryone')}
+          </button>
+          <button type="button" role="radio" aria-checked={friendsOnly} className={friendsOnly ? 'active' : ''} onClick={() => setFriendsOnly(true)}>
+            {t('lbFriends')}
+          </button>
+        </div>
+      )}
       <div className="filters">
         {(mode === 'classic' || mode === 'opponent') && (
           <select value={mode === 'opponent' && length === 'mix' ? '' : length} onChange={(e) => setLength(e.target.value)} aria-label={t('ariaLength')}>
@@ -105,7 +118,17 @@ export default function Leaderboard({ initialMode = 'classic', initialLang = nul
           would always be N/N; their boards show games and points only. */}
       {error && <p className="alert">{error}</p>}
       {!data && !error && <p className="muted center">{t('loading')}</p>}
-      {data && data.rows.length === 0 && <p className="muted center">{t('lbEmpty')}</p>}
+      {data && data.rows.length === 0 && (
+        <p className="muted center">
+          {friendsOnly ? (
+            <>
+              {t('lbFriendsEmpty')} <Link href="/arkadaslar">{t('friends')}</Link>
+            </>
+          ) : (
+            t('lbEmpty')
+          )}
+        </p>
+      )}
       {data && data.rows.length > 0 && (
         <table className="card table">
           <thead>

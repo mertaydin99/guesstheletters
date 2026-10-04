@@ -357,6 +357,7 @@ CREATE TABLE IF NOT EXISTS scores (
   score         INT NOT NULL,
   words_correct SMALLINT UNSIGNED NOT NULL,
   word_count    SMALLINT UNSIGNED NOT NULL,
+  won           TINYINT(1) NOT NULL DEFAULT 0,          -- online match: finished first (Başarımlar)
   finished_at   DATETIME NOT NULL,
   KEY idx_scores_board (mode, lang, finished_at),
   KEY idx_scores_finished (finished_at),
@@ -443,4 +444,16 @@ CREATE TABLE IF NOT EXISTS ad_rewards (
   verified_at    DATETIME NULL,
   UNIQUE KEY uq_ad_rewards_tx (transaction_id),
   KEY idx_ad_rewards_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Başarımlar (achievements, lib/achievements-catalog.js): one row per achievement a player unlocked.
+-- seen: 0 until the unlock pop-up showed it (then the number that claimed it, lib/achievements.js).
+-- Kept for good; deleted with the account (also when banned).
+CREATE TABLE IF NOT EXISTS achievements (
+  user_id     INT UNSIGNED NOT NULL,
+  code        VARCHAR(32) NOT NULL,
+  unlocked_at DATETIME NOT NULL,
+  seen        INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, code),
+  KEY idx_achievements_seen (user_id, seen)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

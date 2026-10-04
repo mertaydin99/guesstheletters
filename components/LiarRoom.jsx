@@ -39,6 +39,13 @@ export default function LiarRoom({ code, view, now, skew, refresh }) {
     ? Math.max(0, (new Date(liar.phaseEndsAt).getTime() - (now + skew)) / 1000)
     : null;
   const canVote = liar.phase === 'vote' && liar.me?.alive;
+
+  // Başarımlar: the game is over, the pop-up looks for new achievements.
+  const over = liar.phase === 'over' && Boolean(liar.me);
+  useEffect(() => {
+    if (over) window.dispatchEvent(new CustomEvent('kelime:game-finished', { detail: { room: code } }));
+  }, [over, code]);
+
   const alive = liar.participants.filter((p) => p.alive);
   const votedCount = alive.filter((p) => p.voted).length;
 

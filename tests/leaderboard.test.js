@@ -19,7 +19,9 @@ test('periods: daily, weekly, all time', () => {
 });
 
 test('filters are cleaned', () => {
-  assert.deepEqual(q('mode=classic&length=6&type=serial&lang=en'), { period: 'daily', mode: 'classic', lang: 'en', length: 6, type: 'serial' });
+  assert.deepEqual(q('mode=classic&length=6&type=serial&lang=en'), { period: 'daily', mode: 'classic', lang: 'en', length: 6, type: 'serial', friends: false });
+  assert.equal(q('friends=1').friends, true);
+  assert.equal(q('friends=yes').friends, false);
   assert.equal(q('length=9').length, null);
   assert.equal(q('type=x').type, null);
 });

@@ -110,4 +110,18 @@ final class AppBridge {
     public void adPrivacyOptions() {
         activity.runOnUiThread(() -> activity.ads().showPrivacyOptions());
     }
+
+    // ── Look (light / dark) ────────────────────────────────────────────────────────────────
+
+    /** The player's choice on the website: "auto", "light" or "dark" (status and navigation bars, splash). */
+    @JavascriptInterface
+    public void setTheme(String mode) {
+        activity.runOnUiThread(() -> activity.setTheme(mode));
+    }
+
+    /** Is the app shown dark right now ("auto" follows the phone)? */
+    @JavascriptInterface
+    public boolean isNightMode() {
+        return activity.isNightMode();
+    }
 }

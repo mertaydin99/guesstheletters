@@ -18,6 +18,7 @@ import { hasProfanity, isOffensiveWord } from '../lib/profanity.js';
 import { looksForeignWord } from '../lib/foreign-words.js';
 import { isFunctionWord } from '../lib/function-words.js';
 import { removeUser } from '../lib/account.js';
+import { WON_SQL } from '../lib/scores.js';
 import { MEANING_WORDS_PER_LANGUAGE, isFitClue } from '../lib/clue-quality.js';
 
 /** Secret words, clues, boards and hidden idiom words never include swear words (lib/profanity.js). */
@@ -80,6 +81,7 @@ const MIGRATIONS = [
   ['rooms', 'rematch_code', 'ALTER TABLE rooms ADD COLUMN rematch_code CHAR(6) NULL AFTER round_id'],
   ['game_words', 'free_revealed', 'ALTER TABLE game_words ADD COLUMN free_revealed TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER revealed'],
   ['game_words', 'extra_guesses', 'ALTER TABLE game_words ADD COLUMN extra_guesses TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER free_revealed'],
+  ['scores', 'won', 'ALTER TABLE scores ADD COLUMN won TINYINT(1) NOT NULL DEFAULT 0 AFTER word_count'],
 ];
 
 /**
@@ -216,12 +218,12 @@ async function keepResultsAndClean(conn) {
     console.warn('Closing overdue games skipped:', err.message);
   }
   const [res] = await conn.query(
-    `INSERT INTO scores (game_id, user_id, mode, lang, type, word_length, score, words_correct, word_count, finished_at)
-     SELECT g.id, g.user_id, g.mode, g.lang, g.type, g.word_length, g.score, g.words_correct, g.word_count, g.finished_at
+    `INSERT INTO scores (game_id, user_id, mode, lang, type, word_length, score, words_correct, word_count, won, finished_at)
+     SELECT g.id, g.user_id, g.mode, g.lang, g.type, g.word_length, g.score, g.words_correct, g.word_count, ${WON_SQL}, g.finished_at
        FROM games g JOIN users u ON u.id = g.user_id
       WHERE g.status = 'finished' AND g.finished_at IS NOT NULL AND u.is_bot = 0
      ON DUPLICATE KEY UPDATE score = VALUES(score), words_correct = VALUES(words_correct),
-       word_count = VALUES(word_count), finished_at = VALUES(finished_at)`,
+       word_count = VALUES(word_count), won = VALUES(won), finished_at = VALUES(finished_at)`,
   );
   console.log(`Leaderboard results kept: ${res.affectedRows} row(s) written to scores.`);
   const since = new Date(Date.now() - 30 * 86400000);

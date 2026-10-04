@@ -41,8 +41,9 @@
   color-scheme: light;
 }
 
+/* Dark look: automatic (the device's setting, unless the player chose light), or chosen (data-theme). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #1e1a16;
     --paper-deep: #17140f;
     --card: #2a241e;
@@ -58,6 +59,22 @@
     --bad-bg: rgba(183, 58, 42, 0.2);
     color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --paper: #1e1a16;
+  --paper-deep: #17140f;
+  --card: #2a241e;
+  --card-edge: #3f362c;
+  --card-shadow: #0f0c09;
+  --ink: #f0e6d2;
+  --ink-soft: #b3a591;
+  --line: #3a3128;
+  --absent: #5e554a;
+  --on-color: #fffaf0;
+  --accent-soft: rgba(194, 85, 58, 0.2);
+  --good-bg: rgba(46, 125, 107, 0.22);
+  --bad-bg: rgba(183, 58, 42, 0.2);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -428,7 +445,8 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
 .hint-button:hover:not(:disabled) { background: rgba(212, 154, 43, 0.25); }
 .hint-button small { font-size: 0.85em; font-weight: 700; opacity: 0.85; }
 .tries .short { display: none; }
-@media (prefers-color-scheme: dark) { .hint-button { color: #f0c46a; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hint-button { color: #f0c46a; } }
+:root[data-theme="dark"] .hint-button { color: #f0c46a; }
 
 /* ── Rooms ───────────────────────────────────────────────────────────────── */
 .room { display: flex; flex-direction: column; gap: 16px; }
@@ -1188,4 +1206,124 @@ body:has(.game) .backbar { position: static; }
   body:has(.page > .game) .brand { flex-wrap: wrap; max-width: 6.5rem; row-gap: 2px; } /* clues vary in length: a little more room */
   .page:has(> .game:not(.grid-game)) { padding-left: 8px; padding-right: 8px; }
   body:has(.backbar) .page > .game { min-height: calc(100svh - var(--topbar-h, 44px) - 20px); }
+}
+
+/* Look (light / dark): account page switch and the footer toggle */
+.theme-card h2 { margin-top: 0; }
+.theme-tabs { margin-bottom: 8px; }
+.footer .theme-toggle { font-size: inherit; color: var(--ink-soft); font-weight: 600; }
+
+/* ── Başarımlar (achievements) ───────────────────────────────────────────── */
+.medal { display: block; flex: none; overflow: visible; }
+
+/* the unlock card: a paper card dropping in at the top, its medal flipping over like a letter tile */
+.ach-toast-wrap {
+  position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); transform: translateX(-50%);
+  z-index: 120; width: min(400px, calc(100vw - 24px)); pointer-events: none;
+}
+.ach-toast {
+  --tier: var(--present);
+  position: relative; pointer-events: auto; overflow: hidden;
+  background: var(--card); color: var(--ink);
+  border: 1px solid var(--card-edge); border-radius: var(--radius);
+  box-shadow: 0 3px 0 var(--card-shadow), 0 16px 36px rgba(20, 12, 4, 0.28);
+  animation: ach-drop 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.ach-toast.leaving { animation: ach-leave 0.26s ease-in both; }
+/* a soft light passing over the card once */
+.ach-toast::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.32) 50%, transparent 65%);
+  transform: translateX(-120%); animation: ach-shine 1.1s 0.55s ease-out both;
+}
+.ach-toast-link {
+  display: flex; align-items: center; gap: 14px; padding: 14px 40px 16px 14px;
+  color: inherit; text-decoration: none;
+}
+.ach-toast-link:hover { text-decoration: none; }
+.ach-toast-medal {
+  position: relative; flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--tier) 34%, transparent) 0, transparent 68%);
+}
+.ach-toast-medal .medal { animation: ach-flip 0.7s 0.18s cubic-bezier(0.3, 1.4, 0.5, 1) both; transform-origin: 50% 60%; }
+.ach-spark {
+  position: absolute; left: 50%; top: 58%; width: 6px; height: 6px; margin: -3px; border-radius: 50%;
+  background: var(--tier); opacity: 0; animation: ach-spark 0.9s 0.5s ease-out both;
+}
+.ach-spark.s1 { --dx: -30px; --dy: -26px; }
+.ach-spark.s2 { --dx: 31px; --dy: -22px; background: var(--accent); }
+.ach-spark.s3 { --dx: -27px; --dy: 22px; background: var(--accent); width: 4px; height: 4px; }
+.ach-spark.s4 { --dx: 29px; --dy: 25px; width: 4px; height: 4px; }
+.ach-toast-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ach-kicker {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent);
+}
+.ach-name { font-family: var(--serif); font-size: 1.14rem; line-height: 1.2; }
+.ach-goal { font-size: 0.86rem; color: var(--ink-soft); line-height: 1.3; }
+.ach-mini-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-top: 6px; }
+.ach-more { font-size: 0.78rem; color: var(--ink-soft); margin-left: 3px; }
+.ach-toast-close {
+  position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink-soft); font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: none;
+}
+.ach-toast-close:hover { background: var(--paper-deep); color: var(--ink); }
+/* how long the card stays: a thin line in the tier's colour */
+.ach-toast-timer {
+  position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tier);
+  transform-origin: left; animation: ach-timer var(--show-ms, 5s) linear both;
+}
+@keyframes ach-drop { from { opacity: 0; transform: translateY(-28px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes ach-leave { to { opacity: 0; transform: translateY(-16px) scale(0.97); } }
+@keyframes ach-flip { 0% { transform: rotateY(90deg) scale(0.6); } 100% { transform: none; } }
+@keyframes ach-shine { to { transform: translateX(120%); } }
+@keyframes ach-spark {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
+}
+@keyframes ach-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .ach-toast, .ach-toast::after, .ach-toast-medal .medal, .ach-spark { animation: none; }
+  .ach-toast::after, .ach-spark { display: none; }
+}
+
+/* the Başarımlar page */
+.ach-summary { display: flex; flex-direction: column; gap: 14px; }
+.ach-summary-top { display: flex; gap: 18px; align-items: center; }
+.ach-summary-top p { margin: 0; font-size: 0.9rem; }
+.ach-count { display: flex; align-items: baseline; gap: 4px; font-family: var(--serif); white-space: nowrap; }
+.ach-count strong { font-size: 2.6rem; line-height: 1; color: var(--accent); }
+.ach-count span { font-size: 1.1rem; color: var(--ink-soft); }
+.ach-bar { height: 8px; border-radius: 99px; background: var(--paper-deep); overflow: hidden; box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.06); }
+.ach-bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--present), var(--accent)); }
+.ach-bar.small { height: 6px; }
+.ach-bar.small > span { background: var(--mode, var(--accent)); }
+.ach-tier-counts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.ach-tier-counts li { display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 700; font-size: 0.9rem; }
+.ach-tier-counts li.none { color: var(--ink-soft); font-weight: 400; }
+.ach-section { position: relative; display: flex; flex-direction: column; gap: 4px; padding-left: 22px; overflow: hidden; }
+.ach-section::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--mode); }
+.ach-section h2 { margin: 0 0 4px; font-size: 1.2rem; }
+.ach-track { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px dashed var(--line); }
+.ach-section h2 + .ach-track { border-top: 0; padding-top: 4px; }
+.ach-track-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ach-track-head strong { font-family: var(--serif); font-size: 1.02rem; }
+.ach-value { font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: 0.9rem; }
+.ach-tiers { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ach-tiers .medal.locked { opacity: 0.9; }
+.ach-next { display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
+.ach-next.done { color: var(--correct); font-weight: 600; }
+.ach-account-link { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.ach-account-link:hover { text-decoration: none; border-color: var(--accent); }
+.ach-account-link > span:nth-child(2) { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.ach-account-link > span:last-child { font-size: 1.6rem; color: var(--ink-soft); }
+@media (max-width: 480px) {
+  .ach-summary-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .ach-tiers { gap: 4px; }
+  .ach-tiers .medal { width: 31px; height: 31px; }
+}
+@media (max-width: 360px) {
+  .ach-section { padding-left: 18px; padding-right: 12px; }
+  .ach-tiers { gap: 2px; }
+  .ach-tiers .medal { width: 27px; height: 27px; }
 }

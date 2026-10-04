@@ -199,6 +199,11 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
     if (ads && game?.status === 'finished') ads.gameFinished(game.id);
   }, [ads, game?.status, game?.id]);
 
+  // Başarımlar: a game ended, the pop-up looks for new achievements (components/Achievements.jsx).
+  useEffect(() => {
+    if (game?.status === 'finished') window.dispatchEvent(new CustomEvent('kelime:game-finished', { detail: { id: game.id } }));
+  }, [game?.status, game?.id]);
+
   const nextWord = useCallback(() => {
     clearTimeout(toastTimer.current);
     setToast(null);

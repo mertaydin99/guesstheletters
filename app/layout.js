@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getUser } from '@/lib/auth';
-import { getLang } from '@/lib/lang-server';
+import { getLang, getTheme } from '@/lib/lang-server';
 import { t } from '@/lib/i18n';
 import LogoutButton from '@/components/LogoutButton';
 import ServiceWorker from '@/components/ServiceWorker';
@@ -10,7 +10,9 @@ import OnlineCount from '@/components/OnlineCount';
 import InviteWatcher from '@/components/InviteWatcher';
 import FriendsNav from '@/components/FriendsNav';
 import AppAds from '@/components/AppAds';
+import AchievementWatcher from '@/components/Achievements';
 import { LangProvider, LanguageSwitch } from '@/components/LangProvider';
+import { ThemeSync, ThemeToggle } from '@/components/ThemeSwitch';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
@@ -42,9 +44,10 @@ export const viewport = {
 };
 
 export default async function RootLayout({ children }) {
-  const [user, lang] = await Promise.all([getUser(), getLang()]);
+  const [user, lang, theme] = await Promise.all([getUser(), getLang(), getTheme()]);
   return (
-    <html lang={lang}>
+    // data-theme: the player's chosen look (lib/theme.js); without it the device's setting decides
+    <html lang={lang} data-theme={theme === 'auto' ? undefined : theme} data-theme-mode={theme}>
       <body>
         <LangProvider lang={lang}>
           <AppBack />
@@ -90,12 +93,18 @@ export default async function RootLayout({ children }) {
                 <span>·</span>
                 <Link href="/arkadaslar">{t(lang, 'friends')}</Link>
                 <span>·</span>
+                <Link href="/basarimlar">{t(lang, 'achievements')}</Link>
+                <span>·</span>
                 <Link href="/geri-bildirim">{t(lang, 'feedbackLink')}</Link>
               </>
             )}
+            <span>·</span>
+            <ThemeToggle />
           </footer>
+          <ThemeSync initial={theme} />
           {user && <InviteWatcher />}
           {user && <AppAds />}
+          {user && <AchievementWatcher />}
         </LangProvider>
         <ServiceWorker />
       </body>
