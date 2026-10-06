@@ -21,6 +21,15 @@ export default function InviteWatcher() {
   const router = useRouter();
   const pathname = usePathname();
   const [queue, setQueue] = useState([]);
+  const queueRef = useRef(queue);
+  queueRef.current = queue;
+  const inviteMs = useRef(10 * 60 * 1000); // an invite is only good for this long (server: INVITE_MINUTES)
+  // Waiting invites expire on the page too (e.g. it was hidden for a while): drop them after their time.
+  const [clock, setClock] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setClock(Date.now()), 30 * 1000);
+    return () => clearInterval(id);
+  }, []);
   const timer = useRef(null);
   const nextId = useRef(1);
   const primary = useRef(null);
@@ -40,10 +49,16 @@ export default function InviteWatcher() {
     clearTimeout(timer.current);
     if (pausedRef.current || document.visibilityState !== 'visible') return;
     try {
-      const data = await api('/api/friends/poll', { method: 'POST' });
+      const queued = queueRef.current.filter((x) => x.code).map((x) => x.code);
+      const data = await api('/api/friends/poll', { method: 'POST', body: { queued } });
       window.dispatchEvent(new CustomEvent('kelime:friends', { detail: { pending: data.pending ?? 0 } }));
+      // invites whose room can no longer be joined (started, ended or closed) are dropped unseen
+      const expired = new Set(data.expired ?? []);
+      if (data.inviteMinutes) inviteMs.current = data.inviteMinutes * 60 * 1000;
+      if (expired.size) setQueue((list) => list.filter((x) => !(x.code && expired.has(x.code))));
+      const now = Date.now();
       const fresh = [
-        ...(data.invites ?? []).map((i) => ({ type: i.kind === 'rematch' ? 'rematch' : 'invite', ...i })),
+        ...(data.invites ?? []).map((i) => ({ type: i.kind === 'rematch' ? 'rematch' : 'invite', ...i, at: now })),
         ...(data.requests ?? []).map((name) => ({ type: 'request', from: name })),
       ];
       if (fresh.length) {
@@ -62,7 +77,11 @@ export default function InviteWatcher() {
   }, [paused, check]);
 
   useEffect(() => {
-    const onVisible = () => document.visibilityState === 'visible' && check();
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      setClock(Date.now());
+      check();
+    };
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       clearTimeout(timer.current);
@@ -71,7 +90,8 @@ export default function InviteWatcher() {
   }, [check]);
 
   // An invite to the room the player is already in needs no pop-up.
-  const current = queue.find((x) => !(x.code && pathname === `/room/${x.code}`)) ?? null;
+  const live = queue.filter((x) => !(x.at && clock - x.at > inviteMs.current));
+  const current = live.find((x) => !(x.code && pathname === `/room/${x.code}`)) ?? null;
   const close = useCallback((id) => setQueue((list) => list.filter((x) => x.id !== id)), []);
 
   useEffect(() => {
@@ -93,7 +113,7 @@ export default function InviteWatcher() {
   const text = isRequest
     ? t('friendRequestToast', { name: x.from })
     : t(x.type === 'rematch' ? 'rematchToast' : 'inviteToast', { name: x.from, mode: modeNameFor(lang, x.mode) });
-  const more = queue.length - 1;
+  const more = live.length - 1;
 
   return (
     <div className="modal-backdrop invite-backdrop" role="presentation" onClick={() => close(x.id)}>

@@ -331,6 +331,11 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
   border: 1px solid var(--card-edge); background: var(--card);
   box-shadow: 0 3px 0 var(--card-shadow); animation: lay 0.14s ease-out;
 }
+/* Klasik: the given first letter, a card already laid in the row being typed */
+.tile.given {
+  border: 2px solid var(--correct); background: var(--card); color: var(--correct);
+  box-shadow: 0 3px 0 var(--card-shadow);
+}
 .tile.correct, .tile.present, .tile.absent {
   border: 1px solid transparent; color: var(--on-color);
   animation: turn 0.55s ease both;

@@ -100,10 +100,13 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
   const activeLength = activeWord?.length ?? game?.length ?? 5;
   // Letters and keyboard follow the language of the game's words.
   const wordLang = langOf(game?.lang);
+  // Klasik: the word's first letter is given, fixed in the first tile; the player types the rest.
+  const given = game?.mode === 'classic' && activeWord?.firstLetter ? activeWord.firstLetter : '';
+  const typeLength = activeLength - (given ? 1 : 0);
 
   const submit = useCallback(async () => {
     if (!canType) return;
-    if (input.length !== activeLength) {
+    if (input.length !== typeLength) {
       flash(t('notEnoughLetters'));
       setShake(true);
       setTimeout(() => setShake(false), 500);
@@ -114,7 +117,7 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
     try {
       const { result, state } = await api(`/api/games/${gameId}/guess`, {
         method: 'POST',
-        body: { guess: input.join('') },
+        body: { guess: given + input.join('') },
       });
       setInput([]);
       if (result.wordFinished) setReviewPos(pos);
@@ -133,7 +136,7 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
     } finally {
       setBusy(false);
     }
-  }, [canType, input, game, gameId, applyState, flash, load, activeLength, isMeaning, t]);
+  }, [canType, input, given, game, gameId, applyState, flash, load, typeLength, isMeaning, t]);
 
   // "Harf al": one more letter of the current word, shown in its place (lowers the word's points).
   // Taking the last hidden letter ends the word with 0 points, like running out of guesses.
@@ -217,9 +220,9 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
       if (!canType) return;
       if (key === 'ENTER') return submit();
       if (key === 'BACK') return setInput((p) => p.slice(0, -1));
-      if (upperLettersFor(wordLang).has(key)) setInput((p) => (p.length < activeLength ? [...p, key] : p));
+      if (upperLettersFor(wordLang).has(key)) setInput((p) => (p.length < typeLength ? [...p, key] : p));
     },
-    [reviewPos, playing, canType, submit, nextWord, activeLength, wordLang],
+    [reviewPos, playing, canType, submit, nextWord, typeLength, wordLang],
   );
 
   useEffect(() => {
@@ -360,7 +363,8 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
           length={activeLength}
           maxGuesses={activeMax}
           guesses={activeWord.guesses}
-          input={input}
+          input={given ? [given, ...input] : input}
+          given={given ? 1 : 0}
           showInput={canType}
           shake={shake}
         />
