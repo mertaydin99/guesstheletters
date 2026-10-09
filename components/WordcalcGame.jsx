@@ -177,8 +177,12 @@ function WordStage({ cur, lang, maxWord, busy, send, t }) {
         </button>
       </div>
       {joker && (
-        <button type="button" className="link-button small" onClick={() => setPicking(true)}>
-          {t('wcJokerChange')}
+        <button type="button" className="joker-change" onClick={() => setPicking(true)} disabled={busy}>
+          <span className="joker-change-letter" aria-hidden="true">
+            {joker}
+          </span>
+          <span>{t('wcJokerChange')}</span>
+          <span aria-hidden="true">↻</span>
         </button>
       )}
       {picking && (
