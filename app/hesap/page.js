@@ -57,6 +57,14 @@ export default async function AccountPage() {
         </span>
         <span aria-hidden="true">›</span>
       </Link>
+      <Link href="/kozmetik" className="card ach-account-link looks">
+        <span className="look-icon" aria-hidden="true">🎨</span>
+        <span>
+          <strong>{t(lang, 'looksTitle')}</strong>
+          <span className="muted">{t(lang, 'lookAccountText')}</span>
+        </span>
+        <span aria-hidden="true">›</span>
+      </Link>
       <RemoveAdsCard />
       <ThemeSwitch />
       <ChangePassword />

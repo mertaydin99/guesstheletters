@@ -229,6 +229,8 @@ export default function Menu({ username }) {
       { key: 'tornado', cls: 'tornado-card', title: t('tornadoTitle'), text: t('tornadoText', { s: TORNADO_ROUND_SECONDS, n: TORNADO_ROUNDS }), onClick: () => run({ mode: 'tornado' }) },
       { key: 'proverb', cls: 'proverb-card', title: t('proverbTitle'), text: t('proverbText', { n: MEANING_MAX_GUESSES }), onClick: step3(PROVERB) },
     ];
+    // Alone, the multiplayer-only modes (Yalancıyı bul, Rakibine sor) can't be played: at the end of the list
+    if (solo) cards.sort((a, b) => Number(Boolean(a.disabled)) - Number(Boolean(b.disabled)));
     return cards.map((c) => (
       <button key={c.key} className={`choice ${c.cls}`} disabled={busy || c.disabled} onClick={c.onClick} title={c.tip}>
         <strong>{c.title}</strong>

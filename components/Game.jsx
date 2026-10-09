@@ -96,6 +96,9 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
   // Clue modes: Kelime anlamı, Deyim, Atasözü (guess from a clue, any word accepted, letters can be bought).
   const isMeaning = ['meaning', 'idiom', 'proverb'].includes(game?.mode);
   const isPhrase = game?.mode === 'idiom' || game?.mode === 'proverb';
+  // Kelime anlamı, Deyim, Atasözü in the Android app, played alone: letters only for a watched ad (no
+  // paid "Harf al"). The website and rooms (where ads aren't offered) keep "Harf al".
+  const adOnlyHint = Boolean(ads) && isMeaning && !inRoom && !game?.roomCode;
   // Each word has its own length (meaning mode and Karışık mix lengths).
   const activeLength = activeWord?.length ?? game?.length ?? 5;
   // Letters and keyboard follow the language of the game's words.
@@ -122,7 +125,11 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
       setInput([]);
       if (result.wordFinished) setReviewPos(pos);
       applyState(state);
-      if (result.solved) flash(result.points ? t('correctPlus', { n: result.points }) : t('correct'));
+      if (result.solved) {
+        flash(result.points ? t('correctPlus', { n: result.points }) : t('correct'));
+        // Kozmetikler: the chosen celebration, once the cards have turned over
+        setTimeout(() => window.dispatchEvent(new CustomEvent('kelime:solved')), 120 * activeLength + 450);
+      }
       else if (isMeaning && !result.wordFinished) {
         flash(t('wrongTries', { n: result.triesLeft }));
         setShake(true);
@@ -141,7 +148,7 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
   // "Harf al": one more letter of the current word, shown in its place (lowers the word's points).
   // Taking the last hidden letter ends the word with 0 points, like running out of guesses.
   const takeLetter = useCallback(async () => {
-    if (!canType || !activeWord?.canHint) return;
+    if (!canType || !activeWord?.canHint || adOnlyHint) return;
     setBusy(true);
     const pos = game.currentPosition;
     try {
@@ -160,7 +167,7 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
     } finally {
       setBusy(false);
     }
-  }, [canType, activeWord, game, gameId, applyState, flash, load]);
+  }, [canType, activeWord, adOnlyHint, game, gameId, applyState, flash, load]);
 
   // Rewarded ad: a free letter ('hint', no point penalty) or one more guess ('guess'). The reward
   // is given once Google has confirmed the ad was watched (lib/ads.js), so it may take a moment.
@@ -406,24 +413,26 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
               </p>
               {ads && activeWord?.canAdHint && (
                 <button type="button" className="ad-button" onClick={() => watchAd('hint')} title={t('adHintTitle')}>
-                  <span aria-hidden="true">🎬</span> {t('adHintShort')}
+                  <span aria-hidden="true">🎬</span> {t(adOnlyHint ? 'adHintOnly' : 'adHintShort')}
                 </button>
               )}
-              <button
-                type="button"
-                className="hint-button"
-                onClick={takeLetter}
-                disabled={!activeWord?.canHint}
-                title={t('hintNote')}
-              >
-                {activeWord?.canHint ? (
-                  <>
-                    <span>{t('hintLabel')}</span> <small>{t('hintCost', { p: hintCostPercent(activeLength) })}</small>
-                  </>
-                ) : (
-                  t('hintAll')
-                )}
-              </button>
+              {!adOnlyHint && (
+                <button
+                  type="button"
+                  className="hint-button"
+                  onClick={takeLetter}
+                  disabled={!activeWord?.canHint}
+                  title={t('hintNote')}
+                >
+                  {activeWord?.canHint ? (
+                    <>
+                      <span>{t('hintLabel')}</span> <small>{t('hintCost', { p: hintCostPercent(activeLength) })}</small>
+                    </>
+                  ) : (
+                    t('hintAll')
+                  )}
+                </button>
+              )}
             </div>
           )}
           {!isMeaning && canType && ads && (activeWord?.canAdFirst || (activeWord?.canAdGuess && triesLeft <= 2)) && (

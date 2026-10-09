@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getUser } from '@/lib/auth';
-import { getLang, getTheme } from '@/lib/lang-server';
+import { getLang, getLook, getTheme } from '@/lib/lang-server';
+import { lookAttributes } from '@/lib/cosmetics';
 import { t } from '@/lib/i18n';
 import LogoutButton from '@/components/LogoutButton';
 import ServiceWorker from '@/components/ServiceWorker';
@@ -11,6 +12,7 @@ import InviteWatcher from '@/components/InviteWatcher';
 import FriendsNav from '@/components/FriendsNav';
 import AppAds from '@/components/AppAds';
 import AchievementWatcher from '@/components/Achievements';
+import { LookSync } from '@/components/Cosmetics';
 import { LangProvider, LanguageSwitch } from '@/components/LangProvider';
 import { ThemeSync, ThemeToggle } from '@/components/ThemeSwitch';
 import { SITE_URL } from '@/lib/site';
@@ -44,10 +46,11 @@ export const viewport = {
 };
 
 export default async function RootLayout({ children }) {
-  const [user, lang, theme] = await Promise.all([getUser(), getLang(), getTheme()]);
+  const [user, lang, theme, look] = await Promise.all([getUser(), getLang(), getTheme(), getLook()]);
   return (
     // data-theme: the player's chosen look (lib/theme.js); without it the device's setting decides
-    <html lang={lang} data-theme={theme === 'auto' ? undefined : theme} data-theme-mode={theme}>
+    // data-tiles, data-palette …: Kozmetikler (lib/cosmetics.js)
+    <html lang={lang} data-theme={theme === 'auto' ? undefined : theme} data-theme-mode={theme} {...lookAttributes(look)}>
       <body>
         <LangProvider lang={lang}>
           <AppBack />
@@ -102,6 +105,7 @@ export default async function RootLayout({ children }) {
             <ThemeToggle />
           </footer>
           <ThemeSync initial={theme} />
+          <LookSync />
           {user && <InviteWatcher />}
           {user && <AppAds />}
           {user && <AchievementWatcher />}

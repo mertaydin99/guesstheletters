@@ -457,3 +457,4 @@ CREATE TABLE IF NOT EXISTS achievements (
   PRIMARY KEY (user_id, code),
   KEY idx_achievements_seen (user_id, seen)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

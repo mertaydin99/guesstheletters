@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { appAds } from '@/lib/app-bridge';
+import { PREMIUM_COUNT } from '@/lib/cosmetics';
 import { useLang } from './LangProvider';
 
 /**
@@ -53,7 +55,12 @@ function RemoveAdsPopup({ ads, onClose }) {
           ✨
         </div>
         <h2 id="noads-title">{t('removeAdsTitle')}</h2>
-        <p className="invite-text">{t('removeAdsText')}</p>
+        <p className="invite-text">{t('removeAdsText', { n: PREMIUM_COUNT })}</p>
+        <p className="small">
+          <Link href="/kozmetik" onClick={onClose}>
+            {t('looksTitle')} →
+          </Link>
+        </p>
         <button
           type="button"
           className="primary big full"
@@ -85,12 +92,14 @@ export function RemoveAdsCard() {
     if (!a) return undefined;
     setFree(a.adFree());
     setPrice(a.price());
-    window.__kelimeAdFree = (v) => setFree(Boolean(v) || a.adFree());
+    // the app's answer after a purchase (window.__kelimeAdFree → 'kelime:adfree', components/Cosmetics.jsx)
+    const onFree = (e) => setFree(Boolean(e.detail?.free) || a.adFree());
+    window.addEventListener('kelime:adfree', onFree);
     // the price arrives from Google Play a moment after the app starts
     const timer = setInterval(() => setPrice(a.price()), 2000);
     return () => {
       clearInterval(timer);
-      delete window.__kelimeAdFree;
+      window.removeEventListener('kelime:adfree', onFree);
     };
   }, []);
 
@@ -102,12 +111,15 @@ export function RemoveAdsCard() {
         <p className="ok">{t('removeAdsDone')}</p>
       ) : (
         <>
-          <p className="muted">{t('removeAdsText')}</p>
+          <p className="muted">{t('removeAdsText', { n: PREMIUM_COUNT })}</p>
           <button type="button" className="primary" onClick={() => ads.buyRemoveAds()}>
             {price ? t('removeAdsBuyPrice', { p: price }) : t('removeAdsBuy')}
           </button>
         </>
       )}
+      <p className="small">
+        <Link href="/kozmetik">{t('looksTitle')} →</Link>
+      </p>
       {ads.privacyRequired() && (
         <p className="small">
           <button type="button" className="link-button" onClick={() => ads.privacyOptions()}>

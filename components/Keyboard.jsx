@@ -1,4 +1,5 @@
 import { isAccentRow, keyboardRows } from '@/lib/lang';
+import { keySound } from '@/lib/look-fx';
 
 const RANK = { absent: 1, present: 2, correct: 3 };
 const STATUS = { g: 'correct', y: 'present', b: 'absent' };
@@ -34,7 +35,10 @@ export default function Keyboard({ statuses, onKey, disabled, lang = 'tr', label
               type="button"
               className={`key ${statuses[k] || ''} ${k === 'BACK' ? 'wide back' : ''}`}
               disabled={disabled}
-              onClick={() => onKey(k)}
+              onClick={() => {
+                keySound(k); // Kozmetikler: the chosen key sound (silent by default)
+                onKey(k);
+              }}
               aria-label={k === 'BACK' ? 'Backspace' : undefined}
             >
               {k === 'BACK' ? '⌫' : k}
@@ -43,7 +47,15 @@ export default function Keyboard({ statuses, onKey, disabled, lang = 'tr', label
         </div>
       ))}
       <div className="krow enter-row">
-        <button type="button" className="key enter-bar" disabled={disabled} onClick={() => onKey('ENTER')}>
+        <button
+          type="button"
+          className="key enter-bar"
+          disabled={disabled}
+          onClick={() => {
+            keySound('ENTER');
+            onKey('ENTER');
+          }}
+        >
           {enterLabel}
         </button>
       </div>
