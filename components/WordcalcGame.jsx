@@ -145,9 +145,16 @@ function WordStage({ cur, lang, maxWord, busy, send, t }) {
           <span className="muted small">{t('wcWordHint')}</span>
         ) : (
           picked.map((i, k) => (
-            <span key={k} className={`ltile small ${i === 8 ? 'joker' : ''}`}>
-              {tileOf(i)}
-            </span>
+            i === 8 ? (
+              // the joker in the word: tap it to give it another letter (it stays in its place)
+              <button key={k} type="button" className="ltile small joker" disabled={busy} onClick={() => setPicking(true)} title={t('wcJokerChange')}>
+                {tileOf(i)}
+              </button>
+            ) : (
+              <span key={k} className="ltile small">
+                {tileOf(i)}
+              </span>
+            )
           ))
         )}
       </div>
@@ -160,15 +167,16 @@ function WordStage({ cur, lang, maxWord, busy, send, t }) {
         <button
           type="button"
           className={`ltile joker ${picked.includes(8) ? 'used' : ''} ${joker ? '' : 'empty'}`}
-          disabled={busy || picked.includes(8)}
-          onClick={() => (joker ? add(8) : setPicking(true))}
+          disabled={busy}
+          // first tap: choose its letter (or put it in the word); tapping it again: change its letter
+          onClick={() => (joker && !picked.includes(8) ? add(8) : setPicking(true))}
           aria-label={t('wcJoker')}
         >
           {joker ?? '?'}
           <small>{t('wcJoker')}</small>
         </button>
       </div>
-      {joker && !picked.includes(8) && (
+      {joker && (
         <button type="button" className="link-button small" onClick={() => setPicking(true)}>
           {t('wcJokerChange')}
         </button>
@@ -184,6 +192,8 @@ function WordStage({ cur, lang, maxWord, busy, send, t }) {
                 <button
                   key={k}
                   type="button"
+                  className={k === joker ? 'picked' : undefined}
+                  aria-pressed={k === joker}
                   onClick={() => {
                     setJoker(k);
                     setPicking(false);

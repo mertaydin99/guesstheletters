@@ -692,6 +692,9 @@ button.chip:disabled { opacity: 1; cursor: default; }
 .wc-picker p { margin: 0 0 8px; }
 .wc-picker-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 5px; margin-bottom: 6px; }
 .wc-picker-keys button { padding: 6px 0; font: 800 1rem var(--serif); }
+.wc-picker-keys button.picked { background: var(--present); color: var(--on-color); border-color: var(--present-edge); }
+.ltile.joker.used { cursor: pointer; }
+button.ltile.small.joker { cursor: pointer; }
 .wc-pass { color: var(--ink-soft); }
 .wc-target {
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 24px; border-radius: 14px;
@@ -728,6 +731,12 @@ button.chip:disabled { opacity: 1; cursor: default; }
   .grid-game:has(.game-dock) > .wfound-line, .grid-game:has(.game-dock) > .game-dock, .grid-game:has(.game-dock) > .wfound { grid-column: 2; width: 100%; }
   .grid-game:has(.game-dock) > .wfound-line { align-self: end; }
   .grid-game:has(.game-dock) > .wfound { align-self: start; max-height: 30vh; overflow-y: auto; }
+  /* In a room the game shares the width with the standings and friends panel on the right: two equal
+     columns that fit the room's game column (they used to spill over the panel). */
+  .room .grid-game:has(.game-dock) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; width: 100%; max-width: 100%;
+  }
+  .room .grid-game:has(.game-dock) > .wgrid { width: min(100%, calc(100svh - 230px)); justify-self: center; }
 }
 .trule.wait { text-align: center; }
 .trule.ot { border-color: var(--present); box-shadow: 0 3px 0 rgba(212, 154, 43, 0.5); }
