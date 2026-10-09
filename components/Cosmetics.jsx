@@ -40,12 +40,21 @@ function saveLook(look) {
   applyLook(look);
 }
 
-/** Has this player unlocked the premium cosmetics ("Reklamları kaldır" bought, Android app)? */
+/**
+ * Are the premium cosmetics open? On the website (desktop and mobile) always; in the Android app only
+ * with "Reklamları kaldır" (an app without the ads bridge can't sell it, so it's open there too).
+ */
+function cosmeticsOpen() {
+  const ads = appAds();
+  return !ads || ads.adFree();
+}
+
+/** Has this player unlocked the premium cosmetics? */
 export function useUnlocked() {
   const [unlocked, setUnlocked] = useState(false);
   useEffect(() => {
-    setUnlocked(Boolean(appAds()?.adFree()));
-    const on = (e) => setUnlocked(Boolean(e.detail?.free) || Boolean(appAds()?.adFree()));
+    setUnlocked(cosmeticsOpen());
+    const on = (e) => setUnlocked(Boolean(e.detail?.free) || cosmeticsOpen());
     window.addEventListener('kelime:adfree', on);
     return () => window.removeEventListener('kelime:adfree', on);
   }, []);
@@ -61,7 +70,7 @@ export function LookSync() {
     window.__kelimeAdFree = (v) => window.dispatchEvent(new CustomEvent('kelime:adfree', { detail: { free: Boolean(v) } }));
     const enforce = () => {
       const look = readLook();
-      const ok = allowedLook(look, Boolean(appAds()?.adFree()));
+      const ok = allowedLook(look, cosmeticsOpen());
       if (serializeLook(ok) !== serializeLook(look)) saveLook(ok);
     };
     enforce();
@@ -185,22 +194,17 @@ export default function CosmeticsPanel() {
       {unlocked ? (
         <div className="card look-banner ok">
           <p className="look-count">
-            ✨ {t('lookUnlocked')}
+            ✨ {t(ads ? 'lookUnlocked' : 'lookWebFree')}
           </p>
         </div>
       ) : (
         <div className="card look-banner">
           <h2>{t('lookLockedTitle', { n: PREMIUM_COUNT })}</h2>
-          <p className="muted">{ads ? t('lookLockedText') : t('lookWebText')}</p>
-          {ads ? (
-            <button type="button" className="primary" onClick={buy}>
-              {price ? t('removeAdsBuyPrice', { p: price }) : t('removeAdsBuy')}
-            </button>
-          ) : (
-            <a className="button primary" href="https://play.google.com/store/apps/details?id=com.guessletters" target="_blank" rel="noreferrer">
-              {t('lookGetApp')}
-            </a>
-          )}
+          {/* only in the Android app: the website has every cosmetic open */}
+          <p className="muted">{t('lookLockedText')}</p>
+          <button type="button" className="primary" onClick={buy}>
+            {price ? t('removeAdsBuyPrice', { p: price }) : t('removeAdsBuy')}
+          </button>
         </div>
       )}
 
