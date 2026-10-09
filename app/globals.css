@@ -743,12 +743,12 @@ button.chip:disabled { opacity: 1; cursor: default; }
      (the keyboard stays at the bottom; on short screens the page scrolls a little). */
   .page:has(> .grid-game) { padding-left: 6px; padding-right: 6px; }
   .wgrid {
-    width: min(100%, calc(100svh - 426px - var(--kb-extra, 0px) - var(--kb-enter, 0px)));
+    width: min(100%, calc(100svh - 426px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px)));
     gap: 2px; padding: 3px; align-self: center;
   }
   /* in a room the header is scrolled away (GridGame), so the grid has the site's header height more */
   .room .grid-game { scroll-margin-top: calc(var(--topbar-h, 60px) + 6px); } /* below the site's sticky header */
-  .room .grid-game .wgrid { width: min(100%, calc(100svh - 400px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
+  .room .grid-game .wgrid { width: min(100%, calc(100svh - 400px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px))); }
   .wcell { border-radius: 4px; font-size: clamp(1.05rem, 5.6vw, 1.5rem); }
   .ltiles.wc-letters { grid-template-columns: repeat(5, 1fr); }
   .wc-target strong { font-size: 2.2rem; }
@@ -905,11 +905,13 @@ input, select, textarea { font-size: max(16px, 1em); }
   /* --kb-extra: keyboards with rows of accented letters (French: two, Spanish/Italian: one) */
   .game:has(.krow.accents) { --kb-extra: 44px; }
   .game:has(.krow.accents + .krow.accents) { --kb-extra: 52px; }
-  .game { gap: 8px; --board-max: calc(100svh - 350px - var(--kb-extra, 0px) - var(--kb-enter, 0px) + var(--chrome-save, 0px)); }
-  .game.clue-game { --board-max: calc(100svh - 495px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
-  .game.clue-game:has(.phrase-clue) { --board-max: calc(100svh - 525px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
-  .game.clue-game:has(.hint-row) { --board-max: calc(100svh - 560px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
-  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100svh - 590px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game { gap: 8px; --board-max: calc(100svh - 350px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-row, 0px) + var(--chrome-save, 0px)); }
+  /* Klasik in the app: the "first letter" / "+1 guess" ad buttons above the keyboard */
+  .game:has(.ad-row) { --ad-row: 46px; }
+  .game.clue-game { --board-max: calc(100svh - 495px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game.clue-game:has(.phrase-clue) { --board-max: calc(100svh - 525px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game.clue-game:has(.hint-row) { --board-max: calc(100svh - 560px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100svh - 590px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
   /* "Harf al" in one row in every language: tries on the left (short text), the button on the
      right with its cost on a second line. */
   .hint-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; width: 100%; }
@@ -1160,6 +1162,8 @@ body:has(.game) .backbar { position: static; }
   background: var(--card); border: 1.5px dashed var(--accent); color: var(--accent); white-space: nowrap;
 }
 .ad-button.ad-guess { width: 100%; margin-bottom: 8px; }
+.ad-row { display: flex; gap: 8px; width: 100%; max-width: 540px; }
+.ad-row .ad-button.ad-guess { flex: 1 1 0; min-width: 0; margin-bottom: 6px; min-height: 40px; padding: 4px 8px; }
 .hint-bar:has(.ad-button) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
 @media (max-width: 380px) { .ad-button { padding: 6px 8px; font-size: 0.85rem; } }
 /* Narrow phones: tries on their own line, the two buttons side by side below, never wider than the screen */
@@ -1176,8 +1180,8 @@ body:has(.game) .backbar { position: static; }
 
 /* Kelime Avı on shorter phones: a slightly lower keyboard, so the full-width grid still fits. */
 @media (max-width: 560px) and (max-height: 800px) {
-  .grid-game .wgrid { width: min(100%, calc(100svh - 396px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
-  .room .grid-game .wgrid { width: min(100%, calc(100svh - 370px - var(--kb-extra, 0px) - var(--kb-enter, 0px))); }
+  .grid-game .wgrid { width: min(100%, calc(100svh - 396px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px))); }
+  .room .grid-game .wgrid { width: min(100%, calc(100svh - 370px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px))); }
   .grid-game .keyboard .key { height: 40px; }
   .grid-game .keyboard .krow.accents .key { height: 32px; }
   .grid-game .keyboard .krow .key.enter-bar { height: 34px; }
@@ -1331,4 +1335,37 @@ body:has(.game) .backbar { position: static; }
   .ach-section { padding-left: 18px; padding-right: 12px; }
   .ach-tiers { gap: 2px; }
   .ach-tiers .medal { width: 27px; height: 27px; }
+}
+
+/* Phones (Android app and mobile browsers): bigger keyboard keys with more room between them, so a
+   thumb hits the right letter. The keyboard uses (almost) the whole screen width; --kb-more is the
+   extra height it takes, which the board gives up (the --board-max formulas above). */
+@media (max-width: 560px) {
+  .page { --kb-more: 34px; }
+  .page:has(.krow.accents) { --kb-more: 44px; }
+  .page:has(.krow.accents + .krow.accents) { --kb-more: 48px; }
+  .keyboard { --kgap: 6px; gap: 9px; }
+  .game-dock .keyboard, .game > .keyboard, .grid-game .keyboard {
+    --kb-w: min(calc(100vw - 8px), 540px);
+    width: var(--kb-w); max-width: none; margin-inline: calc((100% - var(--kb-w)) / 2);
+  }
+  .keyboard .key { height: 54px; font-size: 1.15rem; border-radius: 9px; }
+  .keyboard .krow.accents .key { height: 40px; font-size: 1rem; }
+  .keyboard .krow .key.enter-bar { height: 42px; }
+  .keyboard:has(.krow.accents + .krow.accents) { gap: 7px; }
+  .keyboard:has(.krow.accents + .krow.accents) .key { height: 46px; }
+  .keyboard:has(.krow.accents + .krow.accents) .krow.accents .key { height: 35px; }
+  .keyboard:has(.krow.accents + .krow.accents) .krow .key.enter-bar { height: 36px; }
+}
+@media (max-width: 560px) and (max-height: 720px) {
+  .page { --kb-more: 22px; }
+  .page:has(.krow.accents) { --kb-more: 28px; }
+  .page:has(.krow.accents + .krow.accents) { --kb-more: 30px; }
+  .keyboard { gap: 7px; }
+  .game .keyboard .key, .grid-game .keyboard .key { height: 49px; }
+  .game .keyboard .krow.accents .key, .grid-game .keyboard .krow.accents .key { height: 36px; }
+  .game .keyboard .krow .key.enter-bar, .grid-game .keyboard .krow .key.enter-bar { height: 36px; }
+  .game .keyboard:has(.krow.accents + .krow.accents) .key { height: 42px; }
+  .game .keyboard:has(.krow.accents + .krow.accents) .krow.accents .key { height: 31px; }
+  .game .keyboard:has(.krow.accents + .krow.accents) .krow .key.enter-bar { height: 32px; }
 }

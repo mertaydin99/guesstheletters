@@ -5,7 +5,7 @@ import { ApiError } from '@/lib/errors';
 
 export const dynamic = 'force-dynamic';
 
-// Rewarded ads (Android app): { action: 'start', kind: 'hint' | 'guess' } → { token };
+// Rewarded ads (Android app): { action: 'start', kind: 'hint' | 'guess' | 'first' } → { token };
 // { action: 'claim', token } → { pending } or { given, state }.
 export const POST = route(async ({ req, user, params }) => {
   const body = await readJson(req);

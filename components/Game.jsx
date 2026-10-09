@@ -100,7 +100,7 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
   const activeLength = activeWord?.length ?? game?.length ?? 5;
   // Letters and keyboard follow the language of the game's words.
   const wordLang = langOf(game?.lang);
-  // Klasik: the word's first letter is given, fixed in the first tile; the player types the rest.
+  // Klasik: the first letter bought with an ad (Android app) is fixed in the first tile; the player types the rest.
   const given = game?.mode === 'classic' && activeWord?.firstLetter ? activeWord.firstLetter : '';
   const typeLength = activeLength - (given ? 1 : 0);
 
@@ -183,7 +183,9 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
             continue;
           }
           if (out.state) applyState(out.state);
-          flash(out.given ? t(kind === 'hint' ? 'adHintGiven' : 'adGuessGiven') : t('adNoReward'));
+          // the first letter now sits in the first tile: what was typed so far starts over
+          if (out.given && kind === 'first') setInput([]);
+          flash(out.given ? t(kind === 'hint' ? 'adHintGiven' : kind === 'first' ? 'adFirstGiven' : 'adGuessGiven') : t('adNoReward'));
           return;
         }
         flash(t('adNoReward'));
@@ -424,10 +426,19 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
               </button>
             </div>
           )}
-          {!isMeaning && canType && ads && activeWord?.canAdGuess && triesLeft <= 2 && (
-            <button type="button" className="ad-button ad-guess" onClick={() => watchAd('guess')}>
-              <span aria-hidden="true">🎬</span> {t('adGuess')}
-            </button>
+          {!isMeaning && canType && ads && (activeWord?.canAdFirst || (activeWord?.canAdGuess && triesLeft <= 2)) && (
+            <div className="ad-row">
+              {activeWord?.canAdFirst && (
+                <button type="button" className="ad-button ad-guess" onClick={() => watchAd('first')} title={t('adFirstTitle')}>
+                  <span aria-hidden="true">🎬</span> {t('adFirst')}
+                </button>
+              )}
+              {activeWord?.canAdGuess && triesLeft <= 2 && (
+                <button type="button" className="ad-button ad-guess" onClick={() => watchAd('guess')}>
+                  <span aria-hidden="true">🎬</span> {t('adGuess')}
+                </button>
+              )}
+            </div>
           )}
           <Keyboard
             statuses={statuses}

@@ -216,16 +216,18 @@ export default function Menu({ username }) {
     const step3 = (value) => (mode === 'match' ? () => run({ mode: value }) : () => goLength(value));
     const multiOnly = (props) =>
       solo ? { ...props, disabled: true, tip: t('multiOnly'), note: <span className="muted">{t('multiOnlyHint')}</span> } : props;
+    // order on the menu (Klasik is its own card above): Kelime anlamı, Deyim, Yalancıyı bul, Kelime avı,
+    // Rakibine sor, Bir kelime bir işlem, Kelime türet, Kelime Kasırgası, Atasözü
     const cards = [
       { key: 'meaning', cls: 'meaning-card', title: t('meaningTitle'), text: t('meaningText', { n: MEANING_MAX_GUESSES }), onClick: step3(MEANING) },
       { key: 'idiom', cls: 'idiom-card', title: t('idiomTitle'), text: t('idiomText', { n: MEANING_MAX_GUESSES }), onClick: step3(IDIOM) },
-      { key: 'proverb', cls: 'proverb-card', title: t('proverbTitle'), text: t('proverbText', { n: MEANING_MAX_GUESSES }), onClick: step3(PROVERB) },
-      { key: 'letters', cls: 'letters-card', title: t('lettersTitle'), text: t('lettersText', { m: LETTERS_SECONDS / 60 }), onClick: startLetters },
-      { key: 'grid', cls: 'grid-card', title: t('gridTitle'), text: t('gridText', { m: GRID_SECONDS / 60 }), onClick: () => run({ mode: 'grid' }) },
-      { key: 'tornado', cls: 'tornado-card', title: t('tornadoTitle'), text: t('tornadoText', { s: TORNADO_ROUND_SECONDS, n: TORNADO_ROUNDS }), onClick: () => run({ mode: 'tornado' }) },
-      { key: 'wordcalc', cls: 'wordcalc-card', title: t('wordcalcTitle'), text: t('wordcalcText', { s: WORDCALC_STAGE_SECONDS }), onClick: step3(WORDCALC) },
-      multiOnly({ key: 'opponent', cls: 'opponent-card', title: t('opponentTitle'), text: t('opponentText'), onClick: startOpponent }),
       multiOnly({ key: 'liar', cls: 'liar-card', title: t('liarTitle'), text: t('liarText', { m: LIAR_ROUND_SECONDS / 60, p: LIAR_MIN_PLAYERS }), onClick: startLiar }),
+      { key: 'grid', cls: 'grid-card', title: t('gridTitle'), text: t('gridText', { m: GRID_SECONDS / 60 }), onClick: () => run({ mode: 'grid' }) },
+      multiOnly({ key: 'opponent', cls: 'opponent-card', title: t('opponentTitle'), text: t('opponentText'), onClick: startOpponent }),
+      { key: 'wordcalc', cls: 'wordcalc-card', title: t('wordcalcTitle'), text: t('wordcalcText', { s: WORDCALC_STAGE_SECONDS }), onClick: step3(WORDCALC) },
+      { key: 'letters', cls: 'letters-card', title: t('lettersTitle'), text: t('lettersText', { m: LETTERS_SECONDS / 60 }), onClick: startLetters },
+      { key: 'tornado', cls: 'tornado-card', title: t('tornadoTitle'), text: t('tornadoText', { s: TORNADO_ROUND_SECONDS, n: TORNADO_ROUNDS }), onClick: () => run({ mode: 'tornado' }) },
+      { key: 'proverb', cls: 'proverb-card', title: t('proverbTitle'), text: t('proverbText', { n: MEANING_MAX_GUESSES }), onClick: step3(PROVERB) },
     ];
     return cards.map((c) => (
       <button key={c.key} className={`choice ${c.cls}`} disabled={busy || c.disabled} onClick={c.onClick} title={c.tip}>
