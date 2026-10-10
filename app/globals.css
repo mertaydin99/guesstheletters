@@ -1192,6 +1192,10 @@ body:has(.game) .backbar { position: static; }
 .ad-button.ad-guess { width: 100%; margin-bottom: 8px; }
 .ad-row { display: flex; gap: 8px; width: 100%; max-width: 540px; }
 .ad-row .ad-button.ad-guess { flex: 1 1 0; min-width: 0; margin-bottom: 6px; min-height: 40px; padding: 4px 8px; }
+/* help that costs points: the cost on a second line, small */
+.ad-button.ad-cost { flex-direction: column; gap: 0; line-height: 1.15; }
+.ad-button.ad-cost small { font-size: 0.72rem; font-weight: 600; opacity: 0.85; }
+.ad-button.paid { border-style: solid; } /* no ad: a plain button */
 .hint-bar:has(.ad-button) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
 @media (max-width: 380px) { .ad-button { padding: 6px 8px; font-size: 0.85rem; } }
 /* Narrow phones: tries on their own line, the two buttons side by side below, never wider than the screen */
@@ -1204,6 +1208,12 @@ body:has(.game) .backbar { position: static; }
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
   }
 }
+/* The ad is the only way to a letter (app, games alone, "Reklamları kaldır" not bought): tries on the
+   left, the ad button with its cost on the right, like "Harf al" */
+.hint-bar:has(.ad-button):not(:has(.hint-button)) { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
+.hint-bar:has(.ad-button):not(:has(.hint-button)) .tries { grid-column: auto; text-align: left; }
+.game:has(.hint-bar .ad-button):not(:has(.hint-bar .hint-button)) { --ad-extra: 0px; }
+.hint-bar:has(.ad-button):not(:has(.hint-button)) .ad-button { width: auto; overflow: visible; padding: 3px 12px; min-height: 44px; }
 .remove-ads .primary { width: 100%; }
 
 /* Kelime Avı on shorter phones: a slightly lower keyboard, so the full-width grid still fits. */

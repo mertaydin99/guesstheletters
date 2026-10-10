@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { NEW_GAME_HREF } from '@/lib/last-step';
 import { api, formatSeconds, gameLabel } from '@/lib/client';
 import { keyToLetter, langOf, LOCALES, upperLettersFor } from '@/lib/lang';
-import { hintCostPercent } from '@/lib/scoring';
+import { extraGuessCostPercent, hintCostPercent } from '@/lib/scoring';
 import { useLang } from './LangProvider';
 import Board from './Board';
 import Keyboard, { letterStatuses } from './Keyboard';
@@ -45,6 +45,14 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
   // Android app with ads (1.5.0+): rewarded ads for a free letter or one more guess.
   const [ads, setAds] = useState(null);
   useEffect(() => setAds(appAds()), []);
+  // "Reklamları kaldır" bought (Android app): help comes without ads (it still costs points)
+  const [adFree, setAdFree] = useState(false);
+  useEffect(() => {
+    setAdFree(Boolean(appAds()?.adFree()));
+    const on = (e) => setAdFree(Boolean(e.detail?.free) || Boolean(appAds()?.adFree()));
+    window.addEventListener('kelime:adfree', on);
+    return () => window.removeEventListener('kelime:adfree', on);
+  }, []);
 
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -96,9 +104,12 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
   // Clue modes: Kelime anlamı, Deyim, Atasözü (guess from a clue, any word accepted, letters can be bought).
   const isMeaning = ['meaning', 'idiom', 'proverb'].includes(game?.mode);
   const isPhrase = game?.mode === 'idiom' || game?.mode === 'proverb';
-  // Kelime anlamı, Deyim, Atasözü in the Android app, played alone: letters only for a watched ad (no
-  // paid "Harf al"). The website and rooms (where ads aren't offered) keep "Harf al".
-  const adOnlyHint = Boolean(ads) && isMeaning && !inRoom && !game?.roomCode;
+  // Android app, games alone: help (Harf al, baş harf, +1 tahmin) always costs points. Without
+  // "Reklamları kaldır" it also needs a watched ad; with it, it comes at once. The website and rooms
+  // keep "Harf al" (points only).
+  const single = !inRoom && !game?.roomCode;
+  const adOnlyHint = Boolean(ads) && !adFree && isMeaning && single;
+  const appHelp = Boolean(ads) && single; // Klasik: baş harf / +1 tahmin are offered in the app
   // Each word has its own length (meaning mode and Karışık mix lengths).
   const activeLength = activeWord?.length ?? game?.length ?? 5;
   // Letters and keyboard follow the language of the game's words.
@@ -204,6 +215,26 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
       }
     },
     [ads, canType, gameId, applyState, flash, load, t],
+  );
+
+  // Klasik, "Reklamları kaldır" bought: the first letter or one more guess at once (costs points).
+  const buyHelp = useCallback(
+    async (kind) => {
+      if (!canType) return;
+      setBusy(true);
+      try {
+        const { state } = await api(`/api/games/${gameId}/hint`, { method: 'POST', body: { kind } });
+        applyState(state);
+        if (kind === 'first') setInput([]);
+        flash(t(kind === 'first' ? 'adFirstGiven' : 'adGuessGiven'));
+      } catch (err) {
+        flash(err.message);
+        if (err.status === 409) load();
+      } finally {
+        setBusy(false);
+      }
+    },
+    [canType, gameId, applyState, flash, load, t],
   );
 
   // A finished game counts toward the app's "full-screen ad every 3rd game" (shown at the next break).
@@ -411,9 +442,12 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
                 <span className="long">{t('triesHint', { n: triesLeft })}</span>
                 <span className="short">{t('triesShort', { n: triesLeft })}</span>
               </p>
-              {ads && activeWord?.canAdHint && (
-                <button type="button" className="ad-button" onClick={() => watchAd('hint')} title={t('adHintTitle')}>
-                  <span aria-hidden="true">🎬</span> {t(adOnlyHint ? 'adHintOnly' : 'adHintShort')}
+              {adOnlyHint && activeWord?.canAdHint && (
+                <button type="button" className="ad-button ad-cost" onClick={() => watchAd('hint')} title={t('adHintTitle')}>
+                  <span>
+                    <span aria-hidden="true">🎬</span> {t('adHintOnly')}
+                  </span>
+                  <small>{t('hintCost', { p: hintCostPercent(activeLength) })}</small>
                 </button>
               )}
               {!adOnlyHint && (
@@ -435,16 +469,29 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
               )}
             </div>
           )}
-          {!isMeaning && canType && ads && (activeWord?.canAdFirst || (activeWord?.canAdGuess && triesLeft <= 2)) && (
+          {!isMeaning && canType && appHelp && (activeWord?.canAdFirst || (activeWord?.canAdGuess && triesLeft <= 2)) && (
             <div className="ad-row">
               {activeWord?.canAdFirst && (
-                <button type="button" className="ad-button ad-guess" onClick={() => watchAd('first')} title={t('adFirstTitle')}>
-                  <span aria-hidden="true">🎬</span> {t('adFirst')}
+                <button
+                  type="button"
+                  className={`ad-button ad-guess ad-cost${adFree ? ' paid' : ''}`}
+                  onClick={() => (adFree ? buyHelp('first') : watchAd('first'))}
+                  title={adFree ? undefined : t('adFirstTitle')}
+                >
+                  <span>
+                    {!adFree && <span aria-hidden="true">🎬 </span>}
+                    {t(adFree ? 'buyFirst' : 'adFirst')}
+                  </span>
+                  <small>{t('hintCost', { p: hintCostPercent(activeLength) })}</small>
                 </button>
               )}
               {activeWord?.canAdGuess && triesLeft <= 2 && (
-                <button type="button" className="ad-button ad-guess" onClick={() => watchAd('guess')}>
-                  <span aria-hidden="true">🎬</span> {t('adGuess')}
+                <button type="button" className={`ad-button ad-guess ad-cost${adFree ? ' paid' : ''}`} onClick={() => (adFree ? buyHelp('guess') : watchAd('guess'))}>
+                  <span>
+                    {!adFree && <span aria-hidden="true">🎬 </span>}
+                    {t(adFree ? 'buyGuess' : 'adGuess')}
+                  </span>
+                  <small>{t('hintCost', { p: extraGuessCostPercent() })}</small>
                 </button>
               )}
             </div>
