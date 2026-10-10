@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { NEW_GAME_HREF } from '@/lib/last-step';
 import { api, formatSeconds, gameLabel } from '@/lib/client';
 import { keyToLetter, langOf, LOCALES, upperLettersFor } from '@/lib/lang';
-import { extraGuessCostPercent, hintCostPercent } from '@/lib/scoring';
+import { extraGuessCostPercent, firstLetterCostPercent, hintCostPercent } from '@/lib/scoring';
 import { useLang } from './LangProvider';
 import Board from './Board';
 import Keyboard, { letterStatuses } from './Keyboard';
@@ -112,7 +112,9 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
   const appHelp = Boolean(ads) && single; // Klasik: +1 tahmin is offered in the app only
   // Klasik, games alone: "Baş harf" everywhere. Website and app buyers get it at once; in the app
   // without "Reklamları kaldır" it needs an ad. Always costs points.
-  const firstByAd = Boolean(ads) && !adFree;
+  // In Klasik rooms ("Arkadaşlarınla oyna", "Oyuncu bul") it's there for everyone, never with an ad.
+  const firstByAd = Boolean(ads) && !adFree && single;
+  const canFirst = single ? Boolean(activeWord?.canAdFirst) : Boolean(activeWord?.canBuyFirst);
   // Each word has its own length (meaning mode and Karışık mix lengths).
   const activeLength = activeWord?.length ?? game?.length ?? 5;
   // Letters and keyboard follow the language of the game's words.
@@ -474,9 +476,9 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
               )}
             </div>
           )}
-          {!isMeaning && canType && single && (activeWord?.canAdFirst || (appHelp && activeWord?.canAdGuess && triesLeft <= 2)) && (
+          {!isMeaning && canType && (canFirst || (appHelp && activeWord?.canAdGuess && triesLeft <= 2)) && (
             <div className="ad-row">
-              {activeWord?.canAdFirst && (
+              {canFirst && (
                 <button
                   type="button"
                   className={`ad-button ad-guess ad-cost${firstByAd ? '' : ' paid'}`}
@@ -489,7 +491,7 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
                   </span>
                   <small>
                     {firstByAd && `${t('adWatch')} · `}
-                    {t('hintCost', { p: hintCostPercent(activeLength) })}
+                    {t('hintCost', { p: firstLetterCostPercent() })}
                   </small>
                 </button>
               )}

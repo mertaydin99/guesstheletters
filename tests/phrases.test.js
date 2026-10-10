@@ -73,11 +73,12 @@ test('clue modes and "Harf al" points', () => {
   assert.equal(pointsFor('meaning', 8, 1, true, 1), 84); // 160 × 52.5%
   assert.equal(pointsFor('proverb', 4, 1, true, 4), 0); // every letter bought
   assert.equal(pointsFor('meaning', 5, 1, true, 2), 23);
-  // Klasik (Android app, games alone): the first letter costs like "Harf al", +1 tahmin halves the points
+  // Klasik: "Baş harf" −30% at every length, +1 tahmin halves the points
   assert.equal(pointsFor('classic', 5, 1, true), 100);
-  assert.equal(pointsFor('classic', 5, 1, true, 1), 48); // 100 × 48%
+  assert.equal(pointsFor('classic', 5, 1, true, 1), 70); // 100 × 70%
+  assert.equal(pointsFor('classic', 8, 1, true, 1), Math.round(pointsFor('classic', 8, 1, true) * 0.7));
   assert.equal(pointsFor('classic', 5, 1, true, 0, 1), 50);
-  assert.equal(pointsFor('classic', 5, 1, true, 1, 1), 24);
+  assert.equal(pointsFor('classic', 5, 1, true, 1, 1), 35);
   assert.equal(pointsFor('classic', 5, 6, false, 1, 1), 0);
 });
 
