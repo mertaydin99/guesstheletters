@@ -77,8 +77,13 @@ test('meaning scoring: separate points, 3 tries', () => {
   assert.equal(meaningPoints(6, 1, false), 0);
   assert.equal(pointsFor('meaning', 7, 1, true), 140);
   assert.equal(pointsFor('classic', 7, 1, true), 800);
-  assert.equal(meaningTimeBonus(100, 5, 5), 200);
+  // 7 minutes; at most one word's full points (the average base of the run's words)
+  assert.equal(meaningTimeBonus(0, 5, 5, [5, 5, 5, 5, 5]), 100);
+  assert.equal(meaningTimeBonus(210, 5, 5, [5, 5, 5, 5, 5]), 50);
+  assert.equal(meaningTimeBonus(210, 5, 5, [8, 8, 8, 8, 8]), 80);
+  assert.equal(meaningTimeBonus(420, 5, 5, [5]), 0);
   assert.equal(meaningTimeBonus(100, 0, 5), 0);
+  assert.equal(meaningTimeBonus(0, 2.5, 5), 50); // letters bought: a word counts only partly
 });
 
 test('clues that say nothing once the answer is hidden are skipped', async () => {

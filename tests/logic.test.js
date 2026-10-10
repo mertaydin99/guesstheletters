@@ -56,11 +56,15 @@ test('wordPoints: longer words and fewer guesses are worth more', () => {
 });
 
 test('serialTimeBonus scales with speed, length and words solved', () => {
-  assert.equal(serialTimeBonus(5, 100, 5, 5), 200);
-  assert.equal(serialTimeBonus(7, 100, 5, 5), 1600);
+  // budget by length (4 → 300 s, 5 → 360, 6 → 420, 7 → 480, 8 → 540); at most one word's base points
+  assert.equal(serialTimeBonus(5, 100, 5, 5), 72); // 100 × 260/360
+  assert.equal(serialTimeBonus(7, 100, 5, 5), 633); // 800 × 380/480
+  assert.equal(serialTimeBonus(5, 0, 5, 5), 100); // never more than one word
   assert.equal(serialTimeBonus(5, 100, 0, 5), 0);
   assert.equal(serialTimeBonus(5, 400, 5, 5), 0);
-  assert.equal(serialTimeBonus(5, 100, 2, 5), 80);
+  assert.equal(serialTimeBonus(8, 500, 5, 5), 89);
+  assert.equal(serialTimeBonus(4, 310, 5, 5), 0);
+  assert.equal(serialTimeBonus(5, 100, 2, 5), 29);
 });
 
 test('periodStart uses Istanbul midnight and Monday', () => {
@@ -101,7 +105,7 @@ test('4-letter words and Karışık (mixed) rules', async () => {
   const lengths = [5, 8, 4, 6, 7];
   assert.equal(wordPoints(5, 1) + wordPoints(8, 1), 1300);
   assert.deepEqual([1, 2, 3, 4, 5, 6].map((n) => wordPoints(7, n)), [800, 640, 480, 320, 160, 160]);
-  assert.equal(serialTimeBonus(lengths, 100, 5, 5), Math.round(200 * ((50 + 100 + 150 + 800 + 1200) / 5 / 100)));
+  assert.equal(serialTimeBonus(lengths, 100, 5, 5), Math.round(((50 + 100 + 150 + 800 + 1200) / 5) * (320 / 420))); // budget 420 s
   assert.equal(serialTimeBonus(6, 100, 5, 5), serialTimeBonus([6], 100, 5, 5));
   const { gameLabelFor } = await import('../lib/i18n.js');
   assert.equal(gameLabelFor('tr', { mode: 'classic', length: 0, type: 'serial' }), 'Karışık · Seri (5 kelime)');
