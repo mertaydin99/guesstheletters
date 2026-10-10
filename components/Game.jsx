@@ -445,9 +445,11 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
               {adOnlyHint && activeWord?.canAdHint && (
                 <button type="button" className="ad-button ad-cost" onClick={() => watchAd('hint')} title={t('adHintTitle')}>
                   <span>
-                    <span aria-hidden="true">🎬</span> {t('adHintOnly')}
+                    <span aria-hidden="true">🎬</span> {t('hintLabel')}
                   </span>
-                  <small>{t('hintCost', { p: hintCostPercent(activeLength) })}</small>
+                  <small>
+                    {t('adWatch')} · {t('hintCost', { p: hintCostPercent(activeLength) })}
+                  </small>
                 </button>
               )}
               {!adOnlyHint && (
@@ -480,18 +482,24 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
                 >
                   <span>
                     {!adFree && <span aria-hidden="true">🎬 </span>}
-                    {t(adFree ? 'buyFirst' : 'adFirst')}
+                    {t('adFirstShort')}
                   </span>
-                  <small>{t('hintCost', { p: hintCostPercent(activeLength) })}</small>
+                  <small>
+                    {!adFree && `${t('adWatch')} · `}
+                    {t('hintCost', { p: hintCostPercent(activeLength) })}
+                  </small>
                 </button>
               )}
               {activeWord?.canAdGuess && triesLeft <= 2 && (
                 <button type="button" className={`ad-button ad-guess ad-cost${adFree ? ' paid' : ''}`} onClick={() => (adFree ? buyHelp('guess') : watchAd('guess'))}>
                   <span>
                     {!adFree && <span aria-hidden="true">🎬 </span>}
-                    {t(adFree ? 'buyGuess' : 'adGuess')}
+                    {t('adGuessShort')}
                   </span>
-                  <small>{t('hintCost', { p: extraGuessCostPercent() })}</small>
+                  <small>
+                    {!adFree && `${t('adWatch')} · `}
+                    {t('hintCost', { p: extraGuessCostPercent() })}
+                  </small>
                 </button>
               )}
             </div>
