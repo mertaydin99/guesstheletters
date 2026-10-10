@@ -132,10 +132,11 @@ test('bir kelime bir işlem: letters, joker, steps, target, scoring', () => {
   assert.equal(applySteps(nums, []).value, null);
   assert.deepEqual([0, 1, 3, 3, 10, 15, 40, 90, 101].map(calcPoints), [10, 8, 7, 7, 6, 5, 3, 1, 0]);
   // target 300: 303 and 297 are equally close (3)
+  // in a room every player scores by their own length and closeness, like alone
   const calc = roomCalcScores([{ id: 'a', distance: 3, ops: 4 }, { id: 'b', distance: 3, ops: 2 }, { id: 'c', distance: 9, ops: 1 }, { id: 'd', distance: null, ops: 0 }]);
-  assert.deepEqual([...calc.values()], [6, 7, 0, 0]);
-  assert.deepEqual([...roomCalcScores([{ id: 'x', distance: 0, ops: 3 }, { id: 'y', distance: 1, ops: 1 }]).values()], [10, 0]);
-  assert.deepEqual([...roomWordScores([{ id: 1, length: 7 }, { id: 2, length: 7 }, { id: 3, length: 5 }]).values()], [7, 7, 0]);
+  assert.deepEqual([...calc.values()], [calcPoints(3), calcPoints(3), calcPoints(9), 0]);
+  assert.deepEqual([...roomCalcScores([{ id: 'x', distance: 0, ops: 3 }, { id: 'y', distance: 1, ops: 1 }]).values()], [10, 8]);
+  assert.deepEqual([...roomWordScores([{ id: 1, length: 7 }, { id: 2, length: 7 }, { id: 3, length: 5 }]).values()], [7, 7, 5]);
   assert.deepEqual([...roomWordScores([{ id: 1, length: 0 }]).values()], [0]);
   assert.deepEqual(stageOf(3), { round: 1, stage: 'calc' });
 });
