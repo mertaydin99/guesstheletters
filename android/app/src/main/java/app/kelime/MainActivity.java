@@ -50,8 +50,13 @@ public class MainActivity extends Activity {
     private long startedAt;
     private boolean onScreen;
     private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
-    private Ads ads;
-    private Billing billing;
+    // read from the page's thread too (AppBridge): volatile, and made before the page loads
+    private volatile Ads ads;
+    private volatile Billing billing;
+    private GoogleSignIn google;
+    /** No WebView on the phone (being updated / switched off): only a message is shown. */
+    private boolean broken;
+    private boolean destroyed;
     private final Runnable stopWaiting = () -> {
         if (!MatchWait.waiting(this)) MatchWait.stop(this);
     };
@@ -60,7 +65,21 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        try {
+            setContentView(R.layout.activity_main);
+        } catch (RuntimeException e) {
+            // Android System WebView is missing, switched off or being updated right now: say so
+            // instead of crashing (opening the app again a moment later usually works).
+            broken = true;
+            TextView msg = new TextView(this);
+            msg.setText(R.string.webview_missing);
+            msg.setGravity(Gravity.CENTER);
+            msg.setTextSize(18);
+            int pad = (int) (24 * getResources().getDisplayMetrics().density);
+            msg.setPadding(pad, pad, pad, pad);
+            setContentView(msg);
+            return;
+        }
         webView = findViewById(R.id.web);
         progress = findViewById(R.id.progress);
         offline = findViewById(R.id.offline);
@@ -87,6 +106,13 @@ public class MainActivity extends Activity {
         settings.setSupportMultipleWindows(false);
         settings.setUserAgentString(settings.getUserAgentString() + " KelimeApp/1");
         CookieManager.getInstance().setAcceptCookie(true);
+
+        // Before the page can call them (AppBridge): ads, "Reklamları kaldır", Google sign-in.
+        billing = new Billing(this);
+        ads = new Ads(this);
+        google = new GoogleSignIn(this);
+        // A lobby wait left over from before the app was closed: the page says again if it waits.
+        MatchWait.setWaiting(this, false, null, null, null, null, null);
 
         webView.addJavascriptInterface(new AppBridge(this), "KelimeApp");
         webView.setWebChromeClient(new WebChromeClient() {
@@ -132,14 +158,12 @@ public class MainActivity extends Activity {
         String fromNotification = pageFromIntent(getIntent());
         if (fromNotification != null) {
             webView.loadUrl(fromNotification);
-        } else if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
+        } else {
             webView.loadUrl(siteUrl + "/");
         }
 
         // Ads (rewarded on request, full-screen every 3rd game) and "Reklamları kaldır".
-        billing = new Billing(this);
         billing.start();
-        ads = new Ads(this);
         ads.start();
 
         // Keep the daily reminder's alarm set (Android drops alarms when the app is force-stopped).
@@ -171,6 +195,7 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        if (broken) return;
         String page = pageFromIntent(intent);
         if (page != null) webView.loadUrl(page);
     }
@@ -342,8 +367,17 @@ public class MainActivity extends Activity {
     /** Run a bit of script on the page (main thread). */
     void runJs(String script) {
         runOnUiThread(() -> {
-            if (webView != null) webView.evaluateJavascript(script, null);
+            if (webView != null && !destroyed) webView.evaluateJavascript(script, null);
         });
+    }
+
+    /** "Google ile devam et" (the page asked through AppBridge). */
+    void googleSignIn(String clientId) {
+        if (google != null && !destroyed) google.start(clientId);
+    }
+
+    boolean isGone() {
+        return destroyed || isFinishing() || isDestroyed();
     }
 
     // ── "Oyuncu bul" lobby in the background (MatchWait) ──────────────────────────────────
@@ -399,6 +433,10 @@ public class MainActivity extends Activity {
      * Without an answer (offline screen, page still loading) the browser history is used.
      */
     private void handleBack() {
+        if (broken) {
+            finish();
+            return;
+        }
         if (offline.getVisibility() == View.VISIBLE || splash.getVisibility() == View.VISIBLE) {
             finish();
             return;
@@ -424,6 +462,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (broken) return;
         onScreen = true;
         webView.onResume();
         MatchWait.stop(this); // back on screen: the page checks in by itself
@@ -435,6 +474,10 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        if (broken) {
+            super.onPause();
+            return;
+        }
         onScreen = false;
         MatchWait.start(this); // waiting in a lobby: keep the place while the app is away (≈3 min)
         CookieManager.getInstance().flush(); // stay logged in
@@ -444,13 +487,19 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
+        // The WebView's history is not saved here: with a long history it is too big for Android
+        // ("TransactionTooLargeException", a crash). After Android closed the app, it starts at the home page.
         super.onSaveInstanceState(outState);
-        webView.saveState(outState);
     }
 
     @Override
     protected void onDestroy() {
+        destroyed = true;
         handler.removeCallbacksAndMessages(null);
+        if (broken) {
+            super.onDestroy();
+            return;
+        }
         MatchWait.stop(this);
         if (billing != null) billing.destroy();
         webView.removeJavascriptInterface("KelimeApp");

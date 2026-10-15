@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/client';
 import { useLang } from './LangProvider';
+import PasswordInput from './PasswordInput';
 
-export default function DeleteAccount() {
+export default function DeleteAccount({ hasPassword = true }) {
   const router = useRouter();
   const { t } = useLang();
   const [password, setPassword] = useState('');
@@ -40,16 +41,17 @@ export default function DeleteAccount() {
     <form className="card danger" onSubmit={submit}>
       <h2>{t('deleteTitle')}</h2>
       <p className="muted">{t('deleteText')}</p>
+      {hasPassword && (
       <label>
         {t('yourPassword')}
-        <input
-          type="password"
+        <PasswordInput
           autoComplete="current-password"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
       </label>
+      )}
       <label className="check">
         <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />{' '}
         {t('deleteConfirm')}

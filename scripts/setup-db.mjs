@@ -73,6 +73,8 @@ const MIGRATIONS = [
   ['words', 'letters_seed', 'ALTER TABLE words ADD COLUMN letters_seed TINYINT(1) NOT NULL DEFAULT 0'],
   ['users', 'banned_at', 'ALTER TABLE users ADD COLUMN banned_at DATETIME NULL'],
   ['users', 'last_seen', 'ALTER TABLE users ADD COLUMN last_seen DATETIME NULL'],
+  ['users', 'has_password', 'ALTER TABLE users ADD COLUMN has_password TINYINT(1) NOT NULL DEFAULT 1'],
+  ['users', 'google_sub', 'ALTER TABLE users ADD COLUMN google_sub VARCHAR(64) NULL'],
   ['game_words', 'phrase_id', 'ALTER TABLE game_words ADD COLUMN phrase_id INT UNSIGNED NULL'],
   ['game_words', 'revealed', 'ALTER TABLE game_words ADD COLUMN revealed VARCHAR(40) NULL'],
   ['room_words', 'phrase_id', 'ALTER TABLE room_words ADD COLUMN phrase_id INT UNSIGNED NULL'],
@@ -289,6 +291,7 @@ async function main() {
     ['games', 'idx_games_round', 'ALTER TABLE games ADD KEY idx_games_round (round_id)'],
     ['scores', 'idx_scores_finished', 'ALTER TABLE scores ADD KEY idx_scores_finished (finished_at)'],
     ['users', 'idx_users_created', 'ALTER TABLE users ADD KEY idx_users_created (created_at)'],
+    ['users', 'uq_users_google', 'ALTER TABLE users ADD UNIQUE KEY uq_users_google (google_sub)'],
   ]) {
     if (!(await hasIndex(conn, table, index))) {
       await conn.query(ddl);

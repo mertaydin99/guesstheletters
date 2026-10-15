@@ -8,6 +8,7 @@ import { LanguageSwitch } from '@/components/LangProvider';
 import Link from 'next/link';
 import { SEO_MODES, seoSlug } from '@/lib/seo-pages';
 import { modeNameFor } from '@/lib/i18n';
+import { googleClientId } from '@/lib/google-auth';
 
 function safeNext(value) {
   return typeof value === 'string' && value.startsWith('/') && !value.startsWith('//') ? value : '/';
@@ -27,7 +28,7 @@ export default async function Home({ searchParams }) {
           <p>{t(lang, 'heroText')}</p>
           <p className="muted">{t(lang, 'heroLogin')}</p>
         </section>
-        <AuthForm next={next} />
+        <AuthForm next={next} googleClientId={googleClientId()} />
         {/* The game modes, each with its own page (lib/seo-pages.js) */}
         <nav className="seo-home card" aria-label={t(lang, 'seoModesTitle')}>
           <h2>{t(lang, 'seoModesTitle')}</h2>

@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 // Privacy policy. Set CONTACT_EMAIL in the server's .env file so players can reach you.
 // Update the date below when you change the text.
-const UPDATED = { tr: '3 Ekim 2026', en: '3 October 2026' };
+const UPDATED = { tr: '15 Ekim 2026', en: '15 October 2026' };
 
 export default async function PrivacyPage() {
   const lang = await getLang();
@@ -33,6 +33,12 @@ export default async function PrivacyPage() {
         <li>
           <strong>Hesap bilgileri:</strong> e-posta adresiniz, seçtiğiniz kullanıcı adı ve şifreniz. Şifreniz yalnızca
           geri çevrilemez biçimde (bcrypt ile) saklanır.
+        </li>
+        <li>
+          <strong>Google ile giriş:</strong> &quot;Google ile devam et&quot;i kullanırsanız Google bize e-posta
+          adresinizi, adınızı ve Google hesap kimliğinizi verir. Adınız yalnızca kullanıcı adı önerisi için kullanılır
+          ve saklanmaz; e-posta adresiniz ve Google hesap kimliğiniz hesabınızla birlikte saklanır. Google şifrenizi
+          hiçbir zaman görmeyiz.
         </li>
         <li>
           <strong>Oyun verileri:</strong> oynadığınız oyunlar, tahminleriniz, doğru kelime sayınız, süreleriniz ve
@@ -165,6 +171,12 @@ function PrivacyEn({ contact }) {
         <li>
           <strong>Account details:</strong> your email address, the username you choose and your password. Your
           password is only stored in an irreversible form (bcrypt).
+        </li>
+        <li>
+          <strong>Sign in with Google:</strong> if you use &quot;Continue with Google&quot;, Google gives us your email
+          address, your name and your Google account ID. Your name is only used to suggest a username and is not
+          stored; your email address and Google account ID are stored with your account. We never see your Google
+          password.
         </li>
         <li>
           <strong>Game data:</strong> the games you play, your guesses, number of correct words, times and points.

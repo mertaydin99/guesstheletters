@@ -79,12 +79,30 @@ public class MatchWait extends Service {
             Intent i = new Intent(c, MatchWait.class);
             if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i);
             else c.startService(i);
+            starting = true;
         } catch (RuntimeException e) {
             // Android didn't allow it (e.g. already in the background): the lobby works as before
         }
     }
 
+    /**
+     * Started but not yet in the foreground: Android crashes the app if such a service is stopped
+     * before it called startForeground() ("did not then call Service.startForeground()"). Happens
+     * when the player leaves and comes back at once, e.g. a permission question at app start.
+     */
+    private static volatile boolean starting;
+    private static final String ACTION_STOP = "app.kelime.STOP_WAIT";
+
     static void stop(Context c) {
+        if (starting) {
+            // let it go to the foreground first, then it stops itself
+            try {
+                c.startService(new Intent(c, MatchWait.class).setAction(ACTION_STOP));
+                return;
+            } catch (RuntimeException e) {
+                // not allowed now: stop it directly
+            }
+        }
         c.stopService(new Intent(c, MatchWait.class));
     }
 
@@ -110,6 +128,13 @@ public class MatchWait extends Service {
             if (Build.VERSION.SDK_INT >= 34) startForeground(ID_WAIT, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE);
             else startForeground(ID_WAIT, n);
         } catch (RuntimeException e) {
+            starting = false;
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        starting = false;
+        if (intent != null && ACTION_STOP.equals(intent.getAction())) {
+            // the player came back before the service was up: done
             stopSelf();
             return START_NOT_STICKY;
         }

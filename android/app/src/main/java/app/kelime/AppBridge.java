@@ -68,19 +68,25 @@ final class AppBridge {
     /** A rewarded ad for the server's token; the answer comes back through window.__kelimeAd. */
     @JavascriptInterface
     public void showRewarded(String token) {
-        activity.runOnUiThread(() -> activity.ads().showRewarded(token));
+        activity.runOnUiThread(() -> {
+            if (activity.ads() != null) activity.ads().showRewarded(token);
+        });
     }
 
     /** A game ended (counts towards the full-screen ad every 3rd game). */
     @JavascriptInterface
     public void gameFinished(String gameId) {
-        activity.runOnUiThread(() -> activity.ads().gameFinished(gameId));
+        activity.runOnUiThread(() -> {
+            if (activity.ads() != null) activity.ads().gameFinished(gameId);
+        });
     }
 
     /** The player left a game page: a moment where a full-screen ad may be shown. */
     @JavascriptInterface
     public void breakPoint() {
-        activity.runOnUiThread(() -> activity.ads().breakPoint());
+        activity.runOnUiThread(() -> {
+            if (activity.ads() != null) activity.ads().breakPoint();
+        });
     }
 
     /** "Reklamları kaldır" bought (with this Google Play account). */
@@ -92,23 +98,37 @@ final class AppBridge {
     /** Its price from Google Play ("" until known). */
     @JavascriptInterface
     public String removeAdsPrice() {
-        return activity.billing().price();
+        Billing b = activity.billing(); // (this thread: the page may ask before the app has started)
+        return b == null ? "" : b.price();
     }
 
     @JavascriptInterface
     public void buyRemoveAds() {
-        activity.runOnUiThread(() -> activity.billing().buy());
+        activity.runOnUiThread(() -> {
+            if (activity.billing() != null) activity.billing().buy();
+        });
     }
 
     /** Where the consent message is required (EU/UK …), the player must be able to change it. */
     @JavascriptInterface
     public boolean adPrivacyRequired() {
-        return activity.ads().privacyOptionsRequired();
+        Ads a = activity.ads();
+        return a != null && a.privacyOptionsRequired();
     }
 
     @JavascriptInterface
     public void adPrivacyOptions() {
-        activity.runOnUiThread(() -> activity.ads().showPrivacyOptions());
+        activity.runOnUiThread(() -> {
+            if (activity.ads() != null) activity.ads().showPrivacyOptions();
+        });
+    }
+
+    // ── "Google ile devam et" (GoogleSignIn) ───────────────────────────────────────────────
+
+    /** The phone's Google account picker; the ID token comes back through window.__kelimeGoogle(token). */
+    @JavascriptInterface
+    public void googleSignIn(String clientId) {
+        activity.runOnUiThread(() -> activity.googleSignIn(clientId));
     }
 
     // ── Look (light / dark) ────────────────────────────────────────────────────────────────

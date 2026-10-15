@@ -13,6 +13,7 @@ import FriendsNav from '@/components/FriendsNav';
 import AppAds from '@/components/AppAds';
 import AchievementWatcher from '@/components/Achievements';
 import { LookSync } from '@/components/Cosmetics';
+import { GetAppPrompt, RatePrompt } from '@/components/AppPrompts';
 import { LangProvider, LanguageSwitch } from '@/components/LangProvider';
 import { ThemeSync, ThemeToggle } from '@/components/ThemeSwitch';
 import { SITE_URL } from '@/lib/site';
@@ -109,6 +110,8 @@ export default async function RootLayout({ children }) {
           {user && <InviteWatcher />}
           {user && <AppAds />}
           {user && <AchievementWatcher />}
+          {user && <RatePrompt />}
+          <GetAppPrompt />
         </LangProvider>
         <ServiceWorker />
       </body>

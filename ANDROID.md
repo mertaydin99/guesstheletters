@@ -300,3 +300,19 @@ only for a quick test without the AdMob callback.
 - **Debug build shows "No connection":** the game must be running on your computer (`docker compose up -d` or
   `npm run dev`), and `site_url` in `app/src/debug/res/values/config.xml` must match (`http://10.0.2.2:3000` in the
   emulator; a real phone needs your computer's Wi-Fi IP, and Windows may ask to allow Node/Docker through its firewall).
+
+## Google ile giriş ("Google ile devam et", app 1.7.0+)
+
+The website uses Google's own button; the app uses the phone's Google account picker
+(GoogleSignIn.java, Credential Manager), because Google blocks its sign-in page inside a WebView.
+Both give the server an ID token for the same **Web client ID** (`GOOGLE_CLIENT_ID` in `.env`), checked
+in lib/google-auth.js. Setup in Google Cloud Console (one project) → APIs & Services:
+
+1. OAuth consent screen: app name, support email, the site's domain; publish it ("In production").
+2. Credentials → OAuth client ID → **Web application**: Authorized JavaScript origins
+   `https://guessletters.com`. Its client ID goes into `.env` as `GOOGLE_CLIENT_ID`, then `pm2 reload`.
+3. Credentials → OAuth client ID → **Android**: package `com.guessletters`, SHA-1 of the **app signing
+   key** (Play Console → Test and release → App integrity → App signing). Make a second Android client
+   with the upload key's SHA-1 for builds installed outside Google Play.
+
+The Android client ID itself is not put anywhere: Google matches it by package and signing key.

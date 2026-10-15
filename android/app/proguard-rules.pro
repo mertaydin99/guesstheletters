@@ -12,3 +12,9 @@
 # Ads and Google Play purchases (the libraries bring their own rules; these keep our classes readable in crash reports).
 -keep class app.kelime.Ads { *; }
 -keep class app.kelime.Billing { *; }
+
+# "Google ile devam et" (Credential Manager finds its Google Play services provider by name).
+-if class androidx.credentials.CredentialManager
+-keep class androidx.credentials.playservices.** {
+  *;
+}

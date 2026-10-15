@@ -14,4 +14,5 @@
     <string name="match_stop_title">Eşleşme araması durdu</string>
     <string name="billing_pending">Ödeme bekleniyor: tamamlanınca reklamlar kalkar.</string>
     <string name="billing_unavailable">Google Play satın alma şu an kullanılamıyor. Daha sonra tekrar dene.</string>
+    <string name="webview_missing">Oyun için “Android System WebView” gerekiyor; bu telefonda şu an güncelleniyor ya da kapalı. Google Play’den güncelleyip oyunu tekrar aç.</string>
 </resources>

@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS users (
   email         VARCHAR(191) NOT NULL,
   username      VARCHAR(20)  NOT NULL,
   password_hash VARCHAR(100) NOT NULL,
+  has_password  TINYINT(1)   NOT NULL DEFAULT 1, -- 0: made with "Google ile devam et", no password yet
+  google_sub    VARCHAR(64)  NULL,             -- Google account id (lib/google-auth.js)
   created_at    DATETIME     NOT NULL,
   last_seen     DATETIME     NULL,             -- last time an app page of theirs checked in (online count)
   banned_at     DATETIME     NULL,             -- banned by an admin (reports): logged out, can't log in
@@ -18,7 +20,8 @@ CREATE TABLE IF NOT EXISTS users (
   KEY idx_users_last_seen (last_seen),
   KEY idx_users_bot (is_bot),
   KEY idx_users_created (created_at),
-  UNIQUE KEY uq_users_username (username)
+  UNIQUE KEY uq_users_username (username),
+  UNIQUE KEY uq_users_google (google_sub)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Secret-word pools (the common words picked at random).

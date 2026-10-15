@@ -67,10 +67,10 @@ export default async function AccountPage() {
       </Link>
       <RemoveAdsCard />
       <ThemeSwitch />
-      <ChangePassword />
+      <ChangePassword hasPassword={Boolean(account.has_password)} />
       <ReminderSettings />
       <BlockedList />
-      <DeleteAccount />
+      <DeleteAccount hasPassword={Boolean(account.has_password)} />
     </main>
   );
 }

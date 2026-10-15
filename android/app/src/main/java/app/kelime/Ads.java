@@ -66,7 +66,11 @@ final class Ads {
         consent = UserMessagingPlatform.getConsentInformation(activity);
         ConsentRequestParameters params = new ConsentRequestParameters.Builder().build();
         consent.requestConsentInfoUpdate(activity, params,
-                () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity, formError -> init()),
+                () -> {
+                    // the player may have left the app already: no form on a closed screen (a crash)
+                    if (activity.isGone()) return;
+                    UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity, formError -> init());
+                },
                 requestError -> init());
         // Consent given on an earlier start: ads can be loaded right away.
         init();
@@ -75,7 +79,9 @@ final class Ads {
     private void init() {
         if (initStarted || consent == null || !consent.canRequestAds()) return;
         initStarted = true;
-        new Thread(() -> MobileAds.initialize(activity, status -> activity.runOnUiThread(() -> {
+        Context app = activity.getApplicationContext();
+        new Thread(() -> MobileAds.initialize(app, status -> activity.runOnUiThread(() -> {
+            if (activity.isGone()) return;
             ready = true;
             preloadRewarded();
             preloadInterstitial();
@@ -89,6 +95,7 @@ final class Ads {
     }
 
     void showPrivacyOptions() {
+        if (activity.isGone()) return;
         UserMessagingPlatform.showPrivacyOptionsForm(activity, formError -> init());
     }
 
@@ -110,7 +117,8 @@ final class Ads {
                 if (waitingToken != null) {
                     String token = waitingToken;
                     waitingToken = null;
-                    showRewarded(token);
+                    if (activity.isGone()) answer(token, "failed");
+                    else showRewarded(token);
                 }
             }
 
@@ -130,7 +138,7 @@ final class Ads {
     /** The page asked for a rewarded ad (on the main thread). */
     void showRewarded(String token) {
         if (token == null || !token.matches("[0-9a-f]{32}")) return;
-        if (showing) {
+        if (showing || activity.isGone()) {
             answer(token, "failed");
             return;
         }
@@ -213,7 +221,7 @@ final class Ads {
 
     /** The player left a game page: the full-screen ad, if it's time for one and one is loaded. */
     void breakPoint() {
-        if (Billing.adFree(activity) || showing) return;
+        if (Billing.adFree(activity) || showing || activity.isGone()) return;
         if (prefs.getInt(KEY_GAMES, 0) < EVERY_N_GAMES) return;
         if (interstitial == null || !fresh(interstitialAt)) {
             interstitial = null;

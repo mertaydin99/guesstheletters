@@ -1572,3 +1572,27 @@ body:has(.game) .backbar { position: static; }
 .look-try-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }
 .ach-account-link.looks .look-icon { font-size: 1.8rem; width: 40px; }
 .look-banner.ok .look-count { color: var(--ink); margin: 0; }
+
+/* ── Password eye, Google sign-in ────────────────────────────────────────── */
+.password-box { position: relative; display: block; margin-top: 6px; }
+.password-box input { margin-top: 0; padding-right: 48px; }
+.password-eye {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; border: none; background: none; box-shadow: none;
+  color: var(--ink-soft); border-radius: 8px;
+}
+.password-eye:hover, .password-eye[aria-pressed="true"] { color: var(--accent); }
+.password-eye:active:not(:disabled) { transform: translateY(-50%); box-shadow: none; }
+.password-eye:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.social-login { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin: 4px 0 6px; }
+.or-line { display: flex; align-items: center; gap: 10px; color: var(--ink-soft); font-size: 0.85rem; }
+.or-line::before, .or-line::after { content: ''; flex: 1; border-top: 1px solid var(--card-edge); }
+.gsi-box { display: flex; justify-content: center; min-height: 44px; }
+.google-button {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 0;
+  background: #fff; color: #1f1f1f; border-color: #dadce0; font-weight: 600; border-radius: 999px; box-shadow: 0 2px 0 #dadce0;
+}
+.google-button:hover:not(:disabled) { background: #f7f8f8; }
+:root[data-theme="dark"] .google-button { background: #131314; color: #e3e3e3; border-color: #8e918f; box-shadow: none; }
+.invite-popup a.button.full { margin-top: 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .google-button { background: #131314; color: #e3e3e3; border-color: #8e918f; box-shadow: none; } }
