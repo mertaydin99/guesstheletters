@@ -110,7 +110,7 @@ export default function GridGame({ game, inRoom, applyState, load, remaining, t,
       {playing ? (
         <>
           <div className="wfound-line">
-            <span>{t('lettersFound', { n: game.found.length, p: game.score })}</span>
+            <span>{t(game.found.length === 1 ? 'lettersFoundOne' : 'lettersFound', { n: game.found.length, p: game.score })}</span>
             <button type="button" className="link-button" onClick={finish}>
               {t('lettersFinish')}
             </button>

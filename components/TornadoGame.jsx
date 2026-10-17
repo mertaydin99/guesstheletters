@@ -143,7 +143,7 @@ export default function TornadoGame({ game, inRoom, applyState, load, remaining,
               </>
             ) : (
               <>
-                <span>{t('lettersFound', { n: game.found.length, p: game.score })}</span>
+                <span>{t(game.found.length === 1 ? 'lettersFoundOne' : 'lettersFound', { n: game.found.length, p: game.score })}</span>
                 {(byRound.get(game.round) ?? []).length > 0 && (
                   <span className="muted small">{t('tThisRound', { n: byRound.get(game.round).length })}</span>
                 )}

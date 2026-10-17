@@ -195,7 +195,7 @@ export default function LettersGame({ game, inRoom, applyState, load, remaining,
 
           <section className="lfound card">
             <div className="lfound-head">
-              <strong>{t('lettersFound', { n: game.found.length, p: game.score })}</strong>
+              <strong>{t(game.found.length === 1 ? 'lettersFoundOne' : 'lettersFound', { n: game.found.length, p: game.score })}</strong>
               <button type="button" className="link-button" onClick={finish}>
                 {t('lettersFinish')}
               </button>
