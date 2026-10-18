@@ -243,10 +243,11 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
   );
 
   // A finished game counts toward the app's "full-screen ad every 3rd game" (shown at the next break).
-  // A single-player series (5 words) counts as 3 games: the ad comes after 1 series or 3 single games.
+  // A series (5 words; alone, with friends or in "Oyuncu bul") counts as 3 games: the ad comes after
+  // 1 series or 3 single games.
   useEffect(() => {
     if (!ads || game?.status !== 'finished') return;
-    const parts = game.type === 'serial' && single ? 3 : 1;
+    const parts = game.type === 'serial' ? 3 : 1;
     // the app only remembers the last id: report each game once, also when its page is opened again
     let done = [];
     try {
@@ -261,7 +262,7 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
     } catch {
       // no storage: the app's own check still counts each game once in a row
     }
-  }, [ads, game?.status, game?.id, game?.type, single]);
+  }, [ads, game?.status, game?.id, game?.type]);
 
   // Başarımlar: a game ended, the pop-up looks for new achievements (components/Achievements.jsx).
   useEffect(() => {
