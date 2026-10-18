@@ -1,12 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/client';
 import { useLang } from './LangProvider';
 import PasswordInput from './PasswordInput';
 import GoogleSignIn from './GoogleSignIn';
+import { inApp } from '@/lib/app-bridge';
+
+// Typed like the password box: no auto-capital, autocorrect or spell check. On some Android phones
+// (Xiaomi, Android 14) the keyboard's word suggestions in the app's web view made the keyboard close
+// after every letter or two; the password box never had them and never had the problem.
+const PLAIN = { autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false };
 
 export default function AuthForm({ next = '/', googleClientId = '' }) {
   const router = useRouter();
@@ -18,6 +24,9 @@ export default function AuthForm({ next = '/', googleClientId = '' }) {
   const [error, setError] = useState(null);
   const [created, setCreated] = useState(null); // username, after a successful sign-up
   const [busy, setBusy] = useState(false);
+  // in the app, no saved-entries list under the boxes either (set after the first render: same HTML as the server)
+  const [app, setApp] = useState(false);
+  useEffect(() => setApp(inApp()), []);
   const [google, setGoogle] = useState(null); // { credential, suggestion }: a new Google player picks a username
 
   async function googleLogin(credential, name) {
@@ -82,7 +91,7 @@ export default function AuthForm({ next = '/', googleClientId = '' }) {
         <p className="muted small">{t('googlePickNameText')}</p>
         <label>
           {t('username')} <span className="muted">{t('usernameHint')}</span>
-          <input type="text" autoComplete="username" required minLength={3} maxLength={20} value={username} onChange={(e) => setUsername(e.target.value)} />
+          <input type="text" {...PLAIN} autoComplete={app ? 'off' : 'username'} required minLength={3} maxLength={20} value={username} onChange={(e) => setUsername(e.target.value)} />
         </label>
         {error && (
           <p className="alert" role="alert">
@@ -125,7 +134,7 @@ export default function AuthForm({ next = '/', googleClientId = '' }) {
 
       <label>
         {t('email')}
-        <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <input type="email" {...PLAIN} inputMode="email" autoComplete={app ? 'off' : 'email'} required value={email} onChange={(e) => setEmail(e.target.value)} />
       </label>
 
       {mode === 'register' && (
@@ -133,7 +142,8 @@ export default function AuthForm({ next = '/', googleClientId = '' }) {
           {t('username')} <span className="muted">{t('usernameHint')}</span>
           <input
             type="text"
-            autoComplete="username"
+            {...PLAIN}
+            autoComplete={app ? 'off' : 'username'}
             required
             minLength={3}
             maxLength={20}
