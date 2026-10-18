@@ -50,3 +50,16 @@ test('Ads: a series counts 3, a game 1, each only once', async () => {
   assert.deepEqual(calls, ['7', '7:2', '7:3', 'liar:ABC']);
   assert.equal(reportFinished(null, 8, 1, store), false);
 });
+
+test('countForGetApp: every 3 games, a series counts as 3, each game once', async () => {
+  const { countForGetApp } = await import('../lib/app-prompts.js');
+  const m = new Map();
+  const store = { read: (k) => m.get(k) ?? null, write: (k, v) => (m.set(k, v), true) };
+  assert.equal(countForGetApp('a', 1, store), false);
+  assert.equal(countForGetApp('a', 1, store), false); // same game again
+  assert.equal(countForGetApp('b', 1, store), false);
+  assert.equal(countForGetApp('c', 1, store), true);
+  assert.equal(countForGetApp('s1', 3, store), true); // a series
+  assert.equal(countForGetApp('d', 1, store), false);
+  assert.equal(countForGetApp('', 1, store), false);
+});

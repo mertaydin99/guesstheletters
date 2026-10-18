@@ -252,7 +252,7 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
 
   // Başarımlar: a game ended, the pop-up looks for new achievements (components/Achievements.jsx).
   useEffect(() => {
-    if (game?.status === 'finished') window.dispatchEvent(new CustomEvent('kelime:game-finished', { detail: { id: game.id } }));
+    if (game?.status === 'finished') window.dispatchEvent(new CustomEvent('kelime:game-finished', { detail: { id: game.id, parts: game.type === 'serial' ? 3 : 1 } }));
   }, [game?.status, game?.id]);
 
   const nextWord = useCallback(() => {

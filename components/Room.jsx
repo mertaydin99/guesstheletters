@@ -105,7 +105,8 @@ export default function Room({ code }) {
   refreshRef.current = refresh;
 
   useEffect(() => {
-    setLink(`${window.location.origin}/room/${code}`);
+    // always the address without "www.": the Android app opens guessletters.com/room/… links itself
+    setLink(`${window.location.origin.replace('://www.', '://')}/room/${code}`);
     setCanShare(inApp() || typeof navigator.share === 'function');
     refreshRef.current();
     // Back to the tab: catch up at once. Leaving it: pause (lobbies keep checking in, slowly).
