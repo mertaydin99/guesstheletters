@@ -342,41 +342,29 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * Edge to edge on every Android version (Android 15+ always does it): the app draws behind the
-     * status and navigation bars, and the root view (fitsSystemWindows) keeps the game clear of them
-     * and of the keyboard, with its background colour showing behind the bars (applyLook). No
-     * Window.setStatusBarColor / setNavigationBarColor (ignored and deprecated since Android 15).
+     * Android 15+ always draws the app behind the status and navigation bars (edge to edge); the
+     * root view (fitsSystemWindows) keeps the game clear of them and of the keyboard, and its
+     * background colour shows behind the bars (applyLook). Android 14 and older stay as before:
+     * the bars are coloured by the theme (res/values*). Turning edge to edge on there too made the
+     * keyboard close after every letter on some phones (Xiaomi, Android 14), so it isn't.
+     * No Window.setStatusBarColor / setNavigationBarColor (deprecated since Android 15).
      */
-    @SuppressWarnings("deprecation")
     private void drawBehindBars() {
-        if (Build.VERSION.SDK_INT >= 30) {
-            getWindow().setDecorFitsSystemWindows(false);
-        } else {
-            View decor = getWindow().getDecorView();
-            decor.setSystemUiVisibility(decor.getSystemUiVisibility()
-                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | (Build.VERSION.SDK_INT >= 29 ? View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION : 0));
-        }
+        if (Build.VERSION.SDK_INT >= 35) getWindow().setDecorFitsSystemWindows(false);
     }
 
-    @SuppressWarnings("deprecation")
     private void applyLook(String mode) {
         boolean dark = "dark".equals(mode) || (!"light".equals(mode) && phoneIsDark);
         int bg = dark ? 0xFF1E1A16 : 0xFFF3EAD8;
-        if (root != null) root.setBackgroundColor(bg); // shows behind the status and navigation bars
-        // Dark or light icons in the bars, to match.
-        if (Build.VERSION.SDK_INT >= 30) {
+        if (root != null) root.setBackgroundColor(bg);
+        if (Build.VERSION.SDK_INT >= 35) {
+            // Edge to edge: the root's colour is behind the bars; dark or light icons to match.
             android.view.WindowInsetsController c = getWindow().getInsetsController();
             if (c != null) {
                 int light = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
                         | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
                 c.setSystemBarsAppearance(dark ? 0 : light, light);
             }
-        } else {
-            View decor = getWindow().getDecorView();
-            int flags = decor.getSystemUiVisibility();
-            int light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
-            decor.setSystemUiVisibility(dark ? flags & ~light : flags | light);
         }
         if (splash != null) splash.setBackgroundColor(bg);
     }
