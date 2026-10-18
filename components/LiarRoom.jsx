@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { NEW_GAME_HREF } from '@/lib/last-step';
 import { api, formatSeconds } from '@/lib/client';
+import { appAds } from '@/lib/app-bridge';
+import { gameOver } from '@/lib/ad-count';
 import PlayerName from './PlayerName';
 import { useLang } from './LangProvider';
 
@@ -45,6 +47,8 @@ export default function LiarRoom({ code, view, now, skew, refresh }) {
   useEffect(() => {
     if (over) window.dispatchEvent(new CustomEvent('kelime:game-finished', { detail: { room: code } }));
   }, [over, code]);
+  // Android app: the game counts toward the full-screen ad, which may come right after it ends (lib/ad-count.js).
+  useEffect(() => (over ? gameOver(appAds(), `liar:${code}`, 1) : undefined), [over, code]);
 
   const alive = liar.participants.filter((p) => p.alive);
   const votedCount = alive.filter((p) => p.voted).length;

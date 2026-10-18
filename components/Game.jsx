@@ -20,6 +20,7 @@ import Tutorial, { HelpButton, useTutorial } from './Tutorial';
 import { tutorialModeOf } from '@/lib/tutorials';
 import ShareResult from './ShareResult';
 import { WordFeedback } from './Feedback';
+import { gameOver } from '@/lib/ad-count';
 import { appAds } from '@/lib/app-bridge';
 
 /**
@@ -242,26 +243,11 @@ export default function Game({ gameId, inRoom = false, roomScore, onChange }) {
     [canType, gameId, applyState, flash, load, t],
   );
 
-  // A finished game counts toward the app's "full-screen ad every 3rd game" (shown at the next break).
-  // A series (5 words; alone, with friends or in "Oyuncu bul") counts as 3 games: the ad comes after
-  // 1 series or 3 single games.
+  // The app's full-screen ad (lib/ad-count.js): a finished game counts 1, a series 3 (alone, with
+  // friends or in "Oyuncu bul", every mode); right after the game ends the app may show the ad.
   useEffect(() => {
-    if (!ads || game?.status !== 'finished') return;
-    const parts = game.type === 'serial' ? 3 : 1;
-    // the app only remembers the last id: report each game once, also when its page is opened again
-    let done = [];
-    try {
-      done = JSON.parse(window.localStorage.getItem('kelime_ad_games') || '[]');
-    } catch {
-      done = [];
-    }
-    if (done.includes(game.id)) return;
-    for (let i = 1; i <= parts; i++) ads.gameFinished(i === 1 ? game.id : `${game.id}:${i}`);
-    try {
-      window.localStorage.setItem('kelime_ad_games', JSON.stringify([...done, game.id].slice(-30)));
-    } catch {
-      // no storage: the app's own check still counts each game once in a row
-    }
+    if (ads && game?.status === 'finished') return gameOver(ads, game.id, game.type === 'serial' ? 3 : 1);
+    return undefined;
   }, [ads, game?.status, game?.id, game?.type]);
 
   // Başarımlar: a game ended, the pop-up looks for new achievements (components/Achievements.jsx).

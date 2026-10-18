@@ -37,3 +37,16 @@ test('Rate prompt: every 5th finished game, each game once, never after rating',
   assert.equal(countFinished('', { read: () => null, write: () => true }), false);
   assert.equal(countFinished('x', { read: () => null, write: () => false }), false); // no storage: never
 });
+
+test('Ads: a series counts 3, a game 1, each only once', async () => {
+  const { reportFinished } = await import('../lib/ad-count.js');
+  const mem = {};
+  const store = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } };
+  const calls = [];
+  const ads = { gameFinished: (id) => calls.push(id) };
+  assert.equal(reportFinished(ads, 7, 3, store), true);
+  assert.equal(reportFinished(ads, 7, 3, store), false);
+  assert.equal(reportFinished(ads, 'liar:ABC', 1, store), true);
+  assert.deepEqual(calls, ['7', '7:2', '7:3', 'liar:ABC']);
+  assert.equal(reportFinished(null, 8, 1, store), false);
+});
