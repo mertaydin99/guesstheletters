@@ -9,10 +9,12 @@ import { useLang } from './LangProvider';
 //  - In the app: "Rate the game" after every 5th finished game, opening the game's Google Play page.
 //    Not shown again after the player tapped "Rate" (or "Don't ask again").
 //  - On the website (not in the app, not on iPhone/iPad): "Get the app" once on the home page, and
-//    after every 3 finished games (a series counts as 3), like the app's full-screen ad.
+//    after every finished game (one single game or one whole series).
+//  - Opening a friend's invite link on an Android phone's browser: "Open in the app" (the app if it's
+//    installed, otherwise its Google Play page), or keep playing on the web.
 // What was already shown is kept in this browser (localStorage); without it nothing is shown.
 
-import { KEY_GET_HOME, KEY_RATE, PLAY_URL, countFinished, countForGetApp } from '@/lib/app-prompts';
+import { KEY_GET_HOME, KEY_RATE, PLAY_URL, appIntentUrl, countFinished, countForGetApp, inviteCodeFrom } from '@/lib/app-prompts';
 
 function read(key) {
   try {
@@ -93,18 +95,35 @@ export function RatePrompt() {
   );
 }
 
+// the address this page load started at (the invite link, before any moving around in the site)
+const landing = typeof window !== 'undefined' ? { path: window.location.pathname, search: window.location.search } : null;
+let landingChecked = false;
+
 const appleDevice = () =>
   /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-/** On the website: "Get the Android app" once on the home page, and after every 3 finished games. */
+/** On the website: "Get the Android app" once on the home page, and after every finished game. */
 export function GetAppPrompt() {
   const { t } = useLang();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [invite, setInvite] = useState('');
+
+  // opened from an invite link on an Android phone: offer to open the room in the app
+  useEffect(() => {
+    if (landingChecked || !landing || inApp() || !/Android/i.test(navigator.userAgent)) return;
+    landingChecked = true;
+    const code = inviteCodeFrom(landing.path, landing.search);
+    if (code) {
+      setInvite(code);
+      setOpen(true);
+    }
+  }, []);
 
   // the first visit to the home page
   useEffect(() => {
     if (pathname !== '/' || inApp() || appleDevice() || read(KEY_GET_HOME)) return undefined;
+    if (landing && inviteCodeFrom(landing.path, landing.search)) return undefined; // the invite pop-up instead
     const timer = setTimeout(() => {
       if (write(KEY_GET_HOME, 'shown')) setOpen(true);
     }, 1200);
@@ -129,7 +148,22 @@ export function GetAppPrompt() {
   }, []);
 
   if (!open) return null;
-  const close = () => setOpen(false);
+  const close = () => {
+    setOpen(false);
+    setInvite('');
+  };
+  if (invite) {
+    return (
+      <Popup icon="📱" id="getapp-title" title={t('inviteAppTitle')} text={t('inviteAppText')} onClose={close}>
+        <a className="button primary big full" href={appIntentUrl(invite)} onClick={close}>
+          {t('inviteAppButton')}
+        </a>
+        <button type="button" className="full" onClick={close}>
+          {t('getAppLater')}
+        </button>
+      </Popup>
+    );
+  }
   return (
     <Popup icon="📱" id="getapp-title" title={t('getAppTitle')} text={t('getAppText')} onClose={close}>
       <a className="button primary big full" href={PLAY_URL} target="_blank" rel="noopener noreferrer" onClick={close}>

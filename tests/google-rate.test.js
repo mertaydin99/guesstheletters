@@ -51,15 +51,25 @@ test('Ads: a series counts 3, a game 1, each only once', async () => {
   assert.equal(reportFinished(null, 8, 1, store), false);
 });
 
-test('countForGetApp: every 3 games, a series counts as 3, each game once', async () => {
+test('countForGetApp: after every game or series, each game once', async () => {
   const { countForGetApp } = await import('../lib/app-prompts.js');
   const m = new Map();
   const store = { read: (k) => m.get(k) ?? null, write: (k, v) => (m.set(k, v), true) };
-  assert.equal(countForGetApp('a', 1, store), false);
+  assert.equal(countForGetApp('a', 1, store), true);
   assert.equal(countForGetApp('a', 1, store), false); // same game again
-  assert.equal(countForGetApp('b', 1, store), false);
-  assert.equal(countForGetApp('c', 1, store), true);
   assert.equal(countForGetApp('s1', 3, store), true); // a series
-  assert.equal(countForGetApp('d', 1, store), false);
+  assert.equal(countForGetApp('b', 1, store), true);
   assert.equal(countForGetApp('', 1, store), false);
+});
+
+test('inviteCodeFrom and appIntentUrl', async () => {
+  const { inviteCodeFrom, appIntentUrl } = await import('../lib/app-prompts.js');
+  assert.equal(inviteCodeFrom('/room/AB12', ''), 'AB12');
+  assert.equal(inviteCodeFrom('/', '?next=%2Froom%2FXY9'), 'XY9');
+  assert.equal(inviteCodeFrom('/', ''), '');
+  assert.equal(inviteCodeFrom('/game/5', ''), '');
+  assert.equal(inviteCodeFrom('/', '?next=https://evil.example/room/X1'), '');
+  const u = appIntentUrl('AB12');
+  assert.ok(u.startsWith('intent://guessletters.com/room/AB12#Intent;scheme=https;package=com.guessletters;'));
+  assert.ok(u.includes('S.browser_fallback_url=https%3A%2F%2Fplay.google.com'));
 });
