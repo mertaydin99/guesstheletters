@@ -18,3 +18,16 @@
 -keep class androidx.credentials.playservices.** {
   *;
 }
+
+# WorkManager (used inside Google's ads / consent libraries) starts with the app and creates its
+# database by reflection. The stricter R8 of AGP 9 removed those constructors → crash at every launch
+# ("Failed to create an instance of androidx.work.impl.WorkDatabase"). Keep them.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
+-keep class * extends androidx.work.ListenableWorker {
+    public <init>(android.content.Context, androidx.work.WorkerParameters);
+}
+-keep class * extends androidx.work.InputMerger { public <init>(); }
+-keep class androidx.work.impl.background.systemalarm.** { *; }
+-keep class androidx.work.impl.background.systemjob.** { *; }
+-keep class androidx.work.impl.foreground.** { *; }
