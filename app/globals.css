@@ -449,7 +449,7 @@ label { display: block; margin-bottom: 14px; font-size: 0.95rem; }
 .hint-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; }
 .hint-bar .tries { margin: 0; }
 .hint-button {
-  min-height: 44px; padding: 8px 18px; font-size: 1rem; font-weight: 800; border-color: #b98524; color: #8a5f10;
+  min-height: 54px; padding: 8px 22px; font-size: 1.1rem; font-weight: 800; border-color: #b98524; color: #8a5f10;
   background: rgba(212, 154, 43, 0.18); box-shadow: 0 3px 0 #b98524; border-radius: 12px;
 }
 .hint-button:hover:not(:disabled) { background: rgba(212, 154, 43, 0.25); }
@@ -936,11 +936,11 @@ input, select, textarea { font-size: max(16px, 1em); }
   .game:has(.krow.accents + .krow.accents) { --kb-extra: 52px; }
   .game { gap: 8px; --board-max: calc(100svh - 350px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-row, 0px) + var(--chrome-save, 0px)); }
   /* Klasik in the app: the "first letter" / "+1 guess" ad buttons above the keyboard */
-  .game:has(.ad-row) { --ad-row: 46px; }
-  .game.clue-game { --board-max: calc(100svh - 495px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
-  .game.clue-game:has(.phrase-clue) { --board-max: calc(100svh - 525px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
-  .game.clue-game:has(.hint-row) { --board-max: calc(100svh - 560px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
-  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100svh - 590px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game:has(.ad-row) { --ad-row: 60px; }
+  .game.clue-game { --board-max: calc(100svh - 503px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game.clue-game:has(.phrase-clue) { --board-max: calc(100svh - 533px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game.clue-game:has(.hint-row) { --board-max: calc(100svh - 568px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
+  .game.clue-game:has(.phrase-clue):has(.hint-row) { --board-max: calc(100svh - 598px - var(--kb-extra, 0px) - var(--kb-enter, 0px) - var(--kb-more, 0px) - var(--ad-extra, 0px) + var(--chrome-save, 0px)); }
   /* "Harf al" in one row in every language: tries on the left (short text), the button on the
      right with its cost on a second line. */
   .hint-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; width: 100%; }
@@ -949,9 +949,9 @@ input, select, textarea { font-size: max(16px, 1em); }
   .tries .short { display: inline; }
   .hint-button {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-    min-height: 44px; padding: 3px 14px; line-height: 1.15; font-size: 0.95rem; white-space: nowrap;
+    min-height: 52px; padding: 4px 16px; line-height: 1.15; font-size: 1.05rem; white-space: nowrap;
   }
-  .hint-button small { font-size: 0.72rem; }
+  .hint-button small { font-size: 0.8rem; }
   .board {
     gap: 5px;
     width: min(100%, calc(var(--cols) * 80px), calc(var(--cols) * (var(--board-max) / var(--rows) - 5px)));
@@ -1187,25 +1187,25 @@ body:has(.game) .backbar { position: static; }
 /* Rewarded ads (Android app): next to "Harf al", and "+1 guess" above the keyboard */
 .ad-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 44px; padding: 6px 12px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+  min-height: 52px; padding: 6px 14px; border-radius: 12px; font-weight: 800; font-size: 1.02rem;
   background: var(--card); border: 1.5px dashed var(--accent); color: var(--accent); white-space: nowrap;
 }
 .ad-button.ad-guess { width: 100%; margin-bottom: 8px; }
 .ad-row { display: flex; gap: 8px; width: 100%; max-width: 540px; }
-.ad-row .ad-button.ad-guess { flex: 1 1 0; min-width: 0; margin-bottom: 6px; min-height: 40px; padding: 4px 8px; }
+.ad-row .ad-button.ad-guess { flex: 1 1 0; min-width: 0; margin-bottom: 6px; min-height: 52px; padding: 4px 8px; }
 /* help that costs points: the cost on a second line, small */
 .ad-button.ad-cost { flex-direction: column; gap: 0; line-height: 1.15; white-space: normal; text-align: center; overflow-wrap: anywhere; }
-.ad-button.ad-cost small { font-size: 0.72rem; font-weight: 600; opacity: 0.85; }
+.ad-button.ad-cost small { font-size: 0.8rem; font-weight: 600; opacity: 0.85; }
 .ad-button.paid { border-style: solid; } /* no ad: a plain button */
 .hint-bar:has(.ad-button) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
-@media (max-width: 380px) { .ad-button { padding: 6px 8px; font-size: 0.85rem; } }
+@media (max-width: 380px) { .ad-button { padding: 6px 8px; font-size: 0.95rem; } }
 /* Narrow phones: tries on their own line, the two buttons side by side below, never wider than the screen */
 @media (max-width: 420px) {
   .hint-bar:has(.ad-button) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 6px; }
   .hint-bar:has(.ad-button) .tries { grid-column: 1 / -1; text-align: center; }
   .game:has(.hint-bar .ad-button) { --ad-extra: 26px; } /* the tries line above the two buttons */
   .hint-bar:has(.ad-button) .ad-button, .hint-bar:has(.ad-button) .hint-button {
-    width: 100%; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 0.85rem;
+    width: 100%; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 0.98rem;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
   }
 }
@@ -1214,7 +1214,7 @@ body:has(.game) .backbar { position: static; }
 .hint-bar:has(.ad-button):not(:has(.hint-button)) { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
 .hint-bar:has(.ad-button):not(:has(.hint-button)) .tries { grid-column: auto; text-align: left; }
 .game:has(.hint-bar .ad-button):not(:has(.hint-bar .hint-button)) { --ad-extra: 0px; }
-.hint-bar:has(.ad-button):not(:has(.hint-button)) .ad-button { width: auto; overflow: visible; padding: 3px 12px; min-height: 44px; }
+.hint-bar:has(.ad-button):not(:has(.hint-button)) .ad-button { width: auto; overflow: visible; padding: 3px 14px; min-height: 52px; }
 .remove-ads .primary { width: 100%; }
 
 /* Kelime Avı on shorter phones: a slightly lower keyboard, so the full-width grid still fits. */
