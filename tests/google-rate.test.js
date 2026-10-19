@@ -73,3 +73,15 @@ test('inviteCodeFrom and appIntentUrl', async () => {
   assert.ok(u.startsWith('intent://guessletters.com/room/AB12#Intent;scheme=https;package=com.guessletters;'));
   assert.ok(u.includes('S.browser_fallback_url=https%3A%2F%2Fplay.google.com'));
 });
+
+
+test('countFinished: a series counts as 3 games toward the rating pop-up', async () => {
+  const { countFinished } = await import('../lib/app-prompts.js');
+  const m = new Map();
+  const store = { read: (k) => m.get(k) ?? null, write: (k, v) => (m.set(k, v), true) };
+  assert.equal(countFinished('s1', store, 3), false); // 3
+  assert.equal(countFinished('a', store, 1), false); // 4
+  assert.equal(countFinished('s2', store, 3), true); // 7: passed 5
+  assert.equal(countFinished('s2', store, 3), false); // same series again
+  assert.equal(countFinished('s3', store, 3), true); // 10
+});

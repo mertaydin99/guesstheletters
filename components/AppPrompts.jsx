@@ -6,7 +6,7 @@ import { inApp } from '@/lib/app-bridge';
 import { useLang } from './LangProvider';
 
 // Two small pop-ups about the Android app:
-//  - In the app: "Rate the game" after every 5th finished game, opening the game's Google Play page.
+//  - In the app: "Rate the game" after every 5 finished games (a series counts as 3), opening the game's Google Play page.
 //    Not shown again after the player tapped "Rate" (or "Don't ask again").
 //  - On the website (not in the app, not on iPhone/iPad): "Get the app" once on the home page, and
 //    after every finished game (one single game or one whole series).
@@ -53,7 +53,7 @@ function Popup({ icon, title, text, children, onClose, id }) {
   );
 }
 
-/** In the Android app: "Rate the game" after every 5th finished game. */
+/** In the Android app: "Rate the game" after every 5 finished games (a series counts as 3). */
 export function RatePrompt() {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
@@ -63,7 +63,7 @@ export function RatePrompt() {
     let timer;
     const onFinished = (e) => {
       const d = e.detail ?? {};
-      if (!countFinished(d.id ?? (d.room ? `room:${d.room}` : ''), { read, write })) return;
+      if (!countFinished(d.id ?? (d.room ? `room:${d.room}` : ''), { read, write }, d.parts ?? 1)) return;
       // a moment on the result first
       timer = setTimeout(() => setOpen(true), 2500);
     };
